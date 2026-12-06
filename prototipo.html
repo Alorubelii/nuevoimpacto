@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuevo Impacto · prototipo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#15181C}a:hover{color:#D4181F}
+.ti{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:800;letter-spacing:0;line-height:.95;margin:0;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:4px;font:600 15.5px Inter,sans-serif;text-decoration:none;border:2px solid #15181C;box-sizing:border-box;white-space:nowrap}
+.card:hover{border-color:#15181C}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #0087C4;outline-offset:2px}
+@media (max-width:900px){.mos{grid-template-columns:minmax(0,1fr)!important}.mos>*{grid-row:auto!important}.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g3,.g2{grid-template-columns:minmax(0,1fr)!important}.hide-m{display:none!important}}
+@media (max-width:700px){
+ nav[aria-label] > div{flex-wrap:nowrap!important;overflow-x:auto;gap:0 22px!important;-webkit-overflow-scrolling:touch}
+ nav[aria-label] a{white-space:nowrap}
+ header .btn{flex:1 1 auto;padding:0 12px}
+ header > div > div{width:100%}
+ .g4{gap:10px!important}
+ .g4 h3{font-size:15px!important}
+ .mos > div:first-child{padding:28px 22px 0!important}
+ .mos > a{padding:24px!important}
+}
+</style>
+
+</head><body>
+<div style="background:#15181C;color:#FFC400;font:600 13px Inter,sans-serif;text-align:center;padding:8px 12px">Prototipo para ver el aspecto · los botones todavía no funcionan</div>
+
+
+<div style="font-family: Inter, sans-serif; color: #15181C; background: #FFFFFF; min-height: 100%">
+
+<header style="border-bottom: 3px solid #15181C; background: #FFFFFF">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+    <a href="#" aria-label="Nuevo Impacto, inicio" style="display: block; line-height: 0"><svg role="img" aria-label="Nuevo Impacto" style="height:52px;width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="-38.0 -300.0 810.0 398.0">
+  <path d="M8.00 -87.80Q8.00 -92.40 8.30 -94.70Q8.60 -97.00 10.00 -100.00Q12.80 -105.20 25.60 -105.20Q35.20 -105.20 39.20 -101.80Q42.60 -99.00 42.80 -93.20Q43.00 -91.20 43.00 -87.40V-17.40Q43.00 -12.80 42.70 -10.50Q42.40 -8.20 40.80 -5.20Q38.20 0.00 25.40 0.00Q12.80 0.00 10.00 -5.40Q8.60 -8.40 8.30 -10.60Q8.00 -12.80 8.00 -17.60Z M87.40 -91.40Q96.80 -105.60 110.00 -105.60Q130.40 -105.60 140.40 -88.20Q142.60 -91.20 145.70 -94.50Q148.80 -97.80 155.60 -101.70Q162.40 -105.60 169.60 -105.60Q185.60 -105.60 196.40 -93.30Q207.20 -81.00 207.20 -52.60V-17.60Q207.20 -13.00 206.90 -10.70Q206.60 -8.40 205.00 -5.40Q202.40 0.00 189.60 0.00Q177.00 0.00 174.20 -5.60Q172.80 -8.60 172.50 -10.90Q172.20 -13.20 172.20 -17.80V-52.80Q172.20 -70.20 159.80 -70.20Q152.80 -70.20 150.30 -65.60Q147.80 -61.00 147.80 -52.60V-17.60Q147.80 -12.80 147.50 -10.60Q147.20 -8.40 145.60 -5.40Q142.80 0.00 130.00 0.00Q117.40 0.00 114.60 -5.60Q113.20 -8.60 112.90 -10.90Q112.60 -13.20 112.60 -17.80V-52.80Q112.60 -70.20 100.20 -70.20Q88.20 -70.20 88.20 -52.80V-17.40Q88.20 -12.80 87.90 -10.50Q87.60 -8.20 86.00 -5.20Q83.00 0.00 70.40 0.00Q57.80 0.00 55.00 -5.40Q53.60 -8.40 53.30 -10.60Q53.00 -12.80 53.00 -17.60V-88.00Q53.00 -92.60 53.30 -94.90Q53.60 -97.20 55.20 -100.00Q58.20 -105.40 69.40 -105.40Q80.60 -105.40 84.00 -101.80Q87.40 -98.20 87.40 -91.40Z M217.20 28.60V-88.20Q217.20 -92.80 217.50 -95.00Q217.80 -97.20 219.20 -100.00Q222.00 -105.40 232.60 -105.40Q243.20 -105.40 246.90 -102.70Q250.60 -100.00 251.20 -94.80Q258.80 -105.20 275.10 -105.20Q291.40 -105.20 306.00 -89.80Q320.60 -74.40 320.60 -54.00Q320.60 -33.60 306.10 -18.20Q291.60 -2.80 275.20 -2.80Q258.80 -2.80 251.40 -12.00V28.40Q251.40 33.00 251.10 35.20Q250.80 37.40 249.30 40.30Q247.80 43.20 244.20 44.40Q240.60 45.60 234.40 45.60Q228.20 45.60 224.50 44.40Q220.80 43.20 219.30 40.40Q217.80 37.60 217.50 35.40Q217.20 33.20 217.20 28.60Z M396.00 -94.20Q397.20 -105.40 411.80 -105.40Q419.60 -105.40 423.40 -104.20Q427.20 -103.00 428.70 -100.00Q430.20 -97.00 430.50 -94.70Q430.80 -92.40 430.80 -87.80V-17.80Q430.80 -13.20 430.50 -10.90Q430.20 -8.60 428.80 -5.60Q426.00 -0.40 415.10 -0.40Q404.20 -0.40 400.50 -3.10Q396.80 -5.80 396.20 -11.00Q388.80 -0.40 371.50 -0.40Q354.20 -0.40 339.40 -16.20Q324.60 -32.00 324.60 -52.90Q324.60 -73.80 339.50 -89.50Q354.40 -105.20 372.20 -105.20Q379.00 -105.20 384.60 -102.80Q390.20 -100.40 392.40 -98.30Q394.60 -96.20 396.00 -94.20Z M512.00 -42.20Q518.00 -42.20 526.60 -31.60Q531.20 -25.80 531.20 -21.20Q531.20 -13.60 520.20 -7.00Q508.80 1.00 492.20 1.00Q473.60 1.00 456.40 -12.40Q448.20 -18.80 443.00 -29.50Q437.80 -40.20 437.80 -53.10Q437.80 -66.00 443.00 -76.50Q448.20 -87.00 456.40 -93.40Q473.00 -106.60 491.80 -106.60Q499.40 -106.60 506.60 -104.50Q513.80 -102.40 517.20 -100.40L520.40 -98.40Q524.00 -96.00 526.00 -94.60Q531.20 -90.60 531.20 -85.50Q531.20 -80.40 527.00 -74.00Q519.80 -63.00 513.20 -63.00Q509.40 -63.00 502.40 -67.40Q498.80 -70.80 492.10 -70.80Q485.40 -70.80 479.60 -66.00Q473.80 -61.20 473.80 -52.70Q473.80 -44.20 479.40 -39.50Q485.00 -34.80 491.30 -34.80Q497.60 -34.80 503.10 -38.50Q508.60 -42.20 512.00 -42.20Z M599.40 -70.00 586.40 -70.80V-43.20Q586.40 -37.80 588.10 -35.40Q589.80 -33.00 594.50 -33.00Q599.20 -33.00 601.70 -32.70Q604.20 -32.40 607.00 -30.80Q611.60 -28.20 611.60 -17.40Q611.60 -4.80 606.00 -2.00Q603.00 -0.60 600.70 -0.30Q598.40 0.00 594.00 0.00Q573.20 0.00 562.40 -9.40Q551.60 -18.80 551.60 -41.20V-70.80Q547.80 -70.20 543.40 -70.20Q539.00 -70.20 536.10 -73.60Q533.20 -77.00 533.20 -85.20Q533.20 -93.40 534.20 -97.10Q535.20 -100.80 537.00 -102.40Q540.20 -105.00 545.00 -105.00L551.60 -104.20V-124.80Q551.60 -129.40 551.90 -131.60Q552.20 -133.80 553.80 -136.40Q556.40 -141.40 569.20 -141.40Q582.80 -141.40 585.40 -134.00Q586.40 -130.80 586.40 -123.80V-104.20Q595.20 -105.00 599.70 -105.00Q604.20 -105.00 606.50 -104.70Q608.80 -104.40 611.80 -102.80Q617.00 -100.20 617.00 -87.40Q617.00 -74.80 611.60 -72.00Q608.60 -70.60 606.30 -70.30Q604.00 -70.00 599.40 -70.00Z M729.00 -52.80Q729.00 -36.20 720.40 -23.30Q711.80 -10.40 699.50 -4.30Q687.20 1.80 674.00 1.80Q660.80 1.80 648.40 -4.70Q636.00 -11.20 627.50 -23.90Q619.00 -36.60 619.00 -52.60Q619.00 -76.60 635.80 -92.20Q652.60 -107.80 674.20 -107.80Q695.80 -107.80 712.40 -92.30Q729.00 -76.80 729.00 -52.80Z" fill="none" stroke="#77002A" stroke-width="64" stroke-linejoin="round"/>
+  <path d="M25.50,-166.08L32.31,-146.48L53.06,-146.06L36.52,-133.52L42.53,-113.65L25.50,-125.51L8.47,-113.65L14.48,-133.52L-2.06,-146.06L18.69,-146.48Z" fill="none" stroke="#77002A" stroke-width="48.4" stroke-linejoin="round"/>
+  <g transform="translate(417.8 -140.0) rotate(-6)"><path d="M31.97 -50.59Q41.57 -50.59 47.95 -43.25Q54.34 -35.90 54.34 -25.34V-8.45Q54.34 -6.24 54.19 -5.14Q54.05 -4.03 53.38 -2.69Q52.03 -0.10 45.89 -0.10Q39.07 -0.10 38.02 -3.65Q37.44 -5.28 37.44 -8.54V-25.44Q37.44 -29.38 35.18 -31.58Q32.93 -33.79 29.14 -33.79Q25.34 -33.79 22.99 -31.49Q20.64 -29.18 20.64 -25.44V-8.45Q20.64 -6.24 20.50 -5.14Q20.35 -4.03 19.58 -2.69Q18.34 -0.10 12.19 -0.10Q6.14 -0.10 4.80 -2.69Q4.13 -4.13 3.98 -5.23Q3.84 -6.34 3.84 -8.54V-42.53Q3.84 -44.64 3.98 -45.74Q4.13 -46.85 4.90 -48.19Q6.24 -50.59 12.29 -50.59Q18.14 -50.59 19.49 -48.38Q20.45 -46.75 20.45 -44.45Q20.83 -45.12 22.18 -46.37Q23.52 -47.62 24.77 -48.38Q28.03 -50.59 31.97 -50.59Z M82.48 -0.19Q72.78 -0.19 66.40 -7.54Q60.02 -14.88 60.02 -25.44V-42.24Q60.02 -44.54 60.16 -45.60Q60.30 -46.66 60.98 -48.10Q62.32 -50.69 68.46 -50.69Q75.18 -50.69 76.34 -47.04Q76.91 -45.50 76.91 -42.14V-25.34Q76.91 -21.41 79.17 -19.20Q81.42 -16.99 85.22 -16.99Q89.01 -16.99 91.36 -19.30Q93.71 -21.60 93.71 -25.34V-42.34Q93.71 -44.54 93.86 -45.65Q94.00 -46.75 94.77 -48.19Q96.02 -50.69 102.16 -50.69Q108.21 -50.69 109.55 -48.10Q110.22 -46.66 110.37 -45.55Q110.51 -44.45 110.51 -42.24V-8.26Q110.51 -6.14 110.37 -5.04Q110.22 -3.94 109.46 -2.59Q108.02 -0.10 102.06 -0.10Q96.21 -0.10 94.86 -2.40Q93.90 -4.03 93.90 -6.34Q93.52 -5.66 92.18 -4.42Q90.83 -3.17 89.58 -2.30Q86.32 -0.19 82.48 -0.19Z M155.55 -19.78H132.80Q132.80 -17.09 135.97 -15.26Q139.14 -13.44 142.30 -13.44Q147.87 -13.44 151.04 -14.59L152.10 -14.98Q154.40 -16.03 155.94 -16.03Q159.01 -16.03 161.22 -11.71Q162.46 -9.12 162.46 -7.30Q162.46 1.25 142.02 1.25Q134.91 1.25 129.39 -1.20Q123.87 -3.65 120.80 -7.68Q114.75 -15.46 114.75 -25.06Q114.75 -37.15 122.58 -44.40Q130.40 -51.65 142.11 -51.65Q155.46 -51.65 161.70 -42.24Q164.96 -37.25 164.96 -31.34Q164.96 -25.44 162.03 -22.61Q159.10 -19.78 155.55 -19.78Z M220.18 -49.44Q225.17 -46.46 225.17 -43.10Q225.17 -41.18 223.25 -37.82L203.38 -3.74Q202.42 -2.11 200.30 -0.82Q198.19 0.48 196.13 0.48Q194.06 0.48 192.19 -0.53Q190.32 -1.54 189.55 -2.59L188.69 -3.65L168.72 -37.82Q166.80 -40.99 166.80 -43.01Q166.80 -46.46 171.79 -49.44Q175.44 -51.55 177.55 -51.55Q179.66 -51.55 180.86 -50.26Q182.06 -48.96 183.41 -46.37L195.98 -22.18L208.56 -46.37Q209.62 -48.19 210.14 -49.01Q210.67 -49.82 211.82 -50.64Q212.98 -51.46 214.90 -51.46Q216.82 -51.46 220.18 -49.44Z M279.81 -25.34Q279.81 -17.38 275.68 -11.18Q271.55 -4.99 265.65 -2.06Q259.74 0.86 253.41 0.86Q247.07 0.86 241.12 -2.26Q235.17 -5.38 231.09 -11.47Q227.01 -17.57 227.01 -25.25Q227.01 -36.77 235.07 -44.26Q243.14 -51.74 253.50 -51.74Q263.87 -51.74 271.84 -44.30Q279.81 -36.86 279.81 -25.34Z" fill="none" stroke="#77002A" stroke-width="38" stroke-linejoin="round"/></g>
+  <path d="M8.00 -87.80Q8.00 -92.40 8.30 -94.70Q8.60 -97.00 10.00 -100.00Q12.80 -105.20 25.60 -105.20Q35.20 -105.20 39.20 -101.80Q42.60 -99.00 42.80 -93.20Q43.00 -91.20 43.00 -87.40V-17.40Q43.00 -12.80 42.70 -10.50Q42.40 -8.20 40.80 -5.20Q38.20 0.00 25.40 0.00Q12.80 0.00 10.00 -5.40Q8.60 -8.40 8.30 -10.60Q8.00 -12.80 8.00 -17.60Z M87.40 -91.40Q96.80 -105.60 110.00 -105.60Q130.40 -105.60 140.40 -88.20Q142.60 -91.20 145.70 -94.50Q148.80 -97.80 155.60 -101.70Q162.40 -105.60 169.60 -105.60Q185.60 -105.60 196.40 -93.30Q207.20 -81.00 207.20 -52.60V-17.60Q207.20 -13.00 206.90 -10.70Q206.60 -8.40 205.00 -5.40Q202.40 0.00 189.60 0.00Q177.00 0.00 174.20 -5.60Q172.80 -8.60 172.50 -10.90Q172.20 -13.20 172.20 -17.80V-52.80Q172.20 -70.20 159.80 -70.20Q152.80 -70.20 150.30 -65.60Q147.80 -61.00 147.80 -52.60V-17.60Q147.80 -12.80 147.50 -10.60Q147.20 -8.40 145.60 -5.40Q142.80 0.00 130.00 0.00Q117.40 0.00 114.60 -5.60Q113.20 -8.60 112.90 -10.90Q112.60 -13.20 112.60 -17.80V-52.80Q112.60 -70.20 100.20 -70.20Q88.20 -70.20 88.20 -52.80V-17.40Q88.20 -12.80 87.90 -10.50Q87.60 -8.20 86.00 -5.20Q83.00 0.00 70.40 0.00Q57.80 0.00 55.00 -5.40Q53.60 -8.40 53.30 -10.60Q53.00 -12.80 53.00 -17.60V-88.00Q53.00 -92.60 53.30 -94.90Q53.60 -97.20 55.20 -100.00Q58.20 -105.40 69.40 -105.40Q80.60 -105.40 84.00 -101.80Q87.40 -98.20 87.40 -91.40Z M217.20 28.60V-88.20Q217.20 -92.80 217.50 -95.00Q217.80 -97.20 219.20 -100.00Q222.00 -105.40 232.60 -105.40Q243.20 -105.40 246.90 -102.70Q250.60 -100.00 251.20 -94.80Q258.80 -105.20 275.10 -105.20Q291.40 -105.20 306.00 -89.80Q320.60 -74.40 320.60 -54.00Q320.60 -33.60 306.10 -18.20Q291.60 -2.80 275.20 -2.80Q258.80 -2.80 251.40 -12.00V28.40Q251.40 33.00 251.10 35.20Q250.80 37.40 249.30 40.30Q247.80 43.20 244.20 44.40Q240.60 45.60 234.40 45.60Q228.20 45.60 224.50 44.40Q220.80 43.20 219.30 40.40Q217.80 37.60 217.50 35.40Q217.20 33.20 217.20 28.60Z M396.00 -94.20Q397.20 -105.40 411.80 -105.40Q419.60 -105.40 423.40 -104.20Q427.20 -103.00 428.70 -100.00Q430.20 -97.00 430.50 -94.70Q430.80 -92.40 430.80 -87.80V-17.80Q430.80 -13.20 430.50 -10.90Q430.20 -8.60 428.80 -5.60Q426.00 -0.40 415.10 -0.40Q404.20 -0.40 400.50 -3.10Q396.80 -5.80 396.20 -11.00Q388.80 -0.40 371.50 -0.40Q354.20 -0.40 339.40 -16.20Q324.60 -32.00 324.60 -52.90Q324.60 -73.80 339.50 -89.50Q354.40 -105.20 372.20 -105.20Q379.00 -105.20 384.60 -102.80Q390.20 -100.40 392.40 -98.30Q394.60 -96.20 396.00 -94.20Z M512.00 -42.20Q518.00 -42.20 526.60 -31.60Q531.20 -25.80 531.20 -21.20Q531.20 -13.60 520.20 -7.00Q508.80 1.00 492.20 1.00Q473.60 1.00 456.40 -12.40Q448.20 -18.80 443.00 -29.50Q437.80 -40.20 437.80 -53.10Q437.80 -66.00 443.00 -76.50Q448.20 -87.00 456.40 -93.40Q473.00 -106.60 491.80 -106.60Q499.40 -106.60 506.60 -104.50Q513.80 -102.40 517.20 -100.40L520.40 -98.40Q524.00 -96.00 526.00 -94.60Q531.20 -90.60 531.20 -85.50Q531.20 -80.40 527.00 -74.00Q519.80 -63.00 513.20 -63.00Q509.40 -63.00 502.40 -67.40Q498.80 -70.80 492.10 -70.80Q485.40 -70.80 479.60 -66.00Q473.80 -61.20 473.80 -52.70Q473.80 -44.20 479.40 -39.50Q485.00 -34.80 491.30 -34.80Q497.60 -34.80 503.10 -38.50Q508.60 -42.20 512.00 -42.20Z M599.40 -70.00 586.40 -70.80V-43.20Q586.40 -37.80 588.10 -35.40Q589.80 -33.00 594.50 -33.00Q599.20 -33.00 601.70 -32.70Q604.20 -32.40 607.00 -30.80Q611.60 -28.20 611.60 -17.40Q611.60 -4.80 606.00 -2.00Q603.00 -0.60 600.70 -0.30Q598.40 0.00 594.00 0.00Q573.20 0.00 562.40 -9.40Q551.60 -18.80 551.60 -41.20V-70.80Q547.80 -70.20 543.40 -70.20Q539.00 -70.20 536.10 -73.60Q533.20 -77.00 533.20 -85.20Q533.20 -93.40 534.20 -97.10Q535.20 -100.80 537.00 -102.40Q540.20 -105.00 545.00 -105.00L551.60 -104.20V-124.80Q551.60 -129.40 551.90 -131.60Q552.20 -133.80 553.80 -136.40Q556.40 -141.40 569.20 -141.40Q582.80 -141.40 585.40 -134.00Q586.40 -130.80 586.40 -123.80V-104.20Q595.20 -105.00 599.70 -105.00Q604.20 -105.00 606.50 -104.70Q608.80 -104.40 611.80 -102.80Q617.00 -100.20 617.00 -87.40Q617.00 -74.80 611.60 -72.00Q608.60 -70.60 606.30 -70.30Q604.00 -70.00 599.40 -70.00Z M729.00 -52.80Q729.00 -36.20 720.40 -23.30Q711.80 -10.40 699.50 -4.30Q687.20 1.80 674.00 1.80Q660.80 1.80 648.40 -4.70Q636.00 -11.20 627.50 -23.90Q619.00 -36.60 619.00 -52.60Q619.00 -76.60 635.80 -92.20Q652.60 -107.80 674.20 -107.80Q695.80 -107.80 712.40 -92.30Q729.00 -76.80 729.00 -52.80Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="52" stroke-linejoin="round"/>
+  <path d="M25.50,-166.08L32.31,-146.48L53.06,-146.06L36.52,-133.52L42.53,-113.65L25.50,-125.51L8.47,-113.65L14.48,-133.52L-2.06,-146.06L18.69,-146.48Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="36.4" stroke-linejoin="round"/>
+  <g transform="translate(417.8 -140.0) rotate(-6)"><path d="M31.97 -50.59Q41.57 -50.59 47.95 -43.25Q54.34 -35.90 54.34 -25.34V-8.45Q54.34 -6.24 54.19 -5.14Q54.05 -4.03 53.38 -2.69Q52.03 -0.10 45.89 -0.10Q39.07 -0.10 38.02 -3.65Q37.44 -5.28 37.44 -8.54V-25.44Q37.44 -29.38 35.18 -31.58Q32.93 -33.79 29.14 -33.79Q25.34 -33.79 22.99 -31.49Q20.64 -29.18 20.64 -25.44V-8.45Q20.64 -6.24 20.50 -5.14Q20.35 -4.03 19.58 -2.69Q18.34 -0.10 12.19 -0.10Q6.14 -0.10 4.80 -2.69Q4.13 -4.13 3.98 -5.23Q3.84 -6.34 3.84 -8.54V-42.53Q3.84 -44.64 3.98 -45.74Q4.13 -46.85 4.90 -48.19Q6.24 -50.59 12.29 -50.59Q18.14 -50.59 19.49 -48.38Q20.45 -46.75 20.45 -44.45Q20.83 -45.12 22.18 -46.37Q23.52 -47.62 24.77 -48.38Q28.03 -50.59 31.97 -50.59Z M82.48 -0.19Q72.78 -0.19 66.40 -7.54Q60.02 -14.88 60.02 -25.44V-42.24Q60.02 -44.54 60.16 -45.60Q60.30 -46.66 60.98 -48.10Q62.32 -50.69 68.46 -50.69Q75.18 -50.69 76.34 -47.04Q76.91 -45.50 76.91 -42.14V-25.34Q76.91 -21.41 79.17 -19.20Q81.42 -16.99 85.22 -16.99Q89.01 -16.99 91.36 -19.30Q93.71 -21.60 93.71 -25.34V-42.34Q93.71 -44.54 93.86 -45.65Q94.00 -46.75 94.77 -48.19Q96.02 -50.69 102.16 -50.69Q108.21 -50.69 109.55 -48.10Q110.22 -46.66 110.37 -45.55Q110.51 -44.45 110.51 -42.24V-8.26Q110.51 -6.14 110.37 -5.04Q110.22 -3.94 109.46 -2.59Q108.02 -0.10 102.06 -0.10Q96.21 -0.10 94.86 -2.40Q93.90 -4.03 93.90 -6.34Q93.52 -5.66 92.18 -4.42Q90.83 -3.17 89.58 -2.30Q86.32 -0.19 82.48 -0.19Z M155.55 -19.78H132.80Q132.80 -17.09 135.97 -15.26Q139.14 -13.44 142.30 -13.44Q147.87 -13.44 151.04 -14.59L152.10 -14.98Q154.40 -16.03 155.94 -16.03Q159.01 -16.03 161.22 -11.71Q162.46 -9.12 162.46 -7.30Q162.46 1.25 142.02 1.25Q134.91 1.25 129.39 -1.20Q123.87 -3.65 120.80 -7.68Q114.75 -15.46 114.75 -25.06Q114.75 -37.15 122.58 -44.40Q130.40 -51.65 142.11 -51.65Q155.46 -51.65 161.70 -42.24Q164.96 -37.25 164.96 -31.34Q164.96 -25.44 162.03 -22.61Q159.10 -19.78 155.55 -19.78Z M220.18 -49.44Q225.17 -46.46 225.17 -43.10Q225.17 -41.18 223.25 -37.82L203.38 -3.74Q202.42 -2.11 200.30 -0.82Q198.19 0.48 196.13 0.48Q194.06 0.48 192.19 -0.53Q190.32 -1.54 189.55 -2.59L188.69 -3.65L168.72 -37.82Q166.80 -40.99 166.80 -43.01Q166.80 -46.46 171.79 -49.44Q175.44 -51.55 177.55 -51.55Q179.66 -51.55 180.86 -50.26Q182.06 -48.96 183.41 -46.37L195.98 -22.18L208.56 -46.37Q209.62 -48.19 210.14 -49.01Q210.67 -49.82 211.82 -50.64Q212.98 -51.46 214.90 -51.46Q216.82 -51.46 220.18 -49.44Z M279.81 -25.34Q279.81 -17.38 275.68 -11.18Q271.55 -4.99 265.65 -2.06Q259.74 0.86 253.41 0.86Q247.07 0.86 241.12 -2.26Q235.17 -5.38 231.09 -11.47Q227.01 -17.57 227.01 -25.25Q227.01 -36.77 235.07 -44.26Q243.14 -51.74 253.50 -51.74Q263.87 -51.74 271.84 -44.30Q279.81 -36.86 279.81 -25.34Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="round"/></g>
+  <path d="M8.00 -87.80Q8.00 -92.40 8.30 -94.70Q8.60 -97.00 10.00 -100.00Q12.80 -105.20 25.60 -105.20Q35.20 -105.20 39.20 -101.80Q42.60 -99.00 42.80 -93.20Q43.00 -91.20 43.00 -87.40V-17.40Q43.00 -12.80 42.70 -10.50Q42.40 -8.20 40.80 -5.20Q38.20 0.00 25.40 0.00Q12.80 0.00 10.00 -5.40Q8.60 -8.40 8.30 -10.60Q8.00 -12.80 8.00 -17.60Z M87.40 -91.40Q96.80 -105.60 110.00 -105.60Q130.40 -105.60 140.40 -88.20Q142.60 -91.20 145.70 -94.50Q148.80 -97.80 155.60 -101.70Q162.40 -105.60 169.60 -105.60Q185.60 -105.60 196.40 -93.30Q207.20 -81.00 207.20 -52.60V-17.60Q207.20 -13.00 206.90 -10.70Q206.60 -8.40 205.00 -5.40Q202.40 0.00 189.60 0.00Q177.00 0.00 174.20 -5.60Q172.80 -8.60 172.50 -10.90Q172.20 -13.20 172.20 -17.80V-52.80Q172.20 -70.20 159.80 -70.20Q152.80 -70.20 150.30 -65.60Q147.80 -61.00 147.80 -52.60V-17.60Q147.80 -12.80 147.50 -10.60Q147.20 -8.40 145.60 -5.40Q142.80 0.00 130.00 0.00Q117.40 0.00 114.60 -5.60Q113.20 -8.60 112.90 -10.90Q112.60 -13.20 112.60 -17.80V-52.80Q112.60 -70.20 100.20 -70.20Q88.20 -70.20 88.20 -52.80V-17.40Q88.20 -12.80 87.90 -10.50Q87.60 -8.20 86.00 -5.20Q83.00 0.00 70.40 0.00Q57.80 0.00 55.00 -5.40Q53.60 -8.40 53.30 -10.60Q53.00 -12.80 53.00 -17.60V-88.00Q53.00 -92.60 53.30 -94.90Q53.60 -97.20 55.20 -100.00Q58.20 -105.40 69.40 -105.40Q80.60 -105.40 84.00 -101.80Q87.40 -98.20 87.40 -91.40Z M217.20 28.60V-88.20Q217.20 -92.80 217.50 -95.00Q217.80 -97.20 219.20 -100.00Q222.00 -105.40 232.60 -105.40Q243.20 -105.40 246.90 -102.70Q250.60 -100.00 251.20 -94.80Q258.80 -105.20 275.10 -105.20Q291.40 -105.20 306.00 -89.80Q320.60 -74.40 320.60 -54.00Q320.60 -33.60 306.10 -18.20Q291.60 -2.80 275.20 -2.80Q258.80 -2.80 251.40 -12.00V28.40Q251.40 33.00 251.10 35.20Q250.80 37.40 249.30 40.30Q247.80 43.20 244.20 44.40Q240.60 45.60 234.40 45.60Q228.20 45.60 224.50 44.40Q220.80 43.20 219.30 40.40Q217.80 37.60 217.50 35.40Q217.20 33.20 217.20 28.60Z M396.00 -94.20Q397.20 -105.40 411.80 -105.40Q419.60 -105.40 423.40 -104.20Q427.20 -103.00 428.70 -100.00Q430.20 -97.00 430.50 -94.70Q430.80 -92.40 430.80 -87.80V-17.80Q430.80 -13.20 430.50 -10.90Q430.20 -8.60 428.80 -5.60Q426.00 -0.40 415.10 -0.40Q404.20 -0.40 400.50 -3.10Q396.80 -5.80 396.20 -11.00Q388.80 -0.40 371.50 -0.40Q354.20 -0.40 339.40 -16.20Q324.60 -32.00 324.60 -52.90Q324.60 -73.80 339.50 -89.50Q354.40 -105.20 372.20 -105.20Q379.00 -105.20 384.60 -102.80Q390.20 -100.40 392.40 -98.30Q394.60 -96.20 396.00 -94.20Z M512.00 -42.20Q518.00 -42.20 526.60 -31.60Q531.20 -25.80 531.20 -21.20Q531.20 -13.60 520.20 -7.00Q508.80 1.00 492.20 1.00Q473.60 1.00 456.40 -12.40Q448.20 -18.80 443.00 -29.50Q437.80 -40.20 437.80 -53.10Q437.80 -66.00 443.00 -76.50Q448.20 -87.00 456.40 -93.40Q473.00 -106.60 491.80 -106.60Q499.40 -106.60 506.60 -104.50Q513.80 -102.40 517.20 -100.40L520.40 -98.40Q524.00 -96.00 526.00 -94.60Q531.20 -90.60 531.20 -85.50Q531.20 -80.40 527.00 -74.00Q519.80 -63.00 513.20 -63.00Q509.40 -63.00 502.40 -67.40Q498.80 -70.80 492.10 -70.80Q485.40 -70.80 479.60 -66.00Q473.80 -61.20 473.80 -52.70Q473.80 -44.20 479.40 -39.50Q485.00 -34.80 491.30 -34.80Q497.60 -34.80 503.10 -38.50Q508.60 -42.20 512.00 -42.20Z M599.40 -70.00 586.40 -70.80V-43.20Q586.40 -37.80 588.10 -35.40Q589.80 -33.00 594.50 -33.00Q599.20 -33.00 601.70 -32.70Q604.20 -32.40 607.00 -30.80Q611.60 -28.20 611.60 -17.40Q611.60 -4.80 606.00 -2.00Q603.00 -0.60 600.70 -0.30Q598.40 0.00 594.00 0.00Q573.20 0.00 562.40 -9.40Q551.60 -18.80 551.60 -41.20V-70.80Q547.80 -70.20 543.40 -70.20Q539.00 -70.20 536.10 -73.60Q533.20 -77.00 533.20 -85.20Q533.20 -93.40 534.20 -97.10Q535.20 -100.80 537.00 -102.40Q540.20 -105.00 545.00 -105.00L551.60 -104.20V-124.80Q551.60 -129.40 551.90 -131.60Q552.20 -133.80 553.80 -136.40Q556.40 -141.40 569.20 -141.40Q582.80 -141.40 585.40 -134.00Q586.40 -130.80 586.40 -123.80V-104.20Q595.20 -105.00 599.70 -105.00Q604.20 -105.00 606.50 -104.70Q608.80 -104.40 611.80 -102.80Q617.00 -100.20 617.00 -87.40Q617.00 -74.80 611.60 -72.00Q608.60 -70.60 606.30 -70.30Q604.00 -70.00 599.40 -70.00Z M729.00 -52.80Q729.00 -36.20 720.40 -23.30Q711.80 -10.40 699.50 -4.30Q687.20 1.80 674.00 1.80Q660.80 1.80 648.40 -4.70Q636.00 -11.20 627.50 -23.90Q619.00 -36.60 619.00 -52.60Q619.00 -76.60 635.80 -92.20Q652.60 -107.80 674.20 -107.80Q695.80 -107.80 712.40 -92.30Q729.00 -76.80 729.00 -52.80Z" fill="#0E1116"/>
+      <path d="M269.30,-88.02L277.32,-64.94L301.75,-64.44L282.28,-49.68L289.36,-26.29L269.30,-40.25L249.24,-26.29L256.32,-49.68L236.85,-64.44L261.28,-64.94Z" fill="#00A0D8" stroke="#FFFFFF"/>
+    <path d="M377.10,-87.95L385.34,-64.24L410.43,-63.73L390.43,-48.57L397.70,-24.55L377.10,-38.88L356.50,-24.55L363.77,-48.57L343.77,-63.73L368.86,-64.24Z" fill="#FFD100" stroke="#FFFFFF"/>
+    <path d="M674.00,-89.30L682.53,-64.75L708.52,-64.22L687.81,-48.51L695.34,-23.63L674.00,-38.48L652.66,-23.63L660.19,-48.51L639.48,-64.22L665.47,-64.75Z" fill="#00A0D8" stroke="#FFFFFF"/>
+  <path d="M25.50,-166.08L32.31,-146.48L53.06,-146.06L36.52,-133.52L42.53,-113.65L25.50,-125.51L8.47,-113.65L14.48,-133.52L-2.06,-146.06L18.69,-146.48Z" fill="#FF0000"/>
+  <g transform="translate(417.8 -140.0) rotate(-6)"><path d="M31.97 -50.59Q41.57 -50.59 47.95 -43.25Q54.34 -35.90 54.34 -25.34V-8.45Q54.34 -6.24 54.19 -5.14Q54.05 -4.03 53.38 -2.69Q52.03 -0.10 45.89 -0.10Q39.07 -0.10 38.02 -3.65Q37.44 -5.28 37.44 -8.54V-25.44Q37.44 -29.38 35.18 -31.58Q32.93 -33.79 29.14 -33.79Q25.34 -33.79 22.99 -31.49Q20.64 -29.18 20.64 -25.44V-8.45Q20.64 -6.24 20.50 -5.14Q20.35 -4.03 19.58 -2.69Q18.34 -0.10 12.19 -0.10Q6.14 -0.10 4.80 -2.69Q4.13 -4.13 3.98 -5.23Q3.84 -6.34 3.84 -8.54V-42.53Q3.84 -44.64 3.98 -45.74Q4.13 -46.85 4.90 -48.19Q6.24 -50.59 12.29 -50.59Q18.14 -50.59 19.49 -48.38Q20.45 -46.75 20.45 -44.45Q20.83 -45.12 22.18 -46.37Q23.52 -47.62 24.77 -48.38Q28.03 -50.59 31.97 -50.59Z M82.48 -0.19Q72.78 -0.19 66.40 -7.54Q60.02 -14.88 60.02 -25.44V-42.24Q60.02 -44.54 60.16 -45.60Q60.30 -46.66 60.98 -48.10Q62.32 -50.69 68.46 -50.69Q75.18 -50.69 76.34 -47.04Q76.91 -45.50 76.91 -42.14V-25.34Q76.91 -21.41 79.17 -19.20Q81.42 -16.99 85.22 -16.99Q89.01 -16.99 91.36 -19.30Q93.71 -21.60 93.71 -25.34V-42.34Q93.71 -44.54 93.86 -45.65Q94.00 -46.75 94.77 -48.19Q96.02 -50.69 102.16 -50.69Q108.21 -50.69 109.55 -48.10Q110.22 -46.66 110.37 -45.55Q110.51 -44.45 110.51 -42.24V-8.26Q110.51 -6.14 110.37 -5.04Q110.22 -3.94 109.46 -2.59Q108.02 -0.10 102.06 -0.10Q96.21 -0.10 94.86 -2.40Q93.90 -4.03 93.90 -6.34Q93.52 -5.66 92.18 -4.42Q90.83 -3.17 89.58 -2.30Q86.32 -0.19 82.48 -0.19Z M155.55 -19.78H132.80Q132.80 -17.09 135.97 -15.26Q139.14 -13.44 142.30 -13.44Q147.87 -13.44 151.04 -14.59L152.10 -14.98Q154.40 -16.03 155.94 -16.03Q159.01 -16.03 161.22 -11.71Q162.46 -9.12 162.46 -7.30Q162.46 1.25 142.02 1.25Q134.91 1.25 129.39 -1.20Q123.87 -3.65 120.80 -7.68Q114.75 -15.46 114.75 -25.06Q114.75 -37.15 122.58 -44.40Q130.40 -51.65 142.11 -51.65Q155.46 -51.65 161.70 -42.24Q164.96 -37.25 164.96 -31.34Q164.96 -25.44 162.03 -22.61Q159.10 -19.78 155.55 -19.78Z M220.18 -49.44Q225.17 -46.46 225.17 -43.10Q225.17 -41.18 223.25 -37.82L203.38 -3.74Q202.42 -2.11 200.30 -0.82Q198.19 0.48 196.13 0.48Q194.06 0.48 192.19 -0.53Q190.32 -1.54 189.55 -2.59L188.69 -3.65L168.72 -37.82Q166.80 -40.99 166.80 -43.01Q166.80 -46.46 171.79 -49.44Q175.44 -51.55 177.55 -51.55Q179.66 -51.55 180.86 -50.26Q182.06 -48.96 183.41 -46.37L195.98 -22.18L208.56 -46.37Q209.62 -48.19 210.14 -49.01Q210.67 -49.82 211.82 -50.64Q212.98 -51.46 214.90 -51.46Q216.82 -51.46 220.18 -49.44Z M279.81 -25.34Q279.81 -17.38 275.68 -11.18Q271.55 -4.99 265.65 -2.06Q259.74 0.86 253.41 0.86Q247.07 0.86 241.12 -2.26Q235.17 -5.38 231.09 -11.47Q227.01 -17.57 227.01 -25.25Q227.01 -36.77 235.07 -44.26Q243.14 -51.74 253.50 -51.74Q263.87 -51.74 271.84 -44.30Q279.81 -36.86 279.81 -25.34Z" fill="#FF0000"/><path d="M253.41,-44.45L257.88,-31.59L271.49,-31.31L260.64,-23.09L264.58,-10.06L253.41,-17.84L242.24,-10.06L246.18,-23.09L235.33,-31.31L248.94,-31.59Z" fill="#FFFFFF" stroke="#FFFFFF"/></g>
+</svg></a>
+    <label style="flex: 1 1 280px; display: flex; align-items: center; gap: 10px; height: 48px; border: 2px solid #C9CED4; border-radius: 4px; padding: 0 14px; box-sizing: border-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B525B" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input type="search" aria-label="Buscar en la tienda" placeholder="¿Qué necesita? Polos, tarjetas, una lona…" style="border: 0; outline: 0; width: 100%; font: 16px Inter, sans-serif; background: transparent">
+    </label>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <a class="btn" href="#seguimiento" style="background: #FFFFFF">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7z"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17.5" cy="18" r="1.8"></circle></svg>Seguimiento</a>
+      <a class="btn" href="#presupuesto" style="background: #D4181F; border-color: #D4181F; color: #FFFFFF">Pedir presupuesto</a>
+      <a class="btn" href="#cesta" style="background: #15181C; color: #FFFFFF">Cesta <span style="background: #FFC400; color: #15181C; border-radius: 3px; padding: 1px 7px; font-size: 13px">0</span></a>
+    </div>
+  </div>
+  <nav aria-label="Familias de producto" style="border-top: 1px solid #DADDE1">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 0 26px; font: 600 15px Inter, sans-serif">
+      
+        <a href="#" style="text-decoration: none; padding: 14px 0; display: block; color:#15181C">Ropa laboral</a>
+      
+        <a href="#" style="text-decoration: none; padding: 14px 0; display: block; color:#15181C">Camisetas</a>
+      
+        <a href="#" style="text-decoration: none; padding: 14px 0; display: block; color:#15181C">Imprenta</a>
+      
+        <a href="#" style="text-decoration: none; padding: 14px 0; display: block; color:#15181C">Rótulos y vinilo</a>
+      
+        <a href="#" style="text-decoration: none; padding: 14px 0; display: block; color:#15181C">Lonas y eventos</a>
+      
+        <a href="#" style="text-decoration: none; padding: 14px 0; display: block; color:#15181C">Regalo publicitario</a>
+      
+        <a href="#" style="text-decoration: none; padding: 14px 0; display: block; color:#15181C">Bodas y peñas</a>
+      
+        <a href="#" style="text-decoration: none; padding: 14px 0; display: block; color:#D4181F">Ofertas</a>
+      
+    </div>
+  </nav>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 28px 24px 12px">
+  <div class="mos" style="display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); grid-template-rows: auto auto; gap: 16px">
+    <div style="grid-row: span 2; background: #FFC400; border-radius: 6px; padding: 44px 44px 0; display: flex; flex-direction: column; gap: 18px; overflow: hidden; position: relative">
+      <p style="margin: 0; font: 700 14px Inter, sans-serif">Serigrafía y bordado en nuestro taller de Tomelloso</p>
+      <h1 class="ti" style="font-size: clamp(46px, 6vw, 76px)">Ropa de trabajo con el nombre de su empresa.</h1>
+      <p style="margin: 0; font-size: 18px; max-width: 46ch; line-height: 1.5">Polos, chalecos, sudaderas y camisetas, marcados por nosotros. Le enseñamos la prueba antes de estampar nada.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px">
+        <a class="btn" href="#ropa" style="background: #15181C; color: #FFFFFF; min-height: 54px; font-size: 17px">Ver ropa laboral</a>
+        <span style="font-weight: 600">Camisetas desde <b style="font-size: 22px">5,90 €</b> la unidad</span>
+      </div>
+      <div style="display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin-top: 6px">
+        <svg viewBox="0 0 220 200" width="250" role="img" aria-label="Polo azul marino con el hueco para su logo"><path d="M80 18c6 10 54 10 60 0l40 14 22 40-30 14-8-14v120c-45 8-95 8-140 0V72l-8 14-30-14 22-40z" fill="#1F2D44"></path><path d="M96 20l14 26 14-26" fill="none" stroke="#33466A" stroke-width="5"></path><path d="M110 46v28" stroke="#33466A" stroke-width="3"></path><rect x="128" y="70" width="40" height="38" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="4 3"></rect><circle cx="148" cy="82" r="7" fill="#FFD400"></circle><circle cx="144" cy="89" r="7" fill="#00A3DC" style="mix-blend-mode: screen"></circle><circle cx="152" cy="89" r="7" fill="#EC008C" style="mix-blend-mode: screen"></circle><text x="148" y="104" text-anchor="middle" font-family="Inter" font-size="7" font-weight="700" fill="#FFFFFF">SU LOGO</text></svg>
+        <svg viewBox="0 0 200 200" width="200" role="img" aria-label="Chaleco reflectante naranja"><path d="M62 16h26l12 30 12-30h26l26 34v140c-34 8-86 8-120 0V50z" fill="#FF7A1A"></path><path d="M100 46v148" stroke="#C85500" stroke-width="3"></path><rect x="36" y="118" width="128" height="14" fill="#D9DEE3"></rect><rect x="36" y="150" width="128" height="14" fill="#D9DEE3"></rect><text x="100" y="94" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="20" fill="#15181C">SU EMPRESA</text></svg>
+      </div>
+    </div>
+
+    <a href="#tarjetas" class="card" style="background: #D4181F; color: #FFFFFF; border-radius: 6px; padding: 34px; text-decoration: none; display: flex; justify-content: space-between; gap: 18px; border: 3px solid transparent">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 class="ti" style="font-size: clamp(34px, 6vw, 52px); color: #FFFFFF">Tarjetas de visita</h2>
+        <p style="margin: 0; font-size: 16px">Cartulina de 350 g, cortadas a filo.</p>
+        <p style="margin: 8px 0 0; font-size: 16px"><b style="font-size: 28px">22 €</b> las 100</p>
+        <span style="margin-top: 8px; font-weight: 700; text-decoration: underline">Encargar tarjetas</span>
+      </div>
+      <svg class="hide-m" viewBox="0 0 120 110" width="150" aria-hidden="true"><rect x="22" y="18" width="88" height="54" rx="3" fill="#FFFFFF" transform="rotate(8 66 45)"></rect><rect x="10" y="36" width="88" height="54" rx="3" fill="#FFFFFF" stroke="#15181C" stroke-width="1.5"></rect><rect x="20" y="48" width="30" height="6" fill="#15181C"></rect><rect x="20" y="60" width="44" height="3" fill="#7C848E"></rect><rect x="20" y="67" width="36" height="3" fill="#7C848E"></rect><circle cx="82" cy="58" r="9" fill="#FFC400"></circle></svg>
+    </a>
+
+    <a href="#rotulos" class="card" style="background: #15181C; color: #FFFFFF; border-radius: 6px; padding: 34px; text-decoration: none; display: flex; justify-content: space-between; gap: 18px; border: 3px solid transparent">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 class="ti" style="font-size: clamp(34px, 6vw, 52px); color: #FFFFFF">Rótulos, vinilo y furgonetas</h2>
+        <p style="margin: 0; font-size: 16px; color: #C3CAD2">Medimos, lo fabricamos aquí y lo colocamos nosotros.</p>
+        <span style="margin-top: 8px; font-weight: 700; text-decoration: underline; color: #FFC400">Pedir que vayan a medir</span>
+      </div>
+      <svg class="hide-m" viewBox="0 0 130 100" width="160" aria-hidden="true"><path d="M8 40h76l16 18h22v26H8z" fill="#FFFFFF"></path><path d="M86 44l12 14H86z" fill="#9FC9E2"></path><rect x="16" y="50" width="56" height="12" fill="#D4181F"></rect><rect x="16" y="66" width="38" height="5" fill="#0087C4"></rect><circle cx="32" cy="86" r="10" fill="#2A3038" stroke="#FFFFFF" stroke-width="3"></circle><circle cx="98" cy="86" r="10" fill="#2A3038" stroke="#FFFFFF" stroke-width="3"></circle></svg>
+    </a>
+  </div>
+</section>
+
+<section id="ropa" style="max-width: 1280px; margin: 0 auto; padding: 48px 24px">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px">
+    <div>
+      <h2 class="ti" style="font-size: clamp(34px, 6vw, 54px)">Lo que más se pide para trabajar</h2>
+      <p style="margin: 8px 0 0; color: #4B525B; font-size: 16.5px">Precio por unidad, con su logo a una tinta en el pecho. Sin IVA.</p>
+    </div>
+    <a href="#" style="font-weight: 700">Ver toda la ropa laboral</a>
+  </div>
+  <div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px">
+    
+      <a href="#" class="card" style="border: 2px solid #DADDE1; border-radius: 6px; text-decoration: none; color: #15181C; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF">
+        <div style="background: #EEF1F4; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; position: relative">
+          <span style="position: absolute; top: 12px; left: 12px; background: #D4181F; color: #FFFFFF; font-weight: 700; font-size: 13px; padding: 3px 8px; border-radius: 3px">-15 %</span>
+          <svg viewBox="0 0 120 100" width="62%" aria-hidden="true"><path d="M44 10c4 7 28 7 32 0l20 7 10 22-15 7-4-7v55c-23 5-45 5-68 0V39l-4 7-15-7 10-22z" fill="#FFFFFF" stroke="#15181C" stroke-opacity=".18" stroke-width="1.2"></path><rect x="66" y="34" width="16" height="15" fill="none" stroke="#7C848E" stroke-opacity=".75" stroke-width=".9" stroke-dasharray="2 1.6"></rect><circle cx="74" cy="39" r="3.2" fill="#FFD400"></circle><circle cx="72.2" cy="42.2" r="3.2" fill="#00A3DC" style="mix-blend-mode: multiply"></circle><circle cx="75.8" cy="42.2" r="3.2" fill="#EC008C" style="mix-blend-mode: multiply"></circle></svg>
+        </div>
+        <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 700">Camisetas serigrafiadas</h3>
+          <p style="margin: 0; font-size: 14px; color: #4B525B">Algodón de 165 g</p>
+          <p style="margin: 10px 0 0; font-size: 14.5px">desde <b style="font-size: 22px; white-space: nowrap">5,90 €</b> / ud.</p>
+          <p style="margin: 0; font-size: 13.5px; color: #4B525B">Pedido mínimo: 20 ud.</p>
+        </div>
+      </a>
+    
+      <a href="#" class="card" style="border: 2px solid #DADDE1; border-radius: 6px; text-decoration: none; color: #15181C; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF">
+        <div style="background: #EEF1F4; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; position: relative">
+          
+          <svg viewBox="0 0 120 100" width="62%" aria-hidden="true"><path d="M44 10c4 7 28 7 32 0l20 7 10 22-15 7-4-7v55c-23 5-45 5-68 0V39l-4 7-15-7 10-22z" fill="#1F2D44" stroke="#15181C" stroke-opacity=".18" stroke-width="1.2"></path><rect x="66" y="34" width="16" height="15" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width=".9" stroke-dasharray="2 1.6"></rect><circle cx="74" cy="39" r="3.2" fill="#FFD400"></circle><circle cx="72.2" cy="42.2" r="3.2" fill="#00A3DC" style="mix-blend-mode: multiply"></circle><circle cx="75.8" cy="42.2" r="3.2" fill="#EC008C" style="mix-blend-mode: multiply"></circle></svg>
+        </div>
+        <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 700">Polos de trabajo</h3>
+          <p style="margin: 0; font-size: 14px; color: #4B525B">Piqué de 200 g, logo bordado</p>
+          <p style="margin: 10px 0 0; font-size: 14.5px">desde <b style="font-size: 22px; white-space: nowrap">15,50 €</b> / ud.</p>
+          <p style="margin: 0; font-size: 13.5px; color: #4B525B">Pedido mínimo: 10 ud.</p>
+        </div>
+      </a>
+    
+      <a href="#" class="card" style="border: 2px solid #DADDE1; border-radius: 6px; text-decoration: none; color: #15181C; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF">
+        <div style="background: #EEF1F4; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; position: relative">
+          
+          <svg viewBox="0 0 120 100" width="62%" aria-hidden="true"><path d="M44 10c4 7 28 7 32 0l20 7 10 22-15 7-4-7v55c-23 5-45 5-68 0V39l-4 7-15-7 10-22z" fill="#3A434E" stroke="#15181C" stroke-opacity=".18" stroke-width="1.2"></path><rect x="66" y="34" width="16" height="15" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width=".9" stroke-dasharray="2 1.6"></rect><circle cx="74" cy="39" r="3.2" fill="#FFD400"></circle><circle cx="72.2" cy="42.2" r="3.2" fill="#00A3DC" style="mix-blend-mode: multiply"></circle><circle cx="75.8" cy="42.2" r="3.2" fill="#EC008C" style="mix-blend-mode: multiply"></circle></svg>
+        </div>
+        <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 700">Sudaderas bordadas</h3>
+          <p style="margin: 0; font-size: 14px; color: #4B525B">Con capucha, 280 g</p>
+          <p style="margin: 10px 0 0; font-size: 14.5px">desde <b style="font-size: 22px; white-space: nowrap">19,50 €</b> / ud.</p>
+          <p style="margin: 0; font-size: 13.5px; color: #4B525B">Pedido mínimo: 10 ud.</p>
+        </div>
+      </a>
+    
+      <a href="#" class="card" style="border: 2px solid #DADDE1; border-radius: 6px; text-decoration: none; color: #15181C; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF">
+        <div style="background: #EEF1F4; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; position: relative">
+          
+          <svg viewBox="0 0 120 100" width="62%" aria-hidden="true"><path d="M44 10c4 7 28 7 32 0l20 7 10 22-15 7-4-7v55c-23 5-45 5-68 0V39l-4 7-15-7 10-22z" fill="#FF7A1A" stroke="#15181C" stroke-opacity=".18" stroke-width="1.2"></path><rect x="66" y="34" width="16" height="15" fill="none" stroke="#15181C" stroke-opacity=".75" stroke-width=".9" stroke-dasharray="2 1.6"></rect><circle cx="74" cy="39" r="3.2" fill="#FFD400"></circle><circle cx="72.2" cy="42.2" r="3.2" fill="#00A3DC" style="mix-blend-mode: multiply"></circle><circle cx="75.8" cy="42.2" r="3.2" fill="#EC008C" style="mix-blend-mode: multiply"></circle></svg>
+        </div>
+        <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 700">Chalecos de alta visibilidad</h3>
+          <p style="margin: 0; font-size: 14px; color: #4B525B">Homologado EN ISO 20471</p>
+          <p style="margin: 10px 0 0; font-size: 14.5px">desde <b style="font-size: 22px; white-space: nowrap">14,50 €</b> / ud.</p>
+          <p style="margin: 0; font-size: 13.5px; color: #4B525B">Pedido mínimo: 10 ud.</p>
+        </div>
+      </a>
+    
+      <a href="#" class="card" style="border: 2px solid #DADDE1; border-radius: 6px; text-decoration: none; color: #15181C; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF">
+        <div style="background: #EEF1F4; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; position: relative">
+          
+          <svg viewBox="0 0 120 100" width="62%" aria-hidden="true"><path d="M44 10c4 7 28 7 32 0l20 7 10 22-15 7-4-7v55c-23 5-45 5-68 0V39l-4 7-15-7 10-22z" fill="#2A3038" stroke="#15181C" stroke-opacity=".18" stroke-width="1.2"></path><rect x="66" y="34" width="16" height="15" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width=".9" stroke-dasharray="2 1.6"></rect><circle cx="74" cy="39" r="3.2" fill="#FFD400"></circle><circle cx="72.2" cy="42.2" r="3.2" fill="#00A3DC" style="mix-blend-mode: multiply"></circle><circle cx="75.8" cy="42.2" r="3.2" fill="#EC008C" style="mix-blend-mode: multiply"></circle></svg>
+        </div>
+        <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 700">Chaquetas softshell</h3>
+          <p style="margin: 0; font-size: 14px; color: #4B525B">Cortavientos e impermeable</p>
+          <p style="margin: 10px 0 0; font-size: 14.5px">desde <b style="font-size: 22px; white-space: nowrap">37,00 €</b> / ud.</p>
+          <p style="margin: 0; font-size: 13.5px; color: #4B525B">Pedido mínimo: 5 ud.</p>
+        </div>
+      </a>
+    
+      <a href="#" class="card" style="border: 2px solid #DADDE1; border-radius: 6px; text-decoration: none; color: #15181C; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF">
+        <div style="background: #EEF1F4; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; position: relative">
+          
+          <svg viewBox="0 0 120 100" width="62%" aria-hidden="true"><path d="M44 10c4 7 28 7 32 0l20 7 10 22-15 7-4-7v55c-23 5-45 5-68 0V39l-4 7-15-7 10-22z" fill="#5B6672" stroke="#15181C" stroke-opacity=".18" stroke-width="1.2"></path><rect x="66" y="34" width="16" height="15" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width=".9" stroke-dasharray="2 1.6"></rect><circle cx="74" cy="39" r="3.2" fill="#FFD400"></circle><circle cx="72.2" cy="42.2" r="3.2" fill="#00A3DC" style="mix-blend-mode: multiply"></circle><circle cx="75.8" cy="42.2" r="3.2" fill="#EC008C" style="mix-blend-mode: multiply"></circle></svg>
+        </div>
+        <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 700">Pantalones y buzos</h3>
+          <p style="margin: 0; font-size: 14px; color: #4B525B">Multibolsillos, para faena</p>
+          <p style="margin: 10px 0 0; font-size: 14.5px">desde <b style="font-size: 22px; white-space: nowrap">29,00 €</b> / ud.</p>
+          <p style="margin: 0; font-size: 13.5px; color: #4B525B">Pedido mínimo: 5 ud.</p>
+        </div>
+      </a>
+    
+      <a href="#" class="card" style="border: 2px solid #DADDE1; border-radius: 6px; text-decoration: none; color: #15181C; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF">
+        <div style="background: #EEF1F4; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; position: relative">
+          
+          <svg viewBox="0 0 120 100" width="62%" aria-hidden="true"><path d="M44 10c4 7 28 7 32 0l20 7 10 22-15 7-4-7v55c-23 5-45 5-68 0V39l-4 7-15-7 10-22z" fill="#7A1020" stroke="#15181C" stroke-opacity=".18" stroke-width="1.2"></path><rect x="66" y="34" width="16" height="15" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width=".9" stroke-dasharray="2 1.6"></rect><circle cx="74" cy="39" r="3.2" fill="#FFD400"></circle><circle cx="72.2" cy="42.2" r="3.2" fill="#00A3DC" style="mix-blend-mode: multiply"></circle><circle cx="75.8" cy="42.2" r="3.2" fill="#EC008C" style="mix-blend-mode: multiply"></circle></svg>
+        </div>
+        <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 700">Delantales de hostelería</h3>
+          <p style="margin: 0; font-size: 14px; color: #4B525B">Loneta resistente</p>
+          <p style="margin: 10px 0 0; font-size: 14.5px">desde <b style="font-size: 22px; white-space: nowrap">12,50 €</b> / ud.</p>
+          <p style="margin: 0; font-size: 13.5px; color: #4B525B">Pedido mínimo: 10 ud.</p>
+        </div>
+      </a>
+    
+      <a href="#" class="card" style="border: 2px solid #DADDE1; border-radius: 6px; text-decoration: none; color: #15181C; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF">
+        <div style="background: #EEF1F4; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; position: relative">
+          
+          <svg viewBox="0 0 120 100" width="62%" aria-hidden="true"><path d="M44 10c4 7 28 7 32 0l20 7 10 22-15 7-4-7v55c-23 5-45 5-68 0V39l-4 7-15-7 10-22z" fill="#0087C4" stroke="#15181C" stroke-opacity=".18" stroke-width="1.2"></path><rect x="66" y="34" width="16" height="15" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width=".9" stroke-dasharray="2 1.6"></rect><circle cx="74" cy="39" r="3.2" fill="#FFD400"></circle><circle cx="72.2" cy="42.2" r="3.2" fill="#00A3DC" style="mix-blend-mode: multiply"></circle><circle cx="75.8" cy="42.2" r="3.2" fill="#EC008C" style="mix-blend-mode: multiply"></circle></svg>
+        </div>
+        <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 700">Gorras bordadas</h3>
+          <p style="margin: 0; font-size: 14px; color: #4B525B">Visera curva, regulable</p>
+          <p style="margin: 10px 0 0; font-size: 14.5px">desde <b style="font-size: 22px; white-space: nowrap">7,00 €</b> / ud.</p>
+          <p style="margin: 0; font-size: 13.5px; color: #4B525B">Pedido mínimo: 25 ud.</p>
+        </div>
+      </a>
+    
+  </div>
+  <p style="margin: 14px 0 0; font-size: 13px; color: #69717B">Precios del catálogo de prueba de la web, para ver cómo quedaría.</p>
+</section>
+
+<section style="background: #15181C; color: #FFFFFF">
+  <div class="g2" style="max-width: 1280px; margin: 0 auto; padding: 64px 24px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <h2 class="ti" style="font-size: clamp(38px, 6vw, 60px); color: #FFFFFF">Del boceto a la prenda, sin salir del taller.</h2>
+      
+        <div style="display: flex; gap: 18px; align-items: flex-start">
+          <span style="flex: 0 0 46px; height: 46px; border-radius: 4px; background: #0087C4; color: #15181C; display: flex; align-items: center; justify-content: center; font: 800 24px 'Barlow Condensed', sans-serif">1</span>
+          <div><h3 style="margin: 0 0 4px; font-size: 19px">Nos manda el logo</h3><p style="margin: 0; color: #C3CAD2; font-size: 16px; line-height: 1.5">Aunque sea una foto del móvil o una tarjeta vieja: lo redibujamos nosotros.</p></div>
+        </div>
+      
+        <div style="display: flex; gap: 18px; align-items: flex-start">
+          <span style="flex: 0 0 46px; height: 46px; border-radius: 4px; background: #FFC400; color: #15181C; display: flex; align-items: center; justify-content: center; font: 800 24px 'Barlow Condensed', sans-serif">2</span>
+          <div><h3 style="margin: 0 0 4px; font-size: 19px">Le enseñamos la prueba</h3><p style="margin: 0; color: #C3CAD2; font-size: 16px; line-height: 1.5">Ve cómo queda en la prenda. Nada entra en máquina sin su visto bueno.</p></div>
+        </div>
+      
+        <div style="display: flex; gap: 18px; align-items: flex-start">
+          <span style="flex: 0 0 46px; height: 46px; border-radius: 4px; background: #FFFFFF; color: #15181C; display: flex; align-items: center; justify-content: center; font: 800 24px 'Barlow Condensed', sans-serif">3</span>
+          <div><h3 style="margin: 0 0 4px; font-size: 19px">Lo estampamos y se lo lleva</h3><p style="margin: 0; color: #C3CAD2; font-size: 16px; line-height: 1.5">Lo recoge en el taller o se lo acercamos si está en Tomelloso.</p></div>
+        </div>
+      
+    </div>
+    <svg viewBox="0 0 420 320" role="img" aria-label="Pantalla de serigrafía con la rasqueta pasando tinta roja sobre una camiseta" style="width: 100%; height: auto"><rect x="30" y="250" width="360" height="22" rx="3" fill="#2A3038"></rect><path d="M120 120c8 12 72 12 80 0l46 16 24 46-34 16-10-18v72H94v-72l-10 18-34-16 24-46z" fill="#F2F3F4"></path><rect x="70" y="60" width="280" height="150" fill="none" stroke="#9AA3AC" stroke-width="12"></rect><rect x="76" y="66" width="268" height="138" fill="#FFFFFF" fill-opacity=".06"></rect><text x="160" y="182" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="34" fill="#D4181F">NUEVO</text><path d="M232 54l64 0 6 86-76 0z" fill="#3A434E"></path><rect x="220" y="134" width="96" height="12" rx="3" fill="#FFC400"></rect><path d="M228 146h80" stroke="#D4181F" stroke-width="6" stroke-linecap="round"></path><path d="M40 30v24M28 42h24M380 30v24M368 42h24" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.5"></path><circle cx="40" cy="42" r="7" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.5"></circle><circle cx="380" cy="42" r="7" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.5"></circle></svg>
+  </div>
+</section>
+
+<section style="background: #FFC400">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 52px 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 22px">
+      <h2 class="ti" style="font-size: clamp(34px, 6vw, 54px)">Ofertas de esta semana</h2>
+      <p style="margin: 0; font-weight: 700">Hasta el domingo. Después vuelven a su precio.</p>
+    </div>
+    <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px">
+      
+        <a href="#" style="background: #FFFFFF; border-radius: 6px; padding: 24px; text-decoration: none; color: #15181C; display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 2px solid #15181C">
+          <div><h3 style="margin: 0; font-size: 19px">Camisetas serigrafiadas</h3><p style="margin: 6px 0 0; font-size: 15px; color: #4B525B">20 unidades, logo a una tinta</p><p style="margin: 10px 0 0"><s style="color: #69717B">118 €</s> <b style="font-size: 24px; white-space: nowrap">100,30 €</b></p></div>
+          <span style="background: #D4181F; color: #FFFFFF; font: 800 30px 'Barlow Condensed', sans-serif; padding: 10px 12px; border-radius: 4px; white-space: nowrap">-15 %</span>
+        </a>
+      
+        <a href="#" style="background: #FFFFFF; border-radius: 6px; padding: 24px; text-decoration: none; color: #15181C; display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 2px solid #15181C">
+          <div><h3 style="margin: 0; font-size: 19px">Flyers A5</h3><p style="margin: 6px 0 0; font-size: 15px; color: #4B525B">250 unidades en couché de 135 g</p><p style="margin: 10px 0 0"><s style="color: #69717B">39 €</s> <b style="font-size: 24px; white-space: nowrap">31,20 €</b></p></div>
+          <span style="background: #D4181F; color: #FFFFFF; font: 800 30px 'Barlow Condensed', sans-serif; padding: 10px 12px; border-radius: 4px; white-space: nowrap">-20 %</span>
+        </a>
+      
+        <a href="#" style="background: #FFFFFF; border-radius: 6px; padding: 24px; text-decoration: none; color: #15181C; display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 2px solid #15181C">
+          <div><h3 style="margin: 0; font-size: 19px">Lona publicitaria</h3><p style="margin: 6px 0 0; font-size: 15px; color: #4B525B">2 m² con ojales cada 50 cm</p><p style="margin: 10px 0 0"><s style="color: #69717B">38 €</s> <b style="font-size: 24px; white-space: nowrap">28,50 €</b></p></div>
+          <span style="background: #D4181F; color: #FFFFFF; font: 800 30px 'Barlow Condensed', sans-serif; padding: 10px 12px; border-radius: 4px; white-space: nowrap">-25 %</span>
+        </a>
+      
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 64px">
+  <div class="g2" style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px">
+    <form id="seguimiento" onsubmit="return false" style="border: 3px solid #15181C; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+      <h2 class="ti" style="font-size: clamp(30px, 6vw, 46px)">¿Cómo va mi pedido?</h2>
+      <p style="margin: 0; color: #4B525B; font-size: 16px">Escriba la referencia que le dimos al encargar y el teléfono que nos dejó.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14.5px">Referencia<input placeholder="NI-2026-0007" style="height: 50px; border: 2px solid #C9CED4; border-radius: 4px; padding: 0 14px; font: 16px Inter, sans-serif"></label>
+        <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14.5px">Teléfono<input inputmode="tel" placeholder="600 000 000" style="height: 50px; border: 2px solid #C9CED4; border-radius: 4px; padding: 0 14px; font: 16px Inter, sans-serif"></label>
+      </div>
+      <button type="button" class="btn" style="background: #15181C; color: #FFFFFF; align-self: flex-start; min-height: 52px; cursor: pointer">Consultar el estado</button>
+    </form>
+    <div style="background: #EEF1F4; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+      <h2 class="ti" style="font-size: clamp(30px, 6vw, 46px)">Venga al taller</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6">C/ Orense, 17<br>13700 Tomelloso, Ciudad Real</p>
+      <p style="margin: 0; font-size: 17px">Teléfono <a href="tel:926505821" style="font-weight: 800; white-space: nowrap">926 505 821</a></p>
+      <p style="margin: 0; font-size: 15.5px; color: #4B525B">Lunes a viernes, de 9:00 a 14:00 y de 17:00 a 20:00</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+        <a class="btn" href="#presupuesto" style="background: #D4181F; border-color: #D4181F; color: #FFFFFF">Pedir presupuesto</a>
+        <a class="btn" href="#" style="background: #FFFFFF">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background: #15181C; color: #C3CAD2">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+    <div style="display: flex; gap: 4px" aria-hidden="true"><span style="width: 28px; height: 8px; background: #0087C4"></span><span style="width: 28px; height: 8px; background: #EC008C"></span><span style="width: 28px; height: 8px; background: #FFC400"></span><span style="width: 28px; height: 8px; background: #FFFFFF"></span></div>
+    <p style="margin: 0; font-size: 14px">© 2026 Nuevo Impacto Soluciones Gráficas S.L. · Tomelloso</p>
+  </div>
+</footer>
+</div>
+
+</body></html>
