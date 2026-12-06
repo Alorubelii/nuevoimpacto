@@ -13,8 +13,9 @@
 <style>
 /* ============================================================
    NUEVO IMPACTO — tienda + panel de administración
-   Un solo archivo. Datos en localStorage, sincronización
-   opcional con Firestore desde Admin › Ajustes › Firebase.
+   Un solo archivo. Con FB_CONFIG puesto (sección 4 del script)
+   los datos viven en Firestore y las reglas de firestore.rules
+   deciden quién ve qué. Sin él, modo demostración en el navegador.
    ============================================================ */
 :root{
   --ink:#0E1116; --ink-70:#4A525C; --muted:#69717B;
@@ -481,6 +482,8 @@ table.adm tr:hover td{background:#FCFCFD}
 .login .box .mk{width:46px;height:46px;border-radius:11px;background:var(--ink);display:grid;place-items:center;color:#fff;margin:0 auto 16px}
 .login input{width:100%;text-align:center;font-family:var(--f-mono);font-size:22px;letter-spacing:.4em;border:1.5px solid var(--line);border-radius:10px;padding:14px;margin:18px 0 12px;outline:0}
 .login input:focus{border-color:var(--ink)}
+.login input.txt{font-family:var(--f-body);font-size:17px;letter-spacing:0;text-align:left;margin:6px 0 14px;padding:13px 14px}
+.login .lg-lab{display:block;text-align:left;font-size:14px;font-weight:600;margin-top:6px}
 
 /* las ilustraciones son escenas con fondo propio: llenan el hueco */
 .card .thumb{padding:0}
@@ -1613,9 +1616,16 @@ footer{padding-bottom:max(28px, env(safe-area-inset-bottom))}
     <h3>Panel interno</h3>
     <p style="font-size:14px;color:var(--muted);margin-top:6px">Introduce el PIN para gestionar catálogo y pedidos.</p>
     <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" aria-label="PIN">
+    <div id="login-nube" hidden>
+      <label class="lg-lab" for="lg-mail">Correo</label>
+      <input class="txt" id="lg-mail" type="email" autocomplete="username" placeholder="correo del taller">
+      <label class="lg-lab" for="lg-pass">Contraseña</label>
+      <input class="txt" id="lg-pass" type="password" autocomplete="current-password">
+    </div>
     <button class="btn block pink" id="pin-ok">Entrar</button>
     <button class="linkbtn" id="pin-x" style="margin-top:16px">Volver a la tienda</button>
-    <p class="mono" style="font-size:11px;color:var(--muted);margin-top:18px">PIN del prototipo: 1234</p>
+    <button class="linkbtn" id="lg-olvido" style="margin-top:10px" hidden>He olvidado la contraseña</button>
+    <p class="mono" id="pin-demo" style="font-size:11px;color:var(--muted);margin-top:18px">PIN del prototipo: 1234</p>
   </div>
 </div>
 
@@ -2441,45 +2451,243 @@ try{ cesta = JSON.parse(localStorage.getItem(CKEY)) || []; }catch(e){ cesta = []
 const saveCesta = ()=>{ try{ localStorage.setItem(CKEY, JSON.stringify(cesta)); }catch(e){} };
 
 /* ============================================================
-   4. SINCRONIZACIÓN OPCIONAL CON FIRESTORE
+   4. BASE DE DATOS EN LA NUBE (FIREBASE)
+   Con FB_CONFIG vacío la web va en modo demostración: todo se guarda
+   en este navegador y el panel se abre con el PIN.
+   Con FB_CONFIG puesto:
+    · el catálogo se lee de Firestore y lo ve todo el mundo;
+    · pedidos y consultas se envían a Firestore y solo el taller los lee;
+    · el panel se abre con correo y contraseña de una cuenta de "admins".
+   Quién puede leer y escribir cada cosa lo deciden las reglas de
+   Firestore (firestore.rules), no este código: aunque alguien lo lea
+   o lo cambie, no llega a nada privado.
    ============================================================ */
-let fb = {app:null, db:null, ref:null, mods:null, listo:false, ignorar:false};
+const FB_CONFIG = null;          // ← aquí va la configuración del proyecto
+const MODO_NUBE = !!FB_CONFIG;
+const FBV = '10.12.0';
+const PUBLICAS = ['settings','cats','opts','products','menu','perks','pasos','tecnicas',
+                  'servicios','historia','sectores','specs','oferta'];
+let fb = {listo:false, admin:false, user:null, m:null, a:null, db:null, auth:null,
+          pedidos:{}, consultas:{}, fotos:{}, cat:'', subs:[], arranque:null};
 
-async function fbInit(){
-  const cfg = DB.settings.fb;
-  if(!cfg){ syncEstado(false,'Solo este dispositivo'); return; }
+// los pedidos y consultas de ejemplo no pintan nada en la web de verdad
+if(MODO_NUBE){ DB.orders = []; DB.consultas = []; }
+
+const esSubida = v => String(v||'').startsWith('data:');
+const tieneFoto = v => !!v && !String(v).startsWith('fb:');
+
+/* Huella del seguimiento: referencia + teléfono. Es el nombre del documento
+   en "seguimiento", así que sin saber las dos cosas no se encuentra. */
+async function huellaSeg(ref, tel){
+  const t = String(ref||'').trim().toUpperCase().replace(/\s+/g,'') + '|' + soloNumero(tel);
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+const datosSeguimiento = o => ({
+  ref:o.id, fecha:o.fecha, estado:o.estado,
+  resumen:(o.lineas||[]).map(l=>l.nom).join(', ').slice(0,580),
+  pagado:(o.pago && o.pago.estado) || 'Pendiente', ts:Date.now()});
+// las fotos del catálogo no viajan dentro del pedido: con la referencia basta
+const sinFotos = o => Object.assign({}, o, {lineas:(o.lineas||[]).map(l=>
+  Object.assign({}, l, {img: esSubida(l.img) ? '' : (l.img||'')}))});
+
+/* Lo que ve todo el mundo. Las fotos subidas van cada una en su documento
+   (Firestore no deja guardar más de 1 MB en uno solo). */
+function aPublico(){
+  const out = {}, fotos = {};
+  PUBLICAS.forEach(k=> out[k] = clone(DB[k]));
+  delete out.settings.pin; delete out.settings.fb;
+  out.products.forEach(p=>{ if(esSubida(p.img)){ fotos['p_'+p.id]=p.img; p.img='fb:p_'+p.id; } });
+  out.cats.forEach(c=>{ if(esSubida(c.img)){ fotos['c_'+c.id]=c.img; c.img='fb:c_'+c.id; } });
+  return {json: JSON.stringify(out), fotos};
+}
+function ponerFotos(){
+  const f = v => (typeof v==='string' && v.startsWith('fb:') && fb.fotos[v.slice(3)]) ? fb.fotos[v.slice(3)] : v;
+  DB.products.forEach(p=> p.img = f(p.img));
+  DB.cats.forEach(c=> c.img = f(c.img));
+}
+function aplicarCatalogo(json){
+  if(!json || json === fb.cat) return;
+  let d; try{ d = JSON.parse(json); }catch(e){ return; }
+  fb.cat = json;
+  const pin = DB.settings.pin;
+  PUBLICAS.forEach(k=>{ if(d[k]!==undefined) DB[k] = d[k]; });
+  DB.settings.pin = pin;
+  ponerFotos();
+  try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){}
+  renderTienda();
+  if(enAdmin()) admRender();
+}
+
+function fbInit(){
+  if(!MODO_NUBE){ syncEstado(false,'Solo este navegador'); return Promise.resolve(); }
+  if(!fb.arranque) fb.arranque = conectarNube();
+  return fb.arranque;
+}
+async function conectarNube(){
   try{
     syncEstado(false,'Conectando…');
-    const appMod = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
-    const fsMod  = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
-    fb.mods = fsMod;
-    fb.app  = appMod.initializeApp(typeof cfg==='string' ? JSON.parse(cfg) : cfg);
-    fb.db   = fsMod.getFirestore(fb.app);
-    fb.ref  = fsMod.doc(fb.db, 'sitio', 'datos');
-    fsMod.onSnapshot(fb.ref, snap=>{
-      if(!snap.exists()) { fbPush(); return; }
-      const remoto = snap.data();
-      if(remoto && remoto.json && remoto.json !== JSON.stringify(DB)){
-        try{
-          DB = JSON.parse(remoto.json);
-          renderTienda();
-          if(!$('#admin').classList.contains('hidden')) admRender();
-          toast('Datos actualizados desde la nube');
-        }catch(e){}
-      }
-    }, err=> syncEstado(false,'Error de conexión'));
+    const base = `https://www.gstatic.com/firebasejs/${FBV}/`;
+    const [ap, fs, au] = await Promise.all([
+      import(base+'firebase-app.js'), import(base+'firebase-firestore.js'), import(base+'firebase-auth.js')]);
+    fb.m = fs; fb.a = au;
+    const app = ap.getApps().length ? ap.getApp() : ap.initializeApp(FB_CONFIG);
+    fb.db = fs.getFirestore(app);
+    fb.auth = au.getAuth(app);
+    auth = {mod:au, obj:fb.auth};
+    fs.onSnapshot(fs.doc(fb.db,'publico','catalogo'), snap=>{
+      fb.catExiste = snap.exists();
+      if(fb.catExiste) aplicarCatalogo(snap.data().json);
+      else if(fb.admin) fbPush();                   // primera vez: el panel sube su catálogo
+    }, ()=>{});
+    fs.onSnapshot(fs.collection(fb.db,'fotos'), snap=>{
+      snap.docChanges().forEach(ch=>{
+        if(ch.type==='removed') delete fb.fotos[ch.doc.id];
+        else fb.fotos[ch.doc.id] = ch.doc.data().img;
+      });
+      ponerFotos(); renderTienda();
+    }, ()=>{});
+    au.onAuthStateChanged(fb.auth, cambioDeSesion);
     fb.listo = true;
-    syncEstado(true,'Sincronizado');
+    syncEstado(true,'Conectado');
   }catch(e){
-    fb.listo = false;
-    syncEstado(false,'Sin conexión con Firebase');
+    fb.listo = false; fb.arranque = null;
+    syncEstado(false,'Sin conexión con la base de datos');
   }
 }
-async function fbPush(){
-  if(!fb.listo) return;
-  try{ await fb.mods.setDoc(fb.ref, {json: JSON.stringify(DB), ts: Date.now()}); }
-  catch(e){ syncEstado(false,'No se ha podido subir'); }
+
+/* Quién hay al otro lado: nadie, un cliente o alguien del taller */
+async function cambioDeSesion(u){
+  fb.user = u || null;
+  fb.subs.forEach(f=>{ try{ f(); }catch(e){} }); fb.subs = [];
+  let admin = false;
+  if(u){
+    try{ admin = (await fb.m.getDoc(fb.m.doc(fb.db,'admins',u.uid))).exists(); }
+    catch(e){ admin = false; }
+  }
+  fb.admin = admin;
+  if(admin){
+    escucharPrivado();
+    if(fb.catExiste === false) fbPush();           // base de datos recién estrenada
+  }
+  else { DB.orders = []; DB.consultas = []; fb.pedidos = {}; fb.consultas = {}; }
+  sesionCliente(u && !admin ? u : null);
+  if(!admin && enAdmin()) salirDelPanel();
+  if(admin && ses.get('ni_admin')==='1' && !enAdmin()) abrirAdmin();
 }
+
+function escucharPrivado(){
+  const {onSnapshot, collection} = fb.m;
+  // Si un documento llega igual que lo que acabamos de subir, se conserva el
+  // objeto que ya había: así no se pierde lo que esté abierto en el panel.
+  const leer = (snap, actual, conocidos, orden)=>{
+    const previos = {}; actual.forEach(x=> previos[x.id] = x);
+    const lista = [];
+    snap.forEach(d=>{
+      const j = d.data().json;
+      if(conocidos[d.id] === j && previos[d.id]){ lista.push(previos[d.id]); return; }
+      try{ const x = JSON.parse(j); conocidos[d.id] = j; lista.push(x); }catch(e){}
+    });
+    Object.keys(conocidos).forEach(id=>{ if(!snap.docs.some(d=>d.id===id)) delete conocidos[id]; });
+    return lista.sort(orden);
+  };
+  const reciente = (a,b)=> String(b.fecha||'').localeCompare(String(a.fecha||'')) || String(b.id).localeCompare(String(a.id));
+  fb.subs.push(onSnapshot(collection(fb.db,'pedidos'), snap=>{
+    DB.orders = leer(snap, DB.orders, fb.pedidos, reciente);
+    if(enAdmin()) admRender();
+  }, ()=> syncEstado(false,'Sin permiso para ver los pedidos')));
+  fb.subs.push(onSnapshot(collection(fb.db,'consultas'), snap=>{
+    DB.consultas = leer(snap, DB.consultas, fb.consultas, reciente);
+    if(enAdmin()) admRender();
+  }, ()=>{}));
+}
+
+/* Lo que cambia el taller en el panel se sube solo, medio segundo después */
+async function fbPush(){
+  // hasta saber qué hay en la nube no se sube nada: no vaya a pisarse con
+  // lo que tuviera guardado este navegador de otra vez
+  if(!fb.listo || !fb.admin || fb.catExiste === undefined) return;
+  const {doc, setDoc, deleteDoc} = fb.m;
+  try{
+    const pub = aPublico();
+    if(pub.json !== fb.cat){
+      // primero las fotos, para que la tienda nunca apunte a una que no existe
+      for(const [id, img] of Object.entries(pub.fotos)){
+        if(fb.fotos[id] === img) continue;
+        if(img.length > 900000){ toast('Una foto pesa demasiado y no se ha subido'); continue; }
+        await setDoc(doc(fb.db,'fotos',id), {img});
+        fb.fotos[id] = img;
+      }
+      const antes = fb.cat;
+      fb.cat = pub.json;
+      try{ await setDoc(doc(fb.db,'publico','catalogo'), {json:pub.json, ts:Date.now()}); }
+      catch(e){ fb.cat = antes; throw e; }
+      for(const id of Object.keys(fb.fotos))
+        if(!(id in pub.fotos)){ await deleteDoc(doc(fb.db,'fotos',id)); delete fb.fotos[id]; }
+    }
+    await subirLista('pedidos', DB.orders, fb.pedidos, true);
+    await subirLista('consultas', DB.consultas, fb.consultas, false);
+    syncEstado(true,'Guardado en la nube');
+  }catch(e){
+    syncEstado(false,'No se ha podido guardar');
+    toast('No se ha podido guardar en la nube. Revise la conexión.');
+  }
+}
+async function subirLista(col, lista, conocidos, esPedido){
+  const {doc, setDoc, deleteDoc} = fb.m;
+  const vivos = new Set();
+  for(const x of lista){
+    const j = JSON.stringify(esPedido ? sinFotos(x) : x);
+    vivos.add(x.id);
+    const antes = conocidos[x.id];
+    if(antes === j) continue;
+    conocidos[x.id] = j;
+    await setDoc(doc(fb.db,col,x.id), esPedido ? {json:j, uid:x.uid||'', ts:Date.now()} : {json:j, ts:Date.now()});
+    if(esPedido) await moverSeguimiento(antes ? JSON.parse(antes) : null, x);
+  }
+  for(const id of Object.keys(conocidos)){
+    if(vivos.has(id)) continue;
+    const antes = conocidos[id]; delete conocidos[id];
+    await deleteDoc(doc(fb.db,col,id));
+    if(esPedido) await moverSeguimiento(JSON.parse(antes), null);
+  }
+}
+// si cambia el teléfono de un pedido, el seguimiento cambia de huella
+async function moverSeguimiento(antes, ahora){
+  const {doc, setDoc, deleteDoc} = fb.m;
+  const hA = antes ? await huellaSeg(antes.id, antes.tel) : null;
+  const hN = ahora ? await huellaSeg(ahora.id, ahora.tel) : null;
+  if(hA && hA !== hN) await deleteDoc(doc(fb.db,'seguimiento',hA));
+  if(hN) await setDoc(doc(fb.db,'seguimiento',hN), datosSeguimiento(ahora));
+}
+
+/* Lo que envía un cliente: se espera a que llegue antes de darle las gracias */
+async function enviarPedidoNube(o){
+  await fbInit();
+  if(!fb.listo) throw new Error('sin conexión');
+  const {doc, setDoc} = fb.m;
+  const j = JSON.stringify(sinFotos(o));
+  await setDoc(doc(fb.db,'pedidos',o.id), {json:j, uid:o.uid||'', ts:Date.now()});
+  await setDoc(doc(fb.db,'seguimiento', await huellaSeg(o.id, o.tel)), datosSeguimiento(o));
+  fb.pedidos[o.id] = j;
+}
+async function enviarConsultaNube(c){
+  await fbInit();
+  if(!fb.listo) throw new Error('sin conexión');
+  const j = JSON.stringify(c);
+  await fb.m.setDoc(fb.m.doc(fb.db,'consultas',c.id), {json:j, ts:Date.now()});
+  fb.consultas[c.id] = j;
+}
+async function pedidosDelCliente(){
+  await fbInit();
+  if(!fb.listo || !fb.user) return [];
+  const {query, collection, where, getDocs} = fb.m;
+  const s = await getDocs(query(collection(fb.db,'pedidos'), where('uid','==',fb.user.uid)));
+  const lista = [];
+  s.forEach(d=>{ try{ lista.push(JSON.parse(d.data().json)); }catch(e){} });
+  return lista.sort((a,b)=> String(b.fecha).localeCompare(String(a.fecha)));
+}
+
 function syncEstado(ok, txt){
   const s = $('#sync'); if(!s) return;
   s.classList.toggle('on', !!ok);
@@ -2548,11 +2756,11 @@ function escena(svg){
     .replace(/id="(g-[a-z]+)"/g,      (m,i)=>`id="${i}-${n}"`)
     .replace(/url\(#(g-[a-z]+)\)/g, (m,i)=>`url(#${i}-${n})`);
 }
-const foto = p => p.img
+const foto = p => tieneFoto(p.img)
   ? `<img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy">`
   : escena(ART[p.art] || ART.flyer);
 /* igual para las familias, que también admiten foto propia */
-const fotoCat = c => c.img
+const fotoCat = c => tieneFoto(c.img)
   ? `<img src="${esc(c.img)}" alt="${esc(c.nom)}" loading="lazy">`
   : escena(ART[c.ico] || ART.flyer);
 
@@ -3279,25 +3487,20 @@ const iniciales = n => (n||'?').trim().split(/\s+/).slice(0,2).map(p=>p[0]).join
 const nombreCorto = () => usuario ? usuario.nombre.split(' ')[0] : '';
 
 async function authInit(){
-  if(!DB.settings.fb) return;                       // sin Firebase, modo local
-  try{
-    const cfg = typeof DB.settings.fb==='string' ? JSON.parse(DB.settings.fb) : DB.settings.fb;
-    const appMod  = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
-    const authMod = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
-    const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
-    auth = {mod:authMod, obj:authMod.getAuth(app)};
-    authMod.onAuthStateChanged(auth.obj, u=>{
-      if(u){
-        usuario = Object.assign({}, usuario, {
-          uid:u.uid, email:u.email, local:false,
-          nombre:(usuario && usuario.nombre) || u.displayName || u.email.split('@')[0]
-        });
-      } else if(usuario && !usuario.local){
-        usuario = null;                              // sesión cerrada desde otro sitio
-      }
-      guardarUsuario(); pintarCuenta();
+  if(!MODO_NUBE) return;                            // sin Firebase, modo local
+  await fbInit();
+}
+/* Un cliente que entra o sale con su cuenta de Firebase */
+function sesionCliente(u){
+  if(u){
+    usuario = Object.assign({}, usuario, {
+      uid:u.uid, email:u.email, local:false,
+      nombre:(usuario && usuario.nombre) || u.displayName || (u.email||'').split('@')[0]
     });
-  }catch(e){ auth = null; }
+  } else if(usuario && !usuario.local){
+    usuario = null;                                  // sesión cerrada
+  }
+  guardarUsuario(); pintarCuenta();
 }
 
 function pintarCuenta(){
@@ -3448,10 +3651,16 @@ function dlgCuenta(modo){
 
 /* Pedidos de quien ha entrado: por identificador de cuenta o, para los que
    hizo como invitado antes de registrarse, por el mismo correo. */
-function misPedidos(){
-  const mios = DB.orders.filter(o=>
-    (usuario.uid && o.uid === usuario.uid) ||
-    (usuario.email && (o.email||'').toLowerCase() === usuario.email.toLowerCase()));
+async function misPedidos(){
+  let mios;
+  if(MODO_NUBE){
+    try{ mios = await pedidosDelCliente(); }
+    catch(e){ toast('No hemos podido cargar sus pedidos. Inténtelo en un momento.'); return; }
+  } else {
+    mios = DB.orders.filter(o=>
+      (usuario.uid && o.uid === usuario.uid) ||
+      (usuario.email && (o.email||'').toLowerCase() === usuario.email.toLowerCase()));
+  }
   dlg('Mis pedidos', mios.length ? mios.map(o=>`
       <div class="mispedidos">
         <div><span class="ref">${o.id}</span>
@@ -3578,6 +3787,11 @@ function instruccionesPago(metodo, ref, total){
 
 function nuevoRef(){
   const y=new Date().getFullYear();
+  if(MODO_NUBE){
+    // sin letras que se confundan (O/0, I/1) para dictarla por teléfono
+    const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    return `NI-${y}-${[...crypto.getRandomValues(new Uint8Array(5))].map(b=>abc[b%32]).join('')}`;
+  }
   const n=DB.orders.filter(o=>o.id.includes(String(y))).length + 9;
   return `NI-${y}-${String(n).padStart(4,'0')}`;
 }
@@ -3621,18 +3835,28 @@ function abrirCheckout(){
     cw.appendChild(b);
   });
 
-  $('#c-ok').onclick = ()=>{
+  $('#c-ok').onclick = async ()=>{
     const nom=$('#c-nom').value.trim(), tel=$('#c-tel').value.trim();
     if(!nom || !tel){ toast('Necesitamos nombre y teléfono'); return; }
     const ref=nuevoRef();
     const total=Math.round(base*(1+DB.settings.iva/100)*100)/100;
-    DB.orders.unshift({
+    const pedido = {
       id:ref, fecha:hoy(), cliente:nom, tel, email:$('#c-mail').value.trim(),
       entrega:$('#c-ent').value, notas:$('#c-not').value.trim(), estado:'Nuevo',
       uid: usuario ? usuario.uid : '', invitado: !usuario,
       lineas:clone(cesta), base:Math.round(base*100)/100,
       pago:{metodo, estado:'Pendiente', pedido:importeAhora(total), enlace:''}
-    });
+    };
+    if(MODO_NUBE){
+      const bt=$('#c-ok'); bt.disabled=true; bt.textContent='Enviando…';
+      try{ await enviarPedidoNube(pedido); }
+      catch(e){
+        bt.disabled=false; bt.textContent='Enviar pedido';
+        toast('No se ha podido enviar. Revise la conexión o llámenos al '+DB.settings.tel);
+        return;
+      }
+    }
+    DB.orders.unshift(pedido);
     if(usuario){
       usuario = Object.assign({}, usuario, {tel:$('#c-tel').value.trim() || usuario.tel});
       guardarUsuario();
@@ -3664,7 +3888,7 @@ function soloNumero(t){
   return n.startsWith('34') && n.length > 9 ? n.slice(2) : n;
 }
 
-function consultarPedido(){
+async function consultarPedido(){
   const caja = $('#sg-res');
   const ref = $('#sg-ref').value.trim().toUpperCase().replace(/\s+/g,'');
   const tel = soloNumero($('#sg-tel').value);
@@ -3675,7 +3899,26 @@ function consultarPedido(){
     aviso('Hacen falta las dos cosas: la referencia del pedido y el teléfono que nos dejó al encargarlo.');
     return;
   }
-  const o = DB.orders.find(x => x.id.toUpperCase() === ref);
+  let o = null;
+  if(MODO_NUBE){
+    aviso('Buscando su pedido…');
+    try{
+      await fbInit();
+      if(!fb.listo) throw new Error('sin conexión');
+      const s = await fb.m.getDoc(fb.m.doc(fb.db,'seguimiento', await huellaSeg(ref, tel)));
+      if(s.exists()){
+        const d = s.data();
+        o = {id:d.ref, fecha:d.fecha, estado:d.estado, tel,
+             lineas:String(d.resumen||'').split(', ').filter(Boolean).map(nom=>({nom})),
+             pago:{estado:d.pagado}};
+      }
+    }catch(e){
+      aviso('Ahora mismo no podemos consultarlo. Inténtelo en un momento o llámenos al '+esc(DB.settings.tel)+'.');
+      return;
+    }
+  } else {
+    o = DB.orders.find(x => x.id.toUpperCase() === ref);
+  }
   // Mismo mensaje si la referencia no existe o si el teléfono no cuadra: así
   // nadie puede ir probando referencias para averiguar cuáles son buenas.
   if(!o || soloNumero(o.tel) !== tel){
@@ -3786,16 +4029,28 @@ $('#btn-cuenta').onclick=e=>{ e.stopPropagation(); menuCuenta(); };
 $('#sg-ok').onclick=consultarPedido;
 ['#sg-ref','#sg-tel'].forEach(s=>
   $(s).addEventListener('keydown', e=>{ if(e.key==='Enter') consultarPedido(); }));
-$('#w-send').onclick=()=>{
+$('#w-send').onclick=async ()=>{
   const nom=$('#w-nom').value.trim();
   if(!nom){ $('#w-nom').focus(); toast('Necesitamos su nombre'); return; }
-  DB.consultas.unshift({id:uid(), fecha:hoy(), nom, tel:$('#w-tel').value.trim(), email:'',
+  const c = {id:uid(), fecha:hoy(), nom, tel:$('#w-tel').value.trim(), email:'',
     contacto:$('#w-tel').value.trim(),
-    trabajo:'Candidatura · '+$('#w-area').value, msg:$('#w-msg').value.trim(), leida:false, resp:''});
-  save(false);
+    trabajo:'Candidatura · '+$('#w-area').value, msg:$('#w-msg').value.trim(), leida:false, resp:''};
+  if(!await mandarConsulta(c, '#w-send')) return;
   $('#w-nom').value=''; $('#w-tel').value=''; $('#w-msg').value='';
   toast('Candidatura enviada. Gracias.');
 };
+/* Guarda una consulta: en la nube espera a que llegue antes de dar las gracias */
+async function mandarConsulta(c, boton){
+  if(MODO_NUBE){
+    const b=$(boton), txt=b.textContent; b.disabled=true; b.textContent='Enviando…';
+    try{ await enviarConsultaNube(c); }
+    catch(e){ toast('No se ha podido enviar. Llámenos al '+DB.settings.tel); return false; }
+    finally{ b.disabled=false; b.textContent=txt; }
+  }
+  DB.consultas.unshift(c);
+  save(false);
+  return true;
+}
 $('#anadido-ver').onclick=()=>{ $('#anadido').classList.remove('on'); abrirCapa('#drawer'); };
 document.addEventListener('click', e=>{
   const m=$('#menucuenta');
@@ -3814,17 +4069,17 @@ $('#q').addEventListener('input', e=>{
   cerrarMenu(); pintarNav(); pintarGrid();
 });
 $('#cat-cerrar').onclick=cerrarCatalogo;
-$('#f-send').onclick=()=>{
+$('#f-send').onclick=async ()=>{
   const nom=$('#f-nom').value.trim();
   const tel=$('#f-tel').value.trim();
   const mail=$('#f-mail').value.trim();
   if(!nom){ $('#f-nom').focus(); toast('Necesitamos un nombre para responderle'); return; }
   if(!tel && !mail){ $('#f-tel').focus(); toast('Déjenos un teléfono o un correo para responderle'); return; }
   if(mail && !mail.includes('@')){ $('#f-mail').focus(); toast('Ese correo no parece correcto'); return; }
-  DB.consultas.unshift({id:uid(), fecha:hoy(), nom, tel, email:mail,
+  const c = {id:uid(), fecha:hoy(), nom, tel, email:mail,
     contacto:[tel, mail].filter(Boolean).join(' · '),
-    trabajo:$('#f-tra').value, msg:$('#f-msg').value.trim(), leida:false, resp:''});
-  save(false);
+    trabajo:$('#f-tra').value, msg:$('#f-msg').value.trim(), leida:false, resp:''};
+  if(!await mandarConsulta(c, '#f-send')) return;
   ['#f-nom','#f-tel','#f-mail','#f-msg'].forEach(s=>$(s).value='');
   toast('Consulta enviada. Le respondemos hoy mismo.');
 };
@@ -3840,11 +4095,53 @@ const totalCon = o => Math.round(o.base*(1+DB.settings.iva/100)*100)/100;
 const ESTPILL={'Nuevo':'new','Presupuestado':'quo','En producción':'pro','Enviado':'sen','Entregado':'don','Cancelado':'can'};
 let seccion='panel', admBusca='', admCat='todo', admEst='todo';
 
-$('#btn-admin').onclick=()=>{ $('#login').classList.remove('hidden'); setTimeout(()=>$('#pin').focus(),50); };
-$('#pin-x').onclick=()=>{ $('#login').classList.add('hidden'); $('#pin').value=''; };
+if(MODO_NUBE){
+  $('#pin').hidden = true; $('#pin-demo').hidden = true;
+  $('#login-nube').hidden = false; $('#lg-olvido').hidden = false;
+  $('#login .box p').textContent = 'Entre con el correo y la contraseña del taller.';
+}
+$('#btn-admin').onclick=()=>{
+  if(MODO_NUBE && fb.admin){ ses.set('ni_admin','1'); abrirAdmin(); return; }
+  $('#login').classList.remove('hidden');
+  setTimeout(()=>$(MODO_NUBE ? '#lg-mail' : '#pin').focus(),50);
+};
+$('#pin-x').onclick=()=>{ $('#login').classList.add('hidden'); $('#pin').value=''; $('#lg-pass').value=''; };
 $('#pin-ok').onclick=entrar;
-$('#pin').addEventListener('keydown', e=>{ if(e.key==='Enter') entrar(); });
+['#pin','#lg-mail','#lg-pass'].forEach(s=> $(s).addEventListener('keydown', e=>{ if(e.key==='Enter') entrar(); }));
+$('#lg-olvido').onclick=async ()=>{
+  const mail=$('#lg-mail').value.trim();
+  if(!mail){ $('#lg-mail').focus(); toast('Escriba primero su correo'); return; }
+  await fbInit();
+  try{ await fb.a.sendPasswordResetEmail(fb.auth, mail); toast('Le hemos mandado un correo para poner una contraseña nueva'); }
+  catch(e){ toast('No se ha podido enviar el correo. Revise la dirección.'); }
+};
+async function entrarNube(){
+  const mail=$('#lg-mail').value.trim(), pass=$('#lg-pass').value;
+  if(!mail || !pass){ toast('Escriba el correo y la contraseña'); return; }
+  const b=$('#pin-ok'); b.disabled=true; b.textContent='Entrando…';
+  try{
+    await fbInit();
+    if(!fb.listo){ toast('No hay conexión con la base de datos'); return; }
+    const cred = await fb.a.signInWithEmailAndPassword(fb.auth, mail, pass);
+    const esAdmin = (await fb.m.getDoc(fb.m.doc(fb.db,'admins',cred.user.uid))).exists();
+    if(!esAdmin){
+      await fb.a.signOut(fb.auth);
+      toast('Esta cuenta no tiene permiso para entrar al panel');
+      return;
+    }
+    $('#lg-pass').value='';
+    $('#login').classList.add('hidden');
+    ses.set('ni_admin','1');
+    abrirAdmin();
+  }catch(e){
+    const c = (e && e.code) || '';
+    toast(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c) ? 'Correo o contraseña incorrectos'
+        : c==='auth/too-many-requests' ? 'Demasiados intentos. Espere unos minutos.'
+        : 'No se ha podido entrar. Revise la conexión.');
+  }finally{ b.disabled=false; b.textContent='Entrar'; }
+}
 function entrar(){
+  if(MODO_NUBE){ entrarNube(); return; }
   if($('#pin').value !== String(DB.settings.pin)){ toast('PIN incorrecto'); $('#pin').value=''; return; }
   $('#pin').value='';
   $('#login').classList.add('hidden');
@@ -3859,9 +4156,15 @@ function abrirAdmin(){
   admRender();
   fbInit();
 }
-$('#adm-ver').onclick=()=>{ $('#admin').classList.add('hidden'); $('#tienda').style.display=''; document.body.style.overflow=''; renderTienda(); };
-$('#adm-out').onclick=()=>{ ses.del('ni_admin'); $('#adm-ver').onclick(); toast('Sesión cerrada'); };
-if(ses.get('ni_admin')==='1') setTimeout(abrirAdmin,0);
+function salirDelPanel(){ $('#admin').classList.add('hidden'); $('#tienda').style.display=''; document.body.style.overflow=''; renderTienda(); }
+$('#adm-ver').onclick=salirDelPanel;
+$('#adm-out').onclick=()=>{
+  ses.del('ni_admin'); salirDelPanel();
+  if(MODO_NUBE && fb.auth) fb.a.signOut(fb.auth);
+  toast('Sesión cerrada');
+};
+// en la nube el panel se reabre solo cuando Firebase confirma la cuenta
+if(!MODO_NUBE && ses.get('ni_admin')==='1') setTimeout(abrirAdmin,0);
 if(location.hash==='#admin') $('#login').classList.remove('hidden');
 
 const SECS=[
@@ -5142,18 +5445,14 @@ function secAjustes(){
       <div class="field"><label>Zona de reparto incluido</label><input data-s="reparto" value="${esc(s.reparto)}"></div>
       <div class="field"><label>Color de acento</label><input type="color" data-s="acento" value="${s.acento}" style="height:44px;padding:4px"></div>
     </div>
-    <div class="field" style="max-width:220px"><label>PIN del panel</label><input data-s="pin" value="${esc(s.pin)}">
+${MODO_NUBE ? '' : `    <div class="field" style="max-width:220px"><label>PIN del panel</label><input data-s="pin" value="${esc(s.pin)}">
       <div class="hint">Esto no es seguridad real: cualquiera con el archivo puede verlo. Sirve para que nadie toque el panel por error.</div></div>
-    </div></div>
+`}    </div></div>
 
-    <div class="panel"><h3>Sincronizar entre dispositivos (Firebase)</h3><div class="pad">
-      <div class="note"><b>Opcional</b>Sin esto, los datos viven solo en este navegador. Pegando la configuración de tu proyecto de Firebase, catálogo y pedidos se comparten entre el taller y el móvil.</div>
-      <div class="field"><label>Configuración de Firebase (JSON)</label>
-        <textarea id="fbcfg" style="min-height:120px;font-family:var(--f-mono);font-size:12.5px" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'>${s.fb ? esc(typeof s.fb==='string'?s.fb:JSON.stringify(s.fb)) : ''}</textarea>
-        <div class="hint">Necesita una colección <span class="mono">sitio</span> con un documento <span class="mono">datos</span>. Reglas de escritura: ábrelas solo para usuarios autenticados si vas a usarlo en producción.</div>
-      </div>
-      <div style="display:flex;gap:8px"><button class="btn sm" id="fb-save">Guardar y conectar</button>
-      <button class="btn ghost sm" id="fb-off">Desconectar</button></div>
+    <div class="panel"><h3>Dónde se guardan los datos</h3><div class="pad">
+      ${MODO_NUBE
+        ? `<div class="note"><b>En la nube</b>Catálogo, pedidos y consultas se guardan en la base de datos del taller. Se ven igual desde el ordenador y desde el móvil, y solo entran las cuentas autorizadas.</div>`
+        : `<div class="note"><b>Modo demostración</b>Los datos se guardan solo en este navegador y el panel se abre con el PIN. Cuando se conecte la base de datos, todo pasará a la nube y se entrará con correo y contraseña.</div>`}
     </div></div>
 
     <div class="panel"><h3>Copia de seguridad</h3><div class="pad">
@@ -5191,13 +5490,6 @@ function secAjustes(){
         Si te acercas al límite, sube los JPG al repositorio y en cada producto escribe la ruta en vez de subir el archivo.</div>`;
   })();
 
-  $('#fb-save').onclick=async()=>{
-    const v=$('#fbcfg').value.trim();
-    if(!v){ toast('Pega la configuración primero'); return; }
-    try{ JSON.parse(v); }catch(e){ toast('Ese JSON no es válido'); return; }
-    DB.settings.fb = v; save(false); await fbInit(); toast('Configuración guardada');
-  };
-  $('#fb-off').onclick=()=>{ DB.settings.fb=null; fb.listo=false; save(false); syncEstado(false,'Solo este dispositivo'); secAjustes(); toast('Sincronización desactivada'); };
   $('#exp').onclick=()=>descargar(`nuevoimpacto-${hoy()}.json`,
                                   JSON.stringify(DB,null,2), 'application/json');
   $('#imp').onclick=()=>$('#impf').click();
@@ -5215,9 +5507,13 @@ function secAjustes(){
   };
   $('#reset').onclick=()=>{
     confirmar('Restaurar datos de ejemplo',
-      'Se pierden el catálogo, los precios, los textos y los pedidos que tengas guardados, y vuelve todo como venía de fábrica.',
+      MODO_NUBE ? 'Se pierden el catálogo, los precios y los textos, y vuelven como venían de fábrica. Los pedidos y las consultas no se tocan.'
+               : 'Se pierden el catálogo, los precios, los textos y los pedidos que tengas guardados, y vuelve todo como venía de fábrica.',
       'Restaurar todo', ()=>{
-        DB=clone(DEMO); save(); admRender(); toast('Datos de ejemplo restaurados');
+        const ped = DB.orders, con = DB.consultas;
+        DB=clone(DEMO);
+        if(MODO_NUBE){ DB.orders = ped; DB.consultas = con; }
+        save(); admRender(); toast('Datos de ejemplo restaurados');
       });
   };
 }

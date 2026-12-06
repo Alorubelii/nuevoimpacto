@@ -1,0 +1,94 @@
+rules_version = '2';
+
+// ============================================================
+//  REGLAS DE LA BASE DE DATOS · Nuevo Impacto
+//
+//  Se pegan en Firebase › Firestore Database › Reglas › Publicar.
+//
+//  Quién puede hacer qué:
+//   · Cualquiera ve el catálogo y las fotos (es lo que enseña la tienda).
+//   · Cualquiera puede ENVIAR un pedido o una consulta, pero no leer
+//     los de los demás ni cambiarlos después.
+//   · El seguimiento se consulta con la huella de referencia + teléfono:
+//     sin conocer los dos no se encuentra nada, y no se puede listar.
+//   · Un cliente con cuenta ve solo sus propios pedidos.
+//   · Solo las cuentas que estén en la colección "admins" (se añaden a
+//     mano desde la consola de Firebase) entran al panel y tocan datos.
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function conSesion() {
+      return request.auth != null;
+    }
+    function esAdmin() {
+      return conSesion()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // el uid que se apunta en un pedido o es el de quien lo envía o va vacío
+    function uidValido(u) {
+      return u == '' || (conSesion() && u == request.auth.uid);
+    }
+
+    // ---- Catálogo, textos y ajustes que ve la tienda ----
+    match /publico/{doc} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // ---- Fotos subidas desde el panel (una por documento) ----
+    match /fotos/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // ---- Pedidos ----
+    match /pedidos/{pedido} {
+      allow create: if esAdmin()
+                    || request.resource.data.keys().hasOnly(['json', 'uid', 'ts'])
+                    && request.resource.data.json is string
+                    && request.resource.data.json.size() < 300000
+                    && request.resource.data.uid is string
+                    && uidValido(request.resource.data.uid)
+                    && request.resource.data.ts is int
+                    && pedido.matches('NI-[0-9]{4}-[A-Z0-9]{4,8}');
+      allow read: if esAdmin()
+                  || (conSesion() && resource.data.uid == request.auth.uid);
+      allow update, delete: if esAdmin();
+    }
+
+    // ---- Consultas y presupuestos que llegan desde la web ----
+    match /consultas/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['json', 'ts'])
+                    && request.resource.data.json is string
+                    && request.resource.data.json.size() < 20000
+                    && request.resource.data.ts is int;
+      allow read, update, delete: if esAdmin();
+    }
+
+    // ---- Seguimiento "¿Cómo va mi pedido?" ----
+    // El id del documento es la huella SHA-256 de referencia + teléfono.
+    // Se puede pedir uno concreto (get) pero nunca listar la colección.
+    match /seguimiento/{huella} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if esAdmin()
+                    || (request.resource.data.keys().hasOnly(['ref', 'fecha', 'estado', 'resumen', 'pagado', 'ts'])
+                        && request.resource.data.estado == 'Nuevo'
+                        && request.resource.data.pagado == 'Pendiente'
+                        && request.resource.data.resumen is string
+                        && request.resource.data.resumen.size() < 600
+                        && huella.size() == 64);
+      allow update, delete: if esAdmin();
+    }
+
+    // ---- Quién es administrador ----
+    // Se crean a mano en la consola. Cada uno solo puede mirar el suyo,
+    // para que la web sepa si debe abrirle el panel.
+    match /admins/{uid} {
+      allow read: if conSesion() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
