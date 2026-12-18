@@ -2450,6 +2450,10 @@ try{
 ['settings','cats','opts','products','menu','perks','pasos','tecnicas','servicios','historia','sectores','specs','orders','consultas'].forEach(k=>{
   if(DB[k]===undefined) DB[k] = clone(DEMO[k]);
 });
+// los productos de proveedor (Cifra) vienen siempre del código: stock y fotos al día,
+// aunque el navegador tenga guardado un catálogo de antes
+DB.products = DB.products.filter(p=>p.prov!=='cifra')
+  .concat(clone(DEMO.products.filter(p=>p.prov==='cifra')));
 if(!DB.settings.pago) DB.settings.pago = clone(DEMO.settings.pago);
 if(!DB.oferta) DB.oferta = clone(DEMO.oferta);
 // la oferta de ejemplo caduca el domingo de esta semana
