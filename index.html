@@ -256,6 +256,16 @@ section{padding:64px 0}
 .mb-left .art img{width:100%;height:100%;object-fit:cover;border-radius:9px}
 .cart-line .mini img{width:100%;height:100%;object-fit:cover;border-radius:7px}
 .tmini img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.stk-card{font-size:13px;color:var(--muted);margin-top:6px}
+.stk{font-weight:600}.stk.ok{color:#1d7a3e}.stk.no{color:#c0161c}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sws .sw{display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:center;text-align:left;
+  padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font:inherit;min-height:44px}
+.sws .sw i{grid-row:span 2;width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.sws .sw b{font-size:14px}.sws .sw span{font-size:12px;color:#1d7a3e}
+.sws .sw.poco span{color:#a35b00}.sws .sw.no{opacity:.5;cursor:not-allowed}.sws .sw.no span{color:#c0161c}
+.sws .sw[aria-pressed=true]{border-color:var(--ink,#1E2832);box-shadow:0 0 0 2px var(--ink,#1E2832) inset}
+.stk-aviso{margin:8px 0 0;font-size:13px;color:#a35b00}
 .fotobox{border:1.5px dashed var(--line);border-radius:9px;padding:14px;text-align:center;font-size:13px;color:var(--muted)}
 .fotobox img{max-height:120px;width:auto;margin:0 auto 10px;border-radius:6px}
 .medidor{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 6px}
@@ -2342,7 +2352,19 @@ const DEMO = {
     {id:'p65',cat:'textil',nom:'Sudaderas infantiles',art:'sudadera',tech:'Bordado · 280 g',desc:'Con capucha y bolsillo, de 4 a 14 años. La prenda de clase que más dura.',tiers:[[10,158,''],[25,350,''],[50,630,'']],badge:'',pub:['nino'],on:true},
     {id:'p66',cat:'textil',nom:'Camisetas entalladas de mujer',art:'camiseta',tech:'Serigrafía · corte entallado',desc:'Corte femenino en algodón peinado, de la XS a la XXL. Cae mejor que la unisex.',tiers:[[20,126,''],[50,262,''],[100,448,'']],badge:'',pub:['mujer'],on:true},
     {id:'p67',cat:'textil',nom:'Blusas y camisas de trabajo',art:'camiseta',tech:'Bordado · popelín',desc:'Camisa de uniforme en popelín, en corte de hombre y de mujer. Con el logo al pecho.',tiers:[[10,185,''],[25,420,''],[50,760,'']],badge:'',pub:['hombre','mujer'],on:true},
-    {id:'p68',cat:'celebra',nom:'Conjuntos de bautizo',art:'camiseta',tech:'Bordado · algodón',desc:'Body y babero a juego con el nombre y la fecha, en caja de regalo.',tiers:[[5,68,''],[10,120,''],[25,270,'']],badge:'',pub:['bebe'],on:true}
+    {id:'p68',cat:'celebra',nom:'Conjuntos de bautizo',art:'camiseta',tech:'Bordado · algodón',desc:'Body y babero a juego con el nombre y la fecha, en caja de regalo.',tiers:[[5,68,''],[10,120,''],[25,270,'']],badge:'',pub:['bebe'],on:true},
+    /* Catálogo de Cifra (regalo publicitario): fotos y stock del proveedor, precio de venta propio */
+    {"id": "cf01", "cat": "regalo", "nom": "Abridor chancla \"Baby\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "10015", "img": "https://www.publicatalogue.com/image/cache/data/10015-AZ-500x500.jpg", "colores": {"AZ": "+1000", "BL": "+1000", "RS": "+1000"}, "prov": "cifra", "tiers": [[100, 258.0, ""], [250, 607.5, ""], [500, 1165.0, ""], [1000, 2260.0, ""]], "badge": "", "on": true},
+    {"id": "cf02", "cat": "regalo", "nom": "Llavero de aluminio \"Runy\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "10848", "img": "https://www.publicatalogue.com/image/cache/data/10848-AZ-500x500.jpg", "colores": {"AZ": "+2000", "PT": "+2000", "VE": "+2000"}, "prov": "cifra", "tiers": [[100, 232.0, ""], [250, 542.5, ""], [500, 1035.0, ""], [1000, 2000.0, ""]], "badge": "", "on": true},
+    {"id": "cf03", "cat": "regalo", "nom": "Llavero abridor \"Tibet\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-458", "img": "https://www.publicatalogue.com/image/cache/data/B-458-AM-500x500.jpg", "colores": {"AM": "+8000", "AZ": "+25000", "LI": "+8000", "NA": "+8000", "NE": "+12000", "PT": "+12000", "RO": "+15000", "VE": "+12000"}, "prov": "cifra", "tiers": [[100, 96.0, ""], [250, 202.5, ""], [500, 355.0, ""], [1000, 640.0, ""]], "badge": "", "on": true},
+    {"id": "cf04", "cat": "regalo", "nom": "Llavero guitarra", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-460", "img": "https://www.publicatalogue.com/image/cache/data/B-460-AZ-500x500.jpg", "colores": {"AZ": "+2000", "NE": 1678, "PT": 323, "RO": 4, "VE": "+2000"}, "prov": "cifra", "tiers": [[100, 112.0, ""], [250, 242.5, ""], [500, 435.0, ""], [1000, 800.0, ""]], "badge": "", "on": true},
+    {"id": "cf05", "cat": "regalo", "nom": "Llavero caballito de mar", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-461", "img": "https://www.publicatalogue.com/image/cache/data/B-461-NE-500x500.jpg", "colores": {"AZ": 0, "NE": "+2000", "PT": 1425, "RO": 0}, "prov": "cifra", "tiers": [[100, 126.0, ""], [250, 277.5, ""], [500, 505.0, ""], [1000, 940.0, ""]], "badge": "", "on": true},
+    {"id": "cf06", "cat": "regalo", "nom": "Llavero raspa de pez", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-462", "img": "https://www.publicatalogue.com/image/cache/data/B-462-AZ-500x500.jpg", "colores": {"AZ": 136, "NE": "+2000", "RO": 1852, "VE": 1440}, "prov": "cifra", "tiers": [[100, 126.0, ""], [250, 277.5, ""], [500, 505.0, ""], [1000, 940.0, ""]], "badge": "", "on": true},
+    {"id": "cf07", "cat": "regalo", "nom": "Llavero \"Pádel\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-470", "img": "https://www.publicatalogue.com/image/cache/data/B-470-AZ-500x500.jpg", "colores": {"AZ": 1786, "NE": 1432, "PT": 422, "RO": "+2000", "VE": "+2000"}, "prov": "cifra", "tiers": [[100, 124.0, ""], [250, 272.5, ""], [500, 495.0, ""], [1000, 920.0, ""]], "badge": "", "on": true},
+    {"id": "cf08", "cat": "regalo", "nom": "Llavero \"Bike\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-471", "img": "https://www.publicatalogue.com/image/cache/data/B-471-AZ-500x500.jpg", "colores": {"AZ": "+8000", "NE": 3304, "PT": "+5000", "RO": 0, "VE": "+5000"}, "prov": "cifra", "tiers": [[100, 118.0, ""], [250, 257.5, ""], [500, 465.0, ""], [1000, 860.0, ""]], "badge": "", "on": true},
+    {"id": "cf09", "cat": "regalo", "nom": "Llavero moto", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-477", "img": "https://www.publicatalogue.com/image/cache/data/B-477-AZ-500x500.jpg", "colores": {"AZ": 4031, "NE": "+5000", "PT": 3844, "RO": 2341, "VE": 242}, "prov": "cifra", "tiers": [[100, 116.0, ""], [250, 252.5, ""], [500, 455.0, ""], [1000, 840.0, ""]], "badge": "", "on": true},
+    {"id": "cf10", "cat": "regalo", "nom": "Llavero \"Tiburón\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-480", "img": "https://www.publicatalogue.com/image/cache/data/B-480-AZ-500x500.jpg", "colores": {"AZ": "+2000", "NE": "+2000", "PT": 1930, "RO": 1800, "VE": 371}, "prov": "cifra", "tiers": [[100, 120.0, ""], [250, 262.5, ""], [500, 475.0, ""], [1000, 880.0, ""]], "badge": "", "on": true},
+    {"id": "cf11", "cat": "regalo", "nom": "Llavero \"Lagarto Ibiza\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-481", "img": "https://www.publicatalogue.com/image/cache/data/B-481-AZ-500x500.jpg", "colores": {"AZ": "+2000", "NE": "+2000", "PT": "+2000", "RO": "+2000", "VE": "+2000"}, "prov": "cifra", "tiers": [[100, 108.0, ""], [250, 232.5, ""], [500, 415.0, ""], [1000, 760.0, ""]], "badge": "", "on": true}
   ],
   servicios:[
     {tag:'OFFSET',      t:'Imprenta y papelería', s:'Tarjetas, flyers, talonarios y todo el papel del negocio. Tiradas cortas en digital y largas en offset.'},
@@ -2756,6 +2778,18 @@ function escena(svg){
     .replace(/id="(g-[a-z]+)"/g,      (m,i)=>`id="${i}-${n}"`)
     .replace(/url\(#(g-[a-z]+)\)/g, (m,i)=>`url(#${i}-${n})`);
 }
+/* Productos de proveedor (Cifra): colores con su stock y una foto por color.
+   El stock "+2000" significa "más de 2.000". El precio de compra no está aquí. */
+const COLOR_PROV = {AZ:['Azul','#1f5fbf'],BL:['Blanco','#f4f4f4'],RS:['Rosa','#f28bb8'],PT:['Plata','#b9bcc0'],
+  VE:['Verde','#2f9e4f'],AM:['Amarillo','#f2c21b'],LI:['Lila','#9b7bd0'],NA:['Naranja','#f07a1a'],NE:['Negro','#222222'],RO:['Rojo','#d3171c']};
+const stockN = v => typeof v==='string' ? +v.replace(/\D/g,'') : +v;
+const stockTxt = v => { const n=stockN(v);
+  if(typeof v==='string') return ['ok', `Más de ${n.toLocaleString('es-ES')} uds.`];
+  if(!n) return ['no','Agotado'];
+  return [n<500?'poco':'ok', `${n<500?'Últimas ':''}${n.toLocaleString('es-ES')} uds.`]; };
+const fotoColor = (p,k) => p.ref ? `https://www.publicatalogue.com/image/cache/data/${p.ref}-${k}-500x500.jpg` : p.img;
+const conStock = p => p.colores ? Object.keys(p.colores).filter(k=>stockN(p.colores[k])>0) : [];
+let colorSel = '';
 const foto = p => tieneFoto(p.img)
   ? `<img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy">`
   : escena(ART[p.art] || ART.flyer);
@@ -3064,6 +3098,9 @@ function tarjeta(p){
           ${d?`<span class="antes">${eur(desde)}</span>`:''}
           <span>${porTirada(p)?'desde ':''}${esc(tierLabel(p.tiers[0]))}</span>
         </div>
+        ${p.colores ? `<div class="stk-card">${conStock(p).length
+            ? `<span class="stk ok">En stock</span> · ${conStock(p).length} de ${Object.keys(p.colores).length} colores`
+            : '<span class="stk no">Sin stock ahora</span>'}</div>` : ''}
       </div>
     </div>
     <div class="acciones">
@@ -3127,6 +3164,16 @@ function pintarPrecio(){
   $('#m-price').textContent = eur(r.total);
   $('#m-unit').innerHTML = (r.dto ? `<span class="antes">${eur(r.bruto)}</span> · ` : '')
     + (udActual ? `sin IVA · ${eur(r.total/r.qty)} por unidad` : 'sin IVA');
+  avisoStock();
+}
+/* Si piden más unidades de las que hay en ese color, se avisa (sin bloquear:
+   el taller puede ofrecer otro color o esperar a la reposición). */
+function avisoStock(){
+  const a = document.getElementById('stk-aviso');
+  if(!a || !actual || !actual.colores || !colorSel) return;
+  const n = stockN(actual.colores[colorSel]), q = +actual.tiers[selTier][0];
+  a.hidden = q <= n;
+  a.textContent = `En ${COLOR_PROV[colorSel]?.[0]||colorSel} quedan ${n.toLocaleString('es-ES')} uds. y pide ${q.toLocaleString('es-ES')}. Le avisaremos para elegir otro color o esperar a la reposición.`;
 }
 function abrirProducto(p){
   actual=p; selTier=0; sel={}; archivo=''; udActual=porTirada(p);
@@ -3166,6 +3213,27 @@ function abrirProducto(p){
   }
 
   let nPaso = per ? 3 : 2;
+  colorSel = '';
+  if(p.colores){
+    const cols = Object.keys(p.colores);
+    colorSel = conStock(p)[0] || '';
+    const gc=document.createElement('div'); gc.className='opt-group';
+    gc.innerHTML=`<div class="paso"><span class="n">${nPaso++}</span><span class="t">Color<em>stock del almacén, al día</em></span></div>
+      <div class="sws">${cols.map(k=>{ const [c,t]=stockTxt(p.colores[k]);
+        return `<button type="button" class="sw ${c}" data-k="${k}" aria-pressed="${k===colorSel}" ${c==='no'?'disabled':''}>
+          <i style="background:${COLOR_PROV[k]?.[1]||'#ccc'}"></i><b>${esc(COLOR_PROV[k]?.[0]||k)}</b><span>${esc(t)}</span></button>`;}).join('')}</div>
+      <p class="stk-aviso" id="stk-aviso" hidden></p>`;
+    box.appendChild(gc);
+    const ponColor = k=>{
+      colorSel = k;
+      gc.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===k));
+      $('#m-sku').textContent = `${p.ref}-${k} · ${catNom(p.cat)}`;
+      $('#m-art').innerHTML = `<img src="${esc(fotoColor(p,k))}" alt="${esc(p.nom)}">`;
+      avisoStock();
+    };
+    gc.querySelectorAll('.sw:not([disabled])').forEach(b=> b.onclick=()=>ponColor(b.dataset.k));
+    if(colorSel) ponColor(colorSel);
+  }
   grupos(p.cat).forEach(o=>{
     sel[o.id]=0;
     const g=document.createElement('div'); g.className='opt-group';
@@ -3196,9 +3264,11 @@ function abrirProducto(p){
 }
 $('#m-add').onclick=()=>{
   const r=calcular();
-  const especs = grupos(actual.cat).map(o=>o.ch[sel[o.id]].n).join(' · ');
+  if(actual.colores && !colorSel){ toast('Este producto no tiene stock ahora mismo'); return; }
+  let especs = grupos(actual.cat).map(o=>o.ch[sel[o.id]].n).join(' · ');
+  if(colorSel) especs = `Color ${COLOR_PROV[colorSel]?.[0]||colorSel} (${actual.ref}-${colorSel})` + (especs ? ' · ' + especs : '');
   const extra = resumenPers();
-  cesta.push({pid:actual.id, nom:actual.nom, art:actual.art, img:actual.img||'',
+  cesta.push({pid:actual.id, nom:actual.nom, art:actual.art, img:colorSel ? fotoColor(actual,colorSel) : (actual.img||''),
               dto:r.dto||0,
               cant:r.label, especs: extra ? especs + ' · ' + extra : especs,
               archivo, precio:r.total,
