@@ -266,6 +266,9 @@ section{padding:64px 0}
 .sws .sw.poco span{color:#a35b00}.sws .sw.no{opacity:.5;cursor:not-allowed}.sws .sw.no span{color:#c0161c}
 .sws .sw[aria-pressed=true]{border-color:var(--ink,#1E2832);box-shadow:0 0 0 2px var(--ink,#1E2832) inset}
 .stk-aviso{margin:8px 0 0;font-size:13px;color:#a35b00}
+/* fotos de proveedor: el producto entero, sin recortar ni ampliar */
+.card .thumb img.pv,.mb-left .art img.pv{object-fit:contain;background:#fff;padding:8%}
+.megaitem .ico img{width:100%;height:100%;object-fit:contain;border-radius:4px}
 .fotobox{border:1.5px dashed var(--line);border-radius:9px;padding:14px;text-align:center;font-size:13px;color:var(--muted)}
 .fotobox img{max-height:120px;width:auto;margin:0 auto 10px;border-radius:6px}
 .medidor{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 6px}
@@ -2797,7 +2800,7 @@ const fotoColor = (p,k) => p.ref ? `https://www.publicatalogue.com/image/cache/d
 const conStock = p => p.colores ? Object.keys(p.colores).filter(k=>stockN(p.colores[k])>0) : [];
 let colorSel = '';
 const foto = p => tieneFoto(p.img)
-  ? `<img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy">`
+  ? `<img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy"${p.prov?' class="pv"':''}>`
   : escena(ART[p.art] || ART.flyer);
 /* igual para las familias, que también admiten foto propia */
 const fotoCat = c => tieneFoto(c.img)
@@ -3234,7 +3237,7 @@ function abrirProducto(p){
       colorSel = k;
       gc.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===k));
       $('#m-sku').textContent = `${p.ref}-${k} · ${catNom(p.cat)}`;
-      $('#m-art').innerHTML = `<img src="${esc(fotoColor(p,k))}" alt="${esc(p.nom)}">`;
+      $('#m-art').innerHTML = `<img src="${esc(fotoColor(p,k))}" alt="${esc(p.nom)}" class="pv">`;
       avisoStock();
     };
     gc.querySelectorAll('.sw:not([disabled])').forEach(b=> b.onclick=()=>ponColor(b.dataset.k));
