@@ -268,11 +268,61 @@ section{padding:64px 0}
 .sws .sw[aria-pressed=true]{border-color:var(--ink,#1E2832);box-shadow:0 0 0 2px var(--ink,#1E2832) inset}
 .stk-aviso{margin:8px 0 0;font-size:13px;color:#a35b00}
 /* fotos de proveedor: el producto entero, sin recortar ni ampliar */
-.card .thumb:has(img.pv),.mb-left .art:has(img.pv),.cat-tile .ico:has(img[src*="publicatalogue"]){background:#fff;position:relative}
-.card .thumb img.pv,.mb-left .art img.pv,.cat-tile .ico img[src*="publicatalogue"]{
+.card .thumb:has(img.pv),.mb-left .art:has(img.pv),.cat-tile .ico:has(img.pv){background:#fff;position:relative}
+.card .thumb img.pv,.mb-left .art img.pv,.cat-tile .ico img.pv{
   position:absolute;inset:0;margin:auto;width:auto!important;height:62%!important;max-width:62%;aspect-ratio:1;
   object-fit:contain!important;padding:0;background:#fff;border-radius:0}
 .megaitem .ico img{width:100%;height:100%;object-fit:contain;border-radius:4px}
+.subfams{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+/* panel: lista de productos grande y legible */
+.adm-busca{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.adm-busca input[type=search]{flex:1 1 320px;min-height:50px;font-size:17px;padding:10px 14px;border:2px solid var(--line);border-radius:10px}
+.adm-busca select{min-height:50px;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;max-width:100%}
+.adm-cuenta{margin-left:auto;font-size:15px;font-weight:600;color:var(--muted)}
+.adm-prod .tmini{width:64px;height:64px;background:#fff}
+.adm-prod .tmini img{object-fit:contain}
+.adm-prod .pnom{display:block;font-size:16.5px;line-height:1.3}
+.adm-prod .pmeta{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.adm-prod .pprecio{font-size:16px;white-space:nowrap}
+.adm-prod .pprecio .pmeta{white-space:normal;max-width:220px}
+.ibtn.grande{font-size:15px;padding:10px 18px;font-weight:700;border-width:2px}
+.cantbox{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.cantbox input{width:120px;min-height:54px;font-size:22px;font-weight:700;text-align:center;border:2px solid var(--line);border-radius:12px;outline:0}
+.cantbox input:focus{border-color:var(--ink)}
+.cbtn{width:54px;height:54px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:26px;font-weight:700;line-height:1}
+.cant-ud{font-size:16px;color:var(--muted)}
+.cant-aviso{margin:0 0 10px;font-size:14px;color:#a35b00}
+.tramos-info{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.tramos-info>b{width:100%;font-size:14px}
+.tramo-i{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font-size:13.5px;min-height:40px}
+.tramo-i[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset;background:#F6F8FA}
+.persopc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.persb{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px;min-height:72px}
+.persb b{display:block;font-size:16px}
+.persb span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.persb[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset;background:#F6F8FA}
+#persdatos{margin-top:12px}
+#persdatos textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+@media(max-width:420px){.persopc{grid-template-columns:1fr}}
+.interruptor{display:flex;gap:14px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px;cursor:pointer}
+.interruptor input{width:26px;height:26px;flex:none;accent-color:var(--acc)}
+.interruptor b{display:block;font-size:16.5px}
+.interruptor em{display:block;font-style:normal;font-size:13.5px;color:var(--muted)}
+.ud-hint{font-size:13px;color:var(--muted);white-space:nowrap}
+.prov-info{background:#F6F8FA;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:14.5px;line-height:1.5}
+.prov-cols{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prov-cols span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:#fff;font-size:13px}
+.prov-cols i{width:14px;height:14px;border-radius:50%;border:1px solid #0002;display:inline-block}
+@media (max-width:760px){
+  .adm-prod thead{display:none}
+  .adm-prod tr{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;padding:12px;border-bottom:1px solid var(--line)}
+  .adm-prod td{border:0!important;padding:0!important}
+  .adm-prod td:nth-child(n+3){grid-column:2}
+  .adm-prod .rowacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+}
+.subfams .filtro{font-size:14px}
+.vermas{display:block;margin:22px auto 0;min-height:48px;padding:12px 26px;font-size:16px}
+.cat-count-mas{display:block;text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
 .fotobox{border:1.5px dashed var(--line);border-radius:9px;padding:14px;text-align:center;font-size:13px;color:var(--muted)}
 .fotobox img{max-height:120px;width:auto;margin:0 auto 10px;border-radius:6px}
 .medidor{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 6px}
@@ -561,8 +611,9 @@ nav.cats a.main{font-size:16px;padding:15px 14px}
 /* aviso grande al añadir, con atajo a la cesta */
 .anadido{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:#fff;
   border:2px solid var(--ink);border-radius:20px;box-shadow:var(--shadow-alta);padding:16px 20px;
-  display:flex;align-items:center;gap:16px;z-index:210;opacity:0;transition:.28s;max-width:min(560px,92vw)}
-.anadido.on{transform:translate(-50%,0);opacity:1}
+  display:flex;align-items:center;gap:16px;z-index:210;opacity:0;transition:.28s;max-width:min(560px,92vw);
+  pointer-events:none;visibility:hidden}
+.anadido.on{transform:translate(-50%,0);opacity:1;pointer-events:auto;visibility:visible}
 .anadido .ok{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
 .anadido .txt{flex:1;min-width:0}
 .anadido .txt b{display:block;font-family:var(--f-display);font-size:16.5px}
@@ -1282,7 +1333,7 @@ footer{padding-bottom:max(28px, env(safe-area-inset-bottom))}
     </a>
     <div class="searchbox">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Busque: tarjetas, camisetas, vinilo, lona…" aria-label="Buscar productos">
+      <input id="q" type="search" placeholder="Busque: llaveros, tazas, bolígrafos…" aria-label="Buscar productos">
     </div>
     <div class="headacts">
       <a class="btn pink sm" href="#contacto" id="btn-presu" style="height:50px;padding:0 20px" aria-label="Pedir presupuesto">
@@ -1425,6 +1476,7 @@ footer{padding-bottom:max(28px, env(safe-area-inset-bottom))}
     <div class="filtros" id="filtros"></div>
     <div class="publicos" id="publicos"></div>
     <div class="prod-grid" id="grid"></div>
+    <div id="grid-mas"></div>
   </div>
 </section>
 
@@ -1666,6 +1718,7 @@ footer{padding-bottom:max(28px, env(safe-area-inset-bottom))}
   </div>
 </div>
 
+<script src="catalogo.js"></script>
 <script>
 /* ============================================================
    0. AVISO DE ERRORES
@@ -2247,133 +2300,12 @@ const DEMO = {
       redsys:{on:false, modo:'enlace', comercio:'', terminal:'001', endpoint:''}
     }
   },
-  cats:[
-    {id:'cifra', nom:'Llaveros de aluminio', sub:'Stock al día · grabado láser', ico:'llavero', img:'https://www.publicatalogue.com/image/cache/data/B-458-AZ-500x500.jpg'},
-    {id:'papeleria', nom:'Papelería e imprenta', sub:'Offset · digital', ico:'flyer'},
-    {id:'textil', nom:'Textil y ropa laboral', sub:'Serigrafía · bordado', ico:'camiseta'},
-    {id:'rotulacion', nom:'Rótulos y rotulación', sub:'Vinilo · corpóreas · led', ico:'rotulo'},
-    {id:'formato', nom:'Gran formato', sub:'Lonas · eventos', ico:'lona'},
-    {id:'regalo', nom:'Regalo publicitario', sub:'Tampografía · láser', ico:'mechero'},
-    {id:'celebra', nom:'Bodas y comuniones', sub:'Invitaciones · detalles', ico:'invitacion'},
-    {id:'penas', nom:'Peñas y despedidas', sub:'Feria · fiestas', ico:'panuelo'}
-  ],
-  opts:{
-    papeleria:[
-      {id:'acab', label:'Acabado', help:'', ch:[{n:'Sin plastificar',mult:1,add:0},{n:'Brillo',mult:1.08,add:0},{n:'Mate',mult:1.12,add:0},{n:'Soft touch',mult:1.22,add:0}]},
-      {id:'caras', label:'Impresión', help:'', ch:[{n:'1 cara',mult:1,add:0},{n:'2 caras',mult:1.15,add:0}]},
-      clone(PLAZO), clone(DISENO)
-    ],
-    textil:[
-      {id:'tec', label:'Técnica', help:'', ch:[{n:'Serigrafía 1 tinta',mult:1,add:0},{n:'Serigrafía 2 tintas',mult:1.18,add:0},{n:'DTF full color',mult:1.35,add:0},{n:'Bordado',mult:1.4,add:0}]},
-      {id:'pos', label:'Ubicación del marcaje', help:'', ch:[{n:'Pecho',mult:1,add:0},{n:'Pecho y espalda',mult:1.3,add:0},{n:'Pecho, espalda y manga',mult:1.45,add:0}]},
-      clone(PLAZO), clone(DISENO)
-    ],
-    rotulacion:[
-      {id:'mat', label:'Material', help:'', ch:[{n:'Vinilo monomérico',mult:1,add:0},{n:'Vinilo polimérico',mult:1.16,add:0},{n:'Microperforado',mult:1.24,add:0}]},
-      {id:'inst', label:'Instalación', help:'', ch:[{n:'Solo el material',mult:1,add:0},{n:'Colocado por nosotros',mult:1.28,add:0}]},
-      clone(PLAZO), clone(DISENO)
-    ],
-    formato:[
-      {id:'acabf', label:'Acabado', help:'', ch:[{n:'Ojales perimetrales',mult:1,add:0},{n:'Bolsillo para barra',mult:1.07,add:0},{n:'Refuerzo y ojales',mult:1.14,add:0}]},
-      clone(PLAZO), clone(DISENO)
-    ],
-    regalo:[
-      {id:'marc', label:'Marcaje', help:'', ch:[{n:'Tampografía',mult:1,add:0},{n:'Grabado láser',mult:1.12,add:0},{n:'Full color UV',mult:1.25,add:0}]},
-      {id:'car', label:'Caras marcadas', help:'', ch:[{n:'1 cara',mult:1,add:0},{n:'2 caras',mult:1.2,add:0}]},
-      clone(PLAZO), clone(DISENO)
-    ],
-    celebra:[
-      {id:'acabc', label:'Acabado', help:'', ch:[{n:'Sin plastificar',mult:1,add:0},{n:'Mate',mult:1.12,add:0},{n:'Estampación en oro',mult:1.34,add:0},{n:'Relieve',mult:1.4,add:0}]},
-      {id:'sobre', label:'Sobre', help:'Solo impresos en papel', ch:[{n:'Sin sobre',mult:1,add:0},{n:'Con sobre blanco',mult:1.12,add:0},{n:'Con sobre forrado',mult:1.26,add:0}]},
-      clone(PLAZO), clone(DISENO)
-    ],
-    penas:[
-      {id:'tin', label:'Tintas', help:'', ch:[{n:'1 tinta',mult:1,add:0},{n:'2 tintas',mult:1.16,add:0},{n:'Full color',mult:1.32,add:0}]},
-      clone(PLAZO), clone(DISENO)
-    ]
-  },
-  products:[
-    {id:'p01',cat:'papeleria',nom:'Tarjetas de visita',art:'tarjeta',tech:'Offset · 350 g',desc:'85×55 mm en cartulina estucada de 350 g, cortadas a filo.',tiers:[[100,22,''],[250,29,''],[500,39,''],[1000,55,'']],badge:'Más pedido',on:true},
-    {id:'p02',cat:'papeleria',nom:'Flyers A5',art:'flyer',tech:'Offset · 135 g',desc:'A5 en couché de 135 g. El clásico para promociones y buzoneo.',tiers:[[250,39,''],[500,52,''],[1000,75,''],[2500,135,'']],badge:'',dto:20,on:true},
-    {id:'p03',cat:'papeleria',nom:'Dípticos A4 plegados',art:'carta',tech:'Offset · 170 g',desc:'A4 cerrado a A5, con hendido para que el plegado no cuartee.',tiers:[[250,95,''],[500,135,''],[1000,195,'']],badge:'',on:true},
-    {id:'p04',cat:'papeleria',nom:'Talonarios autocopiativos',art:'talonario',tech:'Digital · 2 copias',desc:'Numerados y encolados, en juegos de 50 hojas por talonario.',tiers:[[5,78,'5 talonarios'],[10,125,'10 talonarios'],[25,265,'25 talonarios']],badge:'',on:true},
-    {id:'p05',cat:'papeleria',nom:'Carpetas con solapa',art:'carta',tech:'Offset · 300 g',desc:'Dos solapas y ranura para tarjeta. Para presupuestos y dosieres.',tiers:[[100,145,''],[250,245,''],[500,390,'']],badge:'',on:true},
-    {id:'p06',cat:'papeleria',nom:'Sobres con membrete',art:'flyer',tech:'Offset · 90 g',desc:'Americanos 220×110, con o sin ventanilla.',tiers:[[250,48,''],[500,72,''],[1000,110,'']],badge:'',on:true},
-    {id:'p07',cat:'papeleria',nom:'Sellos de caucho automáticos',art:'sello',tech:'Entintado automático',desc:'Con su razón social, NIF y dirección. Recambio de tinta aparte.',tiers:[[1,24,'1 sello'],[3,62,'3 sellos'],[5,95,'5 sellos']],badge:'',on:true},
-    {id:'p08',cat:'papeleria',nom:'Calendarios de pared',art:'calendario',tech:'Offset · faldilla',desc:'De pared con faldilla o de sobremesa, con su logo cada mes.',tiers:[[50,135,''],[100,220,''],[250,460,'']],badge:'',on:true},
-    {id:'p09',cat:'papeleria',nom:'Pegatinas troqueladas',art:'adhesivo',tech:'Vinilo adhesivo',desc:'Corte a la forma que quieras, para interior o intemperie.',tiers:[[100,35,''],[250,58,''],[500,85,''],[1000,140,'']],badge:'',on:true},
-    {id:'p10',cat:'papeleria',nom:'Cartas de bar plastificadas',art:'carta',tech:'Digital · plastificado',desc:'A4 o A3 plastificado en brillo, aguanta la barra y el trapo.',tiers:[[10,85,''],[25,160,''],[50,290,'']],badge:'',on:true},
-    {id:'p11',cat:'papeleria',nom:'Fotocopias e impresión digital',art:'copias',tech:'Blanco y negro · A4',desc:'Copias sueltas o tiradas cortas, en el día si es poca cosa.',tiers:[[100,9,'100 copias'],[500,38,'500 copias'],[1000,70,'1.000 copias'],[5000,300,'5.000 copias']],badge:'Imprenta rápida',on:true},
-    {id:'p12',cat:'papeleria',nom:'Encuadernación de proyectos',art:'copias',tech:'Wire-o · canutillo',desc:'Impresión y encuadernado de memorias, TFG y proyectos.',tiers:[[5,45,'5 ejemplares'],[10,80,'10 ejemplares'],[25,175,'25 ejemplares']],badge:'',on:true},
-    {id:'p13',cat:'textil',nom:'Camisetas serigrafiadas',art:'camiseta',tech:'Serigrafía · algodón',desc:'Algodón de 165 g. Tinta al agua que no acartona el tejido.',tiers:[[20,118,''],[50,245,''],[100,420,''],[200,760,'']],badge:'Desde 20 ud.',pub:['hombre','mujer','nino'],dto:15,on:true},
-    {id:'p14',cat:'textil',nom:'Camisetas en DTF a todo color',art:'camiseta',tech:'DTF · tirada corta',desc:'Para diseños con degradados o fotos, sin mínimo de tirada alta.',tiers:[[10,95,''],[25,195,''],[50,350,'']],badge:'',pub:['hombre','mujer','nino'],on:true},
-    {id:'p15',cat:'textil',nom:'Sudaderas bordadas',art:'sudadera',tech:'Bordado · 280 g',desc:'Con capucha y bolsillo canguro. Bordado hasta 8.000 puntadas.',tiers:[[10,195,''],[25,435,''],[50,790,'']],badge:'',pub:['hombre','mujer','nino'],on:true},
-    {id:'p16',cat:'textil',nom:'Polos de trabajo',art:'camiseta',tech:'Bordado · piqué',desc:'Piqué de 200 g con su logo al pecho. Tallas de S a 3XL.',tiers:[[10,155,''],[25,350,''],[50,640,'']],badge:'',pub:['hombre','mujer'],on:true},
-    {id:'p17',cat:'textil',nom:'Chaquetas softshell',art:'sudadera',tech:'Bordado · cortavientos',desc:'Impermeable y transpirable, para el equipo que trabaja fuera.',tiers:[[5,185,''],[10,340,''],[25,780,'']],badge:'',pub:['hombre','mujer'],on:true},
-    {id:'p18',cat:'textil',nom:'Pantalones y buzos de trabajo',art:'delantal',tech:'Serigrafía · multibolsillos',desc:'Ropa de faena marcada con el nombre de la empresa.',tiers:[[5,145,''],[10,275,''],[25,620,'']],badge:'',pub:['hombre','mujer'],on:true},
-    {id:'p19',cat:'textil',nom:'Chalecos de alta visibilidad',art:'camiseta',tech:'Serigrafía · EN ISO 20471',desc:'Reflectante homologado, marcado en pecho y espalda.',tiers:[[10,145,''],[25,320,''],[50,590,'']],badge:'',pub:['hombre','mujer'],on:true},
-    {id:'p20',cat:'textil',nom:'Gorras bordadas',art:'gorra',tech:'Bordado · 5 paneles',desc:'Visera curva o plana, cierre regulable.',tiers:[[25,175,''],[50,320,''],[100,590,'']],badge:'',pub:['hombre','mujer','nino'],on:true},
-    {id:'p21',cat:'textil',nom:'Delantales de hostelería',art:'delantal',tech:'Serigrafía · loneta',desc:'Peto o cintura, en loneta resistente a lavados fuertes.',tiers:[[10,125,''],[25,265,''],[50,480,'']],badge:'',pub:['hombre','mujer'],on:true},
-    {id:'p22',cat:'textil',nom:'Bolsas de tela',art:'bolsa',tech:'Serigrafía · algodón',desc:'Tote bag de algodón de 140 g con asas largas.',tiers:[[50,165,''],[100,290,''],[250,650,'']],badge:'',on:true},
-    {id:'p23',cat:'rotulacion',nom:'Vinilo de escaparate',art:'vinilo',tech:'Corte · por m²',desc:'Letras y logos en vinilo de corte, colocados sobre el cristal.',tiers:[[1,28,'1 m²'],[3,75,'3 m²'],[5,115,'5 m²'],[10,215,'10 m²']],badge:'',on:true},
-    {id:'p24',cat:'rotulacion',nom:'Rótulo de fachada',art:'rotulo',tech:'Dibond · impresión',desc:'Panel en dibond a medida, con o sin marco perimetral.',tiers:[[2,260,'Hasta 2 m²'],[4,470,'Hasta 4 m²'],[6,650,'Hasta 6 m²']],badge:'A medida',on:true},
-    {id:'p25',cat:'rotulacion',nom:'Letras corpóreas',art:'corporea',tech:'PVC · metacrilato',desc:'Letras recortadas en volumen, pegadas o sobre bastidor.',tiers:[[1,120,'Hasta 30 cm'],[2,210,'Hasta 50 cm'],[3,340,'Hasta 80 cm']],badge:'',on:true},
-    {id:'p26',cat:'rotulacion',nom:'Rótulo luminoso led',art:'led',tech:'Led · metacrilato',desc:'Cajón de luz o corpóreas retroiluminadas. Bajo consumo.',tiers:[[2,540,'Hasta 2 m²'],[4,890,'Hasta 4 m²'],[6,1250,'Hasta 6 m²']],badge:'',on:true},
-    {id:'p27',cat:'rotulacion',nom:'Rotulación de vehículo',art:'furgoneta',tech:'Vinilo · instalación',desc:'De la puerta con el logo al vinilado integral de la furgoneta.',tiers:[[1,450,'Parcial'],[2,780,'Media'],[3,1200,'Integral']],badge:'',on:true},
-    {id:'p28',cat:'rotulacion',nom:'Vinilo decorativo y fotomural',art:'mural',tech:'Impresión · por m²',desc:'Para paredes de oficina, clínica o habitación infantil.',tiers:[[2,95,'2 m²'],[5,210,'5 m²'],[10,380,'10 m²']],badge:'',on:true},
-    {id:'p29',cat:'rotulacion',nom:'Placas y señalética',art:'cartel',tech:'Dibond · metacrilato',desc:'Placas de puerta, aforos, direcciones y señales de obligación.',tiers:[[5,65,''],[10,110,''],[25,235,'']],badge:'',on:true},
-    {id:'p30',cat:'rotulacion',nom:'Vinilo de suelo antideslizante',art:'adhesivo',tech:'Laminado · clase R10',desc:'Para recorridos, distancias y publicidad en el pavimento.',tiers:[[1,45,'1 m²'],[3,120,'3 m²'],[5,190,'5 m²']],badge:'',on:true},
-    {id:'p31',cat:'formato',nom:'Lona publicitaria',art:'lona',tech:'Lona 510 g · ojales',desc:'Impresión en lona con ojales cada 50 cm. Para intemperie.',tiers:[[2,38,'2 m²'],[6,95,'6 m²'],[12,170,'12 m²'],[24,310,'24 m²']],badge:'',dto:25,on:true},
-    {id:'p32',cat:'formato',nom:'Pancartas',art:'lona',tech:'Lona · dobladillo',desc:'Con dobladillo y ojales reforzados, para colgar entre balcones.',tiers:[[1,58,'2×1 m'],[2,110,'3×1 m'],[3,165,'4×1 m']],badge:'',on:true},
-    {id:'p33',cat:'formato',nom:'Photocall',art:'photocall',tech:'Lona mate · estructura',desc:'2×2 m en lona mate sin reflejos, con estructura desmontable.',tiers:[[1,245,'1 unidad'],[2,460,'2 unidades']],badge:'Eventos',on:true},
-    {id:'p34',cat:'formato',nom:'Roll-up 85×200',art:'rollup',tech:'Enrollable · bolsa',desc:'Estructura de aluminio, gráfica recambiable y bolsa de transporte.',tiers:[[1,79,''],[3,210,''],[5,330,'']],badge:'',on:true},
-    {id:'p35',cat:'formato',nom:'Carteles en PVC y foam',art:'cartel',tech:'PVC 3 mm · rígido',desc:'Rígidos en A1 o A0, listos para colgar o poner en caballete.',tiers:[[5,65,''],[10,110,''],[25,235,'']],badge:'',on:true},
-    {id:'p36',cat:'formato',nom:'Banderolas y banderas',art:'bandera',tech:'Sublimación · poliéster',desc:'Poliéster sublimado, el color pasa al otro lado de la tela.',tiers:[[5,140,''],[10,240,''],[25,520,'']],badge:'',on:true},
-    {id:'p37',cat:'formato',nom:'Expositores de cartón',art:'rollup',tech:'Cartón · montaje',desc:'Displays de suelo o mostrador para punto de venta.',tiers:[[5,180,''],[10,320,''],[25,690,'']],badge:'',on:true},
-    {id:'p38',cat:'regalo',nom:'Mecheros grabados',art:'mechero',tech:'Tampografía · láser',desc:'El detalle que más se queda en el bolsillo del cliente.',tiers:[[100,95,''],[250,195,''],[500,350,''],[1000,620,'']],badge:'',on:true},
-    {id:'p39',cat:'regalo',nom:'Llaveros personalizados',art:'llavero',tech:'Metal · metacrilato',desc:'Metal grabado o metacrilato impreso a todo color.',tiers:[[100,130,''],[250,265,''],[500,470,'']],badge:'',on:true},
-    {id:'p40',cat:'regalo',nom:'Memorias USB grabadas',art:'usb',tech:'Láser · 16 GB',desc:'16 GB con su marca grabada. Podemos precargar su catálogo.',tiers:[[50,330,''],[100,590,''],[250,1350,'']],badge:'',on:true},
-    {id:'p41',cat:'regalo',nom:'Bolígrafos',art:'boli',tech:'Tampografía',desc:'Tinta azul, marcaje en el cuerpo. El bajo coste que funciona.',tiers:[[250,145,''],[500,255,''],[1000,450,'']],badge:'',on:true},
-    {id:'p42',cat:'regalo',nom:'Tazas sublimadas',art:'taza',tech:'Sublimación · full color',desc:'Cerámica blanca a todo color, apta para lavavajillas.',tiers:[[25,135,''],[50,245,''],[100,440,'']],badge:'',on:true},
-    {id:'p43',cat:'regalo',nom:'Botellas térmicas grabadas',art:'botella',tech:'Láser · acero inoxidable',desc:'Doble pared, 500 ml. Regalo de empresa que se usa a diario.',tiers:[[25,320,''],[50,595,''],[100,1090,'']],badge:'',on:true},
-    {id:'p44',cat:'regalo',nom:'Power banks',art:'usb',tech:'Láser · 5.000 mAh',desc:'Batería externa con su logo grabado y cable incluido.',tiers:[[25,385,''],[50,720,'']],badge:'',on:true},
-    {id:'p45',cat:'regalo',nom:'Paraguas',art:'paraguas',tech:'Serigrafía · automático',desc:'Automático, con tu marca en uno o varios paneles.',tiers:[[25,265,''],[50,490,''],[100,900,'']],badge:'',on:true},
-    {id:'p46',cat:'celebra',nom:'Invitaciones de boda',art:'invitacion',tech:'Offset · cartulina',desc:'Impresas en cartulina de calidad, con sobre a juego si lo desea.',tiers:[[50,125,''],[100,195,''],[200,330,'']],badge:'Bodas',on:true},
-    {id:'p47',cat:'celebra',nom:'Minutas y seating plan',art:'minuta',tech:'Digital · cartulina',desc:'Menús para cada sitio y panel con la distribución de mesas.',tiers:[[50,85,''],[100,140,''],[200,240,'']],badge:'',on:true},
-    {id:'p48',cat:'celebra',nom:'Recordatorios de comunión',art:'invitacion',tech:'Digital · estampas',desc:'Estampas y recordatorios con la foto del niño y la fecha.',tiers:[[50,68,''],[100,110,''],[200,180,'']],badge:'',on:true},
-    {id:'p49',cat:'celebra',nom:'Chapas personalizadas',art:'chapa',tech:'Chapa metálica · 58 mm',desc:'Para detalles de mesa, bautizos y regalos de invitados.',tiers:[[50,55,''],[100,90,''],[250,190,'']],badge:'',on:true},
-    {id:'p50',cat:'celebra',nom:'Abanicos personalizados',art:'abanico',tech:'Serigrafía · madera',desc:'El detalle que salva la boda de agosto en La Mancha.',tiers:[[50,145,''],[100,250,''],[200,450,'']],badge:'',on:true},
-    {id:'p51',cat:'celebra',nom:'Bolsas de detalle',art:'bolsa',tech:'Serigrafía · papel o tela',desc:'Para los obsequios de los invitados, con nombres y fecha.',tiers:[[50,165,''],[100,290,''],[250,620,'']],badge:'',on:true},
-    {id:'p52',cat:'celebra',nom:'Photocall de boda',art:'photocall',tech:'Lona mate · estructura',desc:'Con vuestros nombres y la fecha, para la barra libre.',tiers:[[1,245,'1 unidad'],[2,460,'2 unidades']],badge:'',on:true},
-    {id:'p53',cat:'celebra',nom:'Orlas y diplomas de colegio',art:'diploma',tech:'Digital · cartulina',desc:'Orlas de fin de curso, diplomas y recordatorios de graduación.',tiers:[[25,135,''],[50,230,''],[100,410,'']],badge:'Colegios',on:true},
-    {id:'p54',cat:'celebra',nom:'Camisetas de fin de curso',art:'camiseta',tech:'Serigrafía · algodón',desc:'Con la promoción, los apodos de la clase y el año.',tiers:[[25,165,''],[50,295,''],[100,520,'']],badge:'',pub:['nino'],on:true},
-    {id:'p55',cat:'penas',nom:'Pañuelos de peña',art:'panuelo',tech:'Serigrafía · algodón',desc:'55×55 cm con el nombre y el escudo de la peña.',tiers:[[50,175,''],[100,290,''],[250,590,'']],badge:'Feria',on:true},
-    {id:'p56',cat:'penas',nom:'Camisetas de peña',art:'camiseta',tech:'Serigrafía · 2 tintas',desc:'Diseño delante y detrás, con hueco para el nombre de cada uno.',tiers:[[50,295,''],[100,490,''],[200,890,'']],badge:'',pub:['hombre','mujer','nino'],on:true},
-    {id:'p57',cat:'penas',nom:'Petos de despedida',art:'camiseta',tech:'DTF · tirada corta',desc:'Con la foto del novio o la novia, que es de lo que se trata.',tiers:[[10,95,''],[25,210,''],[50,390,'']],badge:'Despedidas',pub:['hombre','mujer'],on:true},
-    {id:'p58',cat:'penas',nom:'Bandas de despedida',art:'banda',tech:'Serigrafía · raso',desc:'Bandas de raso con el texto que prefieran.',tiers:[[10,68,''],[25,145,''],[50,265,'']],badge:'',on:true},
-    {id:'p59',cat:'penas',nom:'Banderas de peña',art:'bandera',tech:'Sublimación · poliéster',desc:'Bandera grande para el local y la caseta de feria.',tiers:[[5,140,''],[10,240,''],[25,520,'']],badge:'',on:true},
-    {id:'p60',cat:'penas',nom:'Vasos reutilizables',art:'vaso',tech:'Serigrafía · PP reutilizable',desc:'Vasos de fiesta con el escudo, para barra de peña o verbena.',tiers:[[100,135,''],[250,295,''],[500,540,'']],badge:'',on:true},
-    {id:'p61',cat:'penas',nom:'Etiquetas de vino',art:'etiqueta',tech:'Adhesivo · estucado',desc:'Para bodegas y para botellas de recuerdo con la fecha.',tiers:[[500,110,''],[1000,175,''],[2500,320,'']],badge:'',on:true},
-    {id:'p62',cat:'textil',nom:'Bodies de bebé personalizados',art:'camiseta',tech:'DTF · algodón 100 %',desc:'Body de manga corta con broches, en tallas de 0 a 24 meses. Tinta apta para piel delicada.',tiers:[[10,78,''],[25,165,''],[50,290,'']],badge:'',pub:['bebe'],on:true},
-    {id:'p63',cat:'textil',nom:'Baberos personalizados',art:'delantal',tech:'Bordado · rizo',desc:'Rizo de algodón con refuerzo impermeable. Con el nombre bordado o la frase que quiera.',tiers:[[10,55,''],[25,115,''],[50,200,'']],badge:'',pub:['bebe'],on:true},
-    {id:'p64',cat:'textil',nom:'Camisetas infantiles',art:'camiseta',tech:'Serigrafía · algodón 150 g',desc:'Tallas de 2 a 14 años. Para equipos, campamentos y fin de curso.',tiers:[[20,95,''],[50,198,''],[100,340,'']],badge:'',pub:['nino'],on:true},
-    {id:'p65',cat:'textil',nom:'Sudaderas infantiles',art:'sudadera',tech:'Bordado · 280 g',desc:'Con capucha y bolsillo, de 4 a 14 años. La prenda de clase que más dura.',tiers:[[10,158,''],[25,350,''],[50,630,'']],badge:'',pub:['nino'],on:true},
-    {id:'p66',cat:'textil',nom:'Camisetas entalladas de mujer',art:'camiseta',tech:'Serigrafía · corte entallado',desc:'Corte femenino en algodón peinado, de la XS a la XXL. Cae mejor que la unisex.',tiers:[[20,126,''],[50,262,''],[100,448,'']],badge:'',pub:['mujer'],on:true},
-    {id:'p67',cat:'textil',nom:'Blusas y camisas de trabajo',art:'camiseta',tech:'Bordado · popelín',desc:'Camisa de uniforme en popelín, en corte de hombre y de mujer. Con el logo al pecho.',tiers:[[10,185,''],[25,420,''],[50,760,'']],badge:'',pub:['hombre','mujer'],on:true},
-    {id:'p68',cat:'celebra',nom:'Conjuntos de bautizo',art:'camiseta',tech:'Bordado · algodón',desc:'Body y babero a juego con el nombre y la fecha, en caja de regalo.',tiers:[[5,68,''],[10,120,''],[25,270,'']],badge:'',pub:['bebe'],on:true},
-    /* Catálogo de Cifra (regalo publicitario): fotos y stock del proveedor, precio de venta propio */
-    {"id": "cf01", "cat": "cifra", "nom": "Abridor chancla \"Baby\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "10015", "img": "https://www.publicatalogue.com/image/cache/data/10015-AZ-500x500.jpg", "colores": {"AZ": "+1000", "BL": "+1000", "RS": "+1000"}, "prov": "cifra", "tiers": [[100, 258.0, ""], [250, 607.5, ""], [500, 1165.0, ""], [1000, 2260.0, ""]], "badge": "", "on": true},
-    {"id": "cf02", "cat": "cifra", "nom": "Llavero de aluminio \"Runy\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "10848", "img": "https://www.publicatalogue.com/image/cache/data/10848-AZ-500x500.jpg", "colores": {"AZ": "+2000", "PT": "+2000", "VE": "+2000"}, "prov": "cifra", "tiers": [[100, 232.0, ""], [250, 542.5, ""], [500, 1035.0, ""], [1000, 2000.0, ""]], "badge": "", "on": true},
-    {"id": "cf03", "cat": "cifra", "nom": "Llavero abridor \"Tibet\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-458", "img": "https://www.publicatalogue.com/image/cache/data/B-458-AM-500x500.jpg", "colores": {"AM": "+8000", "AZ": "+25000", "LI": "+8000", "NA": "+8000", "NE": "+12000", "PT": "+12000", "RO": "+15000", "VE": "+12000"}, "prov": "cifra", "tiers": [[100, 96.0, ""], [250, 202.5, ""], [500, 355.0, ""], [1000, 640.0, ""]], "badge": "", "on": true},
-    {"id": "cf04", "cat": "cifra", "nom": "Llavero guitarra", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-460", "img": "https://www.publicatalogue.com/image/cache/data/B-460-AZ-500x500.jpg", "colores": {"AZ": "+2000", "NE": 1678, "PT": 323, "RO": 4, "VE": "+2000"}, "prov": "cifra", "tiers": [[100, 112.0, ""], [250, 242.5, ""], [500, 435.0, ""], [1000, 800.0, ""]], "badge": "", "on": true},
-    {"id": "cf05", "cat": "cifra", "nom": "Llavero caballito de mar", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-461", "img": "https://www.publicatalogue.com/image/cache/data/B-461-NE-500x500.jpg", "colores": {"AZ": 0, "NE": "+2000", "PT": 1425, "RO": 0}, "prov": "cifra", "tiers": [[100, 126.0, ""], [250, 277.5, ""], [500, 505.0, ""], [1000, 940.0, ""]], "badge": "", "on": true},
-    {"id": "cf06", "cat": "cifra", "nom": "Llavero raspa de pez", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-462", "img": "https://www.publicatalogue.com/image/cache/data/B-462-AZ-500x500.jpg", "colores": {"AZ": 136, "NE": "+2000", "RO": 1852, "VE": 1440}, "prov": "cifra", "tiers": [[100, 126.0, ""], [250, 277.5, ""], [500, 505.0, ""], [1000, 940.0, ""]], "badge": "", "on": true},
-    {"id": "cf07", "cat": "cifra", "nom": "Llavero \"Pádel\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-470", "img": "https://www.publicatalogue.com/image/cache/data/B-470-AZ-500x500.jpg", "colores": {"AZ": 1786, "NE": 1432, "PT": 422, "RO": "+2000", "VE": "+2000"}, "prov": "cifra", "tiers": [[100, 124.0, ""], [250, 272.5, ""], [500, 495.0, ""], [1000, 920.0, ""]], "badge": "", "on": true},
-    {"id": "cf08", "cat": "cifra", "nom": "Llavero \"Bike\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-471", "img": "https://www.publicatalogue.com/image/cache/data/B-471-AZ-500x500.jpg", "colores": {"AZ": "+8000", "NE": 3304, "PT": "+5000", "RO": 0, "VE": "+5000"}, "prov": "cifra", "tiers": [[100, 118.0, ""], [250, 257.5, ""], [500, 465.0, ""], [1000, 860.0, ""]], "badge": "", "on": true},
-    {"id": "cf09", "cat": "cifra", "nom": "Llavero moto", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-477", "img": "https://www.publicatalogue.com/image/cache/data/B-477-AZ-500x500.jpg", "colores": {"AZ": 4031, "NE": "+5000", "PT": 3844, "RO": 2341, "VE": 242}, "prov": "cifra", "tiers": [[100, 116.0, ""], [250, 252.5, ""], [500, 455.0, ""], [1000, 840.0, ""]], "badge": "", "on": true},
-    {"id": "cf10", "cat": "cifra", "nom": "Llavero \"Tiburón\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-480", "img": "https://www.publicatalogue.com/image/cache/data/B-480-AZ-500x500.jpg", "colores": {"AZ": "+2000", "NE": "+2000", "PT": 1930, "RO": 1800, "VE": 371}, "prov": "cifra", "tiers": [[100, 120.0, ""], [250, 262.5, ""], [500, 475.0, ""], [1000, 880.0, ""]], "badge": "", "on": true},
-    {"id": "cf11", "cat": "cifra", "nom": "Llavero \"Lagarto Ibiza\"", "art": "llavero", "tech": "Aluminio · grabado láser", "desc": "Llavero de aluminio con su logo grabado a láser. Elija color: el stock está al día.", "ref": "B-481", "img": "https://www.publicatalogue.com/image/cache/data/B-481-AZ-500x500.jpg", "colores": {"AZ": "+2000", "NE": "+2000", "PT": "+2000", "RO": "+2000", "VE": "+2000"}, "prov": "cifra", "tiers": [[100, 108.0, ""], [250, 232.5, ""], [500, 415.0, ""], [1000, 760.0, ""]], "badge": "", "on": true}
-  ],
+  /* Familias y productos: vienen del catálogo del proveedor (catalogo.js).
+     Aquí solo irían familias o productos propios que se den de alta a mano. */
+  cats:[],
+  opts:{},
+  products:[],
+
   servicios:[
     {tag:'OFFSET',      t:'Imprenta y papelería', s:'Tarjetas, flyers, talonarios y todo el papel del negocio. Tiradas cortas en digital y largas en offset.'},
     {tag:'SERIGRAFÍA',  t:'Textil y ropa laboral', s:'Camisetas, polos, sudaderas y ropa de faena, marcadas con tinta al agua que aguanta el lavado.'},
@@ -2435,20 +2367,14 @@ const DEMO = {
     {t:'Color en CMYK', s:'La pantalla trabaja en RGB y la máquina en CMYK. Convertirlo nosotros a última hora cambia los tonos.', k:'Color'},
     {t:'300 ppp a tamaño real', s:'En lonas y rótulos vale menos resolución, porque se miran de lejos. En papel no.', k:'Imágenes'}
   ],
-  orders:[
-    {id:'NI-2026-0007', fecha:'2026-08-26', cliente:'Bar La Plaza', tel:'618 22 44 90', email:'barlaplaza@gmail.com', entrega:'Reparto', notas:'Para la feria, antes del día 5.', estado:'En producción',
-     lineas:[{nom:'Cartas de bar plastificadas',art:'carta',cant:'25 ud.',especs:'Brillo · 2 caras · Estándar 5–7 días · Envío mi archivo',archivo:'carta_verano.pdf',precio:184}], base:184},
-    {id:'NI-2026-0008', fecha:'2026-08-27', cliente:'Peña El Zurra', tel:'605 71 30 18', email:'penaelzurra@hotmail.com', entrega:'Recogida en taller', notas:'Escudo en dos tintas.', estado:'Nuevo',
-     lineas:[{nom:'Pañuelos de peña',art:'panuelo',cant:'250 ud.',especs:'2 tintas · Urgente 48 h · Envío mi archivo',archivo:'escudo_zurra.ai',precio:807.98},
-             {nom:'Camisetas de peña',art:'camiseta',cant:'100 ud.',especs:'2 tintas · Estándar 5–7 días · Envío mi archivo',archivo:'',precio:568.4}], base:1376.38}
-  ],
+  orders:[],
   consultas:[]
 };
 
 /* ============================================================
    3. ALMACENAMIENTO
    ============================================================ */
-const KEY = 'nuevoimpacto_v8';
+const KEY = 'nuevoimpacto_v9';   // v9: sin datos de prueba, catálogo del proveedor
 let DB;
 try{
   const raw = localStorage.getItem(KEY);
@@ -2458,11 +2384,20 @@ try{
 ['settings','cats','opts','products','menu','perks','pasos','tecnicas','servicios','historia','sectores','specs','orders','consultas'].forEach(k=>{
   if(DB[k]===undefined) DB[k] = clone(DEMO[k]);
 });
-// los productos de proveedor (Cifra) vienen siempre del código: stock y fotos al día,
-// aunque el navegador tenga guardado un catálogo de antes
-if(!DB.cats.some(c=>c.id==='cifra')) DB.cats.unshift(clone(DEMO.cats.find(c=>c.id==='cifra')));
-DB.products = DB.products.filter(p=>p.prov!=='cifra')
-  .concat(clone(DEMO.products.filter(p=>p.prov==='cifra')));
+/* Catálogo del proveedor (catalogo.js): familias, productos, colores, stock y fotos.
+   Llega siempre del archivo, para que el stock y las fotos estén al día. No se guarda
+   entero en el navegador (no cabría): solo los cambios que se hagan desde el panel
+   a un producto concreto (precio, nombre, ocultarlo...), en DB.provCambios. */
+const CAT_PROV = (typeof CATALOGO !== 'undefined' && CATALOGO) || {cats:[], products:[], colores:{}};
+const PROV_ORIG = {};
+CAT_PROV.products.forEach(p=> PROV_ORIG[p.id] = JSON.stringify(p));
+function mezclarProv(){
+  if(!DB.provCambios) DB.provCambios = {};
+  DB.cats = (DB.cats||[]).filter(c=>!c.prov).concat(clone(CAT_PROV.cats));
+  DB.products = (DB.products||[]).filter(p=>!p.prov)
+    .concat(CAT_PROV.products.map(p=> Object.assign(clone(p), DB.provCambios[p.id] || {})));
+}
+mezclarProv();
 if(!DB.settings.pago) DB.settings.pago = clone(DEMO.settings.pago);
 if(!DB.oferta) DB.oferta = clone(DEMO.oferta);
 // la oferta de ejemplo caduca el domingo de esta semana
@@ -2472,8 +2407,18 @@ if(!DB.oferta.hasta){
 }
 
 let guardando = null;
+/* Lo que se guarda: todo menos el catálogo del proveedor, del que solo
+   se apuntan los productos que se hayan cambiado desde el panel. */
+function paraGuardar(){
+  const cambios = {};
+  DB.products.forEach(p=>{
+    if(p.prov && PROV_ORIG[p.id] && JSON.stringify(p) !== PROV_ORIG[p.id]) cambios[p.id] = p;
+  });
+  DB.provCambios = cambios;
+  return Object.assign({}, DB, {cats: DB.cats.filter(c=>!c.prov), products: DB.products.filter(p=>!p.prov)});
+}
 function save(pintar=true){
-  try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){ toast('No se ha podido guardar en este navegador'); }
+  try{ localStorage.setItem(KEY, JSON.stringify(paraGuardar())); }catch(e){ toast('No se ha podido guardar en este navegador'); }
   clearTimeout(guardando);
   guardando = setTimeout(fbPush, 400);
   if(pintar) renderTienda();
@@ -2530,7 +2475,9 @@ const sinFotos = o => Object.assign({}, o, {lineas:(o.lineas||[]).map(l=>
    (Firestore no deja guardar más de 1 MB en uno solo). */
 function aPublico(){
   const out = {}, fotos = {};
-  PUBLICAS.forEach(k=> out[k] = clone(DB[k]));
+  const g = paraGuardar();      // sin el catálogo del proveedor, que va en catalogo.js
+  PUBLICAS.forEach(k=> out[k] = clone(g[k]));
+  out.provCambios = clone(g.provCambios || {});
   delete out.settings.pin; delete out.settings.fb;
   out.products.forEach(p=>{ if(esSubida(p.img)){ fotos['p_'+p.id]=p.img; p.img='fb:p_'+p.id; } });
   out.cats.forEach(c=>{ if(esSubida(c.img)){ fotos['c_'+c.id]=c.img; c.img='fb:c_'+c.id; } });
@@ -2548,8 +2495,10 @@ function aplicarCatalogo(json){
   const pin = DB.settings.pin;
   PUBLICAS.forEach(k=>{ if(d[k]!==undefined) DB[k] = d[k]; });
   DB.settings.pin = pin;
+  DB.provCambios = d.provCambios || {};
+  mezclarProv();
   ponerFotos();
-  try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify(paraGuardar())); }catch(e){}
   renderTienda();
   if(enAdmin()) admRender();
 }
@@ -2732,7 +2681,7 @@ function syncEstado(ok, txt){
 /* ============================================================
    5. TIENDA — render
    ============================================================ */
-let filtro='todo', busca='', publico='';
+let filtro='todo', busca='', publico='', subSel='', verN=48;
 const catNom = id => (DB.cats.find(c=>c.id===id)||{}).nom || '—';
 const tierLabel = t => t[2] || (num(t[0]) + ' ud.');
 const activos = ()=> DB.products.filter(p=>p.on!==false);
@@ -2793,14 +2742,14 @@ function escena(svg){
 }
 /* Productos de proveedor (Cifra): colores con su stock y una foto por color.
    El stock "+2000" significa "más de 2.000". El precio de compra no está aquí. */
-const COLOR_PROV = {AZ:['Azul','#1f5fbf'],BL:['Blanco','#f4f4f4'],RS:['Rosa','#f28bb8'],PT:['Plata','#b9bcc0'],
-  VE:['Verde','#2f9e4f'],AM:['Amarillo','#f2c21b'],LI:['Lila','#9b7bd0'],NA:['Naranja','#f07a1a'],NE:['Negro','#222222'],RO:['Rojo','#d3171c']};
+const COLOR_PROV = CAT_PROV.colores || {};
 const stockN = v => typeof v==='string' ? +v.replace(/\D/g,'') : +v;
 const stockTxt = v => { const n=stockN(v);
   if(typeof v==='string') return ['ok', `Más de ${n.toLocaleString('es-ES')} uds.`];
   if(!n) return ['no','Agotado'];
   return [n<500?'poco':'ok', `${n<500?'Últimas ':''}${n.toLocaleString('es-ES')} uds.`]; };
-const fotoColor = (p,k) => p.ref ? `https://www.publicatalogue.com/image/cache/data/${p.ref}-${k}-500x500.jpg` : p.img;
+const fotoColor = (p,k) => (p.fotos && p.fotos[k]) || p.img;
+const refColor = (p,k) => (p.refs && p.refs[k]) || (k ? `${p.ref}-${k}` : p.ref);
 const conStock = p => p.colores ? Object.keys(p.colores).filter(k=>stockN(p.colores[k])>0) : [];
 let colorSel = '';
 const foto = p => tieneFoto(p.img)
@@ -2958,7 +2907,7 @@ function cerrarCatalogo(){
   if(d && d.scrollIntoView) d.scrollIntoView({behavior:'smooth', block:'start'});
 }
 function elegirCat(id){
-  filtro=id; publico=''; busca=''; $('#q').value='';
+  filtro=id; publico=''; busca=''; subSel=''; $('#q').value='';
   cerrarMenu();
   pintarNav(); pintarGrid();
   abrirCatalogo();
@@ -3013,7 +2962,7 @@ function pintarNav(){
 function pintarFiltros(){
   const f = $('#filtros'); if(!f) return;
   f.innerHTML='';
-  const ir = id => { filtro=id; publico=''; busca=''; $('#q').value=''; pintarNav(); pintarGrid(); };
+  const ir = id => { filtro=id; publico=''; busca=''; subSel=''; $('#q').value=''; pintarNav(); pintarGrid(); };
 
   /* Con una familia elegida sobran las demás, y su nombre ya está en el título
      grande de arriba: basta con la salida para volver. Menos ruido en pantalla. */
@@ -3025,6 +2974,7 @@ function pintarFiltros(){
       stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Todas las familias`;
     volver.onclick = ()=> ir('todo');
     f.appendChild(volver);
+    pintarSubfams();
     pintarPublicos();
     return;
   }
@@ -3041,6 +2991,24 @@ function pintarFiltros(){
   pintarPublicos();
 }
 
+/* Dentro de una familia grande, sus subfamilias (Aluminio, Metálicos...) */
+function pintarSubfams(){
+  const f = $('#filtros');
+  const enFam = activos().filter(p=>p.cat===filtro);
+  const subs = [];
+  enFam.forEach(p=>{ if(p.sub && !subs.includes(p.sub)) subs.push(p.sub); });
+  if(subs.length < 2){ subSel=''; return; }
+  const w = document.createElement('div'); w.className='subfams';
+  [{id:'', nom:'Toda la familia', n:enFam.length}, ...subs.map(x=>({id:x, nom:x, n:enFam.filter(p=>p.sub===x).length}))]
+    .forEach(x=>{
+      const b=document.createElement('button'); b.className='filtro';
+      b.innerHTML=`${esc(x.nom)}<span class="n">${x.n}</span>`;
+      b.setAttribute('aria-pressed', subSel===x.id);
+      b.onclick=()=>{ subSel=x.id; w.querySelectorAll('.filtro').forEach(c=>c.setAttribute('aria-pressed', c===b)); verN=48; pintarGrid(); };
+      w.appendChild(b);
+    });
+  f.appendChild(w);
+}
 function pintarPublicos(){
   const w = $('#publicos'); if(!w) return;
   const enFamilia = activos().filter(p => filtro==='todo' || p.cat===filtro);
@@ -3074,18 +3042,31 @@ function pintarGrid(){
   const cat = DB.cats.find(c=>c.id===filtro);
   $('#cat-title').textContent = cat ? cat.nom : (busca ? 'Resultados' : 'Todos los productos');
   const lista = activos().filter(p=>{
-    const okC = filtro==='todo' || p.cat===filtro;
+    const okC = filtro==='todo' || (p.cat===filtro && (!subSel || p.sub===subSel));
     const okP = !publico || pubDe(p).includes(publico);
-    const txt = (p.nom+' '+p.desc+' '+p.tech).toLowerCase();
+    const txt = (p.nom+' '+p.desc+' '+p.tech+' '+(p.ref||'')).toLowerCase();
     return okC && okP && (!busca || txt.includes(busca));
   });
+  const clave = filtro+'|'+subSel+'|'+publico+'|'+busca;
+  if(clave !== pintarGrid.clave){ verN = 48; pintarGrid.clave = clave; }
   $('#cat-count').textContent = lista.length + (lista.length===1?' producto':' productos');
-  g.innerHTML='';
+  g.innerHTML=''; if($('#grid-mas')) $('#grid-mas').innerHTML='';
   if(!lista.length){
     g.innerHTML = `<div class="empty"><b>No hay nada con ese nombre</b>Pruebe con otra palabra, o cuéntenoslo y lo presupuestamos a medida.<div style="margin-top:16px"><a class="btn" href="#contacto">Pedir presupuesto</a></div></div>`;
     return;
   }
-  lista.forEach(p=> g.appendChild(tarjeta(p)));
+  /* De 48 en 48: con miles de productos, pintarlos todos de golpe atasca el móvil */
+  const frag = document.createDocumentFragment();
+  lista.slice(0, verN).forEach(p=> frag.appendChild(tarjeta(p)));
+  g.appendChild(frag);
+  const mas = $('#grid-mas');
+  if(mas){
+    const quedan = lista.length - verN;
+    mas.innerHTML = quedan > 0
+      ? `<button class="btn vermas" type="button">Ver ${Math.min(48, quedan)} más</button><span class="cat-count-mas">Viendo ${num(verN)} de ${num(lista.length)}</span>` : '';
+    const b = mas.querySelector('button');
+    if(b) b.onclick = ()=>{ verN += 48; pintarGrid(); };
+  }
 }
 
 /* Una tarjeta con dos caminos: pedir directamente, o abrir la ficha.
@@ -3133,7 +3114,8 @@ function tarjeta(p){
    Es el camino de quien solo quiere 100 tarjetas y ya. */
 function pedirRapido(p){
   const guardaActual = actual, guardaSel = sel, guardaTier = selTier, guardaPer = per;
-  actual = p; selTier = 0; sel = {}; per = null; archivo = '';
+  const guardaCant = cantLibre;
+  actual = p; selTier = 0; sel = {}; per = null; archivo = ''; cantLibre = libre(p) ? +p.tiers[0][0] : 0;
   grupos(p.cat).forEach(o=> sel[o.id] = 0);
   const r = calcular();
   const especs = grupos(p.cat).map(o=>o.ch[0].n).join(' · ');
@@ -3141,7 +3123,7 @@ function pedirRapido(p){
               especs, archivo:'', precio:r.total, pers:null});
   saveCesta(); pintarCesta();
   avisarAnadido(p.nom, `${r.label} · ${eur(r.total)} · puede cambiarlo en la cesta`);
-  actual = guardaActual; sel = guardaSel; selTier = guardaTier; per = guardaPer;
+  actual = guardaActual; sel = guardaSel; selTier = guardaTier; per = guardaPer; cantLibre = guardaCant;
 }
 
 function avisarAnadido(nom, detalle){
@@ -3156,9 +3138,19 @@ function avisarAnadido(nom, detalle){
 /* ============================================================
    6. FICHA DE PRODUCTO
    ============================================================ */
-let actual=null, sel={}, selTier=0, archivo='', udActual=true;
+let actual=null, sel={}, selTier=0, archivo='', udActual=true, cantLibre=0, textoPers='', quierePers=false;
+/* Productos del catálogo: el cliente escribe las unidades que quiera (mínimo, el primer tramo)
+   y se aplica el precio por unidad del tramo que le toque. */
+const libre = p => !!(p && p.prov);
+const tramoDe = (p, q) => { let i=0; p.tiers.forEach((t,j)=>{ if(q >= +t[0]) i=j; }); return i; };
 function grupos(cat){ return DB.opts[cat] || []; }
 function calcular(){
+  if(libre(actual) && cantLibre){
+    const q = Math.max(+actual.tiers[0][0], Math.round(cantLibre));
+    const i = tramoDe(actual, q), t = actual.tiers[i];
+    const bruto = Math.round((+t[1])/(+t[0]) * q * 100)/100;
+    return {total: conDto(bruto, actual), bruto, dto: dtoDe(actual), qty:q, label: num(q)+' ud.', tramo:i};
+  }
   const t = actual.tiers[selTier];
   let base = +t[1], add = 0;
   grupos(actual.cat).forEach(o=>{
@@ -3184,12 +3176,12 @@ function pintarPrecio(){
 function avisoStock(){
   const a = document.getElementById('stk-aviso');
   if(!a || !actual || !actual.colores || !colorSel) return;
-  const n = stockN(actual.colores[colorSel]), q = +actual.tiers[selTier][0];
+  const n = stockN(actual.colores[colorSel]), q = calcular().qty;
   a.hidden = q <= n;
   a.textContent = `En ${COLOR_PROV[colorSel]?.[0]||colorSel} quedan ${n.toLocaleString('es-ES')} uds. y pide ${q.toLocaleString('es-ES')}. Le avisaremos para elegir otro color o esperar a la reposición.`;
 }
 function abrirProducto(p){
-  actual=p; selTier=0; sel={}; archivo=''; udActual=porTirada(p);
+  actual=p; selTier=0; sel={}; archivo=''; udActual=porTirada(p); cantLibre = libre(p) ? +p.tiers[0][0] : 0;
   const tipoP = persDe(p);
   per = null;
   if(tipoP && PRENDAS[tipoP]) iniciarPers(tipoP);
@@ -3202,7 +3194,43 @@ function abrirProducto(p){
   const box=$('#m-opts'); box.innerHTML='';
 
   const g0=document.createElement('div'); g0.className='opt-group';
-  g0.innerHTML=`<div class="paso"><span class="n">1</span><span class="t">${udActual?'¿Cuántos necesita?':'¿Qué alcance tiene?'}<em>precio cerrado</em></span></div>`;
+  g0.innerHTML=`<div class="paso"><span class="n">1</span><span class="t">${udActual?'¿Cuántos necesita?':'¿Qué alcance tiene?'}<em>${libre(p)?`mínimo ${num(p.tiers[0][0])} unidades`:'precio cerrado'}</em></span></div>`;
+  if(libre(p)){
+    const min = +p.tiers[0][0];
+    g0.insertAdjacentHTML('beforeend', `
+      <div class="cantbox">
+        <button type="button" class="cbtn" data-d="-1" aria-label="Quitar unidades">−</button>
+        <input id="m-cant" type="number" inputmode="numeric" min="${min}" step="1" value="${min}" aria-label="Unidades">
+        <button type="button" class="cbtn" data-d="1" aria-label="Añadir unidades">+</button>
+        <span class="cant-ud">unidades</span>
+      </div>
+      <p class="cant-aviso" id="m-cant-aviso" hidden></p>
+      <div class="tramos-info"><b>Cuantas más, más barato:</b>${p.tiers.map((t,i)=>
+        `<button type="button" class="tramo-i" data-q="${t[0]}" data-i="${i}">desde <b>${num(t[0])}</b> ud. · ${eur(conDto(+t[1],p)/(+t[0]))}/ud.</button>`).join('')}</div>`);
+    box.appendChild(g0);
+    const inp = g0.querySelector('#m-cant'), av = g0.querySelector('#m-cant-aviso');
+    const marcar = ()=>{
+      const r = calcular();
+      g0.querySelectorAll('.tramo-i').forEach(b=> b.setAttribute('aria-pressed', +b.dataset.i===r.tramo));
+      pintarPrecio();
+    };
+    const poner = (q, escribir)=>{
+      q = Math.round(+q||0);
+      av.hidden = !(q && q < min);
+      av.textContent = `El pedido mínimo son ${num(min)} unidades. Calculamos el precio con ${num(min)}.`;
+      cantLibre = Math.max(min, q || min);
+      if(escribir) inp.value = cantLibre;
+      marcar();
+    };
+    inp.oninput = ()=> poner(inp.value, false);
+    inp.onblur = ()=> poner(inp.value, true);
+    g0.querySelectorAll('.cbtn').forEach(b=> b.onclick=()=>{
+      const paso = cantLibre >= 1000 ? 100 : cantLibre >= 100 ? 10 : cantLibre >= 20 ? 5 : 1;
+      poner(cantLibre + (+b.dataset.d)*paso, true);
+    });
+    g0.querySelectorAll('.tramo-i').forEach(b=> b.onclick=()=> poner(+b.dataset.q, true));
+    setTimeout(marcar);
+  }
   const tw=document.createElement('div'); tw.className='tiers';
   const ref = (+p.tiers[0][1])/(+p.tiers[0][0]);
   p.tiers.forEach((t,i)=>{
@@ -3215,7 +3243,7 @@ function abrirProducto(p){
     b.onclick=()=>{ selTier=i; [...tw.children].forEach((c,j)=>c.setAttribute('aria-pressed', j===i)); pintarPrecio(); if(per) pintarPers(); };
     tw.appendChild(b);
   });
-  g0.appendChild(tw); box.appendChild(g0);
+  if(!libre(p)){ g0.appendChild(tw); box.appendChild(g0); }
 
   if(per){
     const gp=document.createElement('div'); gp.className='opt-group';
@@ -3240,7 +3268,7 @@ function abrirProducto(p){
     const ponColor = k=>{
       colorSel = k;
       gc.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===k));
-      $('#m-sku').textContent = `${p.ref}-${k} · ${catNom(p.cat)}`;
+      $('#m-sku').textContent = `${refColor(p,k)} · ${catNom(p.cat)}`;
       $('#m-art').innerHTML = `<img src="${esc(fotoColor(p,k))}" alt="${esc(p.nom)}" class="pv">`;
       avisoStock();
     };
@@ -3263,9 +3291,32 @@ function abrirProducto(p){
   });
 
   const gf=document.createElement('div'); gf.className='opt-group';
+  textoPers = ''; quierePers = false;
+  if(libre(p)){
+    /* Personalizar es opcional: quien lo quiere tal cual, lo compra sin más */
+    gf.innerHTML=`<div class="paso"><span class="n">${nPaso}</span><span class="t">¿Lo quiere personalizado?<em>opcional</em></span></div>
+      <div class="persopc">
+        <button type="button" class="persb" data-p="0" aria-pressed="true"><b>Tal cual</b><span>Sin marcar, como sale en la foto</span></button>
+        <button type="button" class="persb" data-p="1" aria-pressed="false"><b>Con mi logo o texto</b><span>Suba una imagen o escriba lo que quiere</span></button>
+      </div>
+      <div id="persdatos" hidden>
+        <label class="filebox" id="fbox"><b>Suba su logo o foto</b>JPG, PNG o PDF. Lo revisamos y le mandamos una prueba antes de hacerlo.<span class="pick">Elegir archivo</span><input type="file" id="finput"></label>
+        <div class="field" style="margin-top:12px"><label for="ptexto">Texto que quiere poner (opcional)</label>
+          <textarea id="ptexto" rows="2" placeholder="Ejemplo: Bodas de Oro · Juan y María · 2026"></textarea></div>
+      </div>`;
+    box.appendChild(gf);
+    const pd = gf.querySelector('#persdatos');
+    gf.querySelectorAll('.persb').forEach(b=> b.onclick=()=>{
+      quierePers = b.dataset.p==='1';
+      gf.querySelectorAll('.persb').forEach(x=> x.setAttribute('aria-pressed', x===b));
+      pd.hidden = !quierePers;
+    });
+    gf.querySelector('#ptexto').oninput = e=> textoPers = e.target.value.trim();
+  } else {
   gf.innerHTML=`<div class="paso"><span class="n">${nPaso}</span><span class="t">Su archivo<em>PDF, AI, EPS o JPG · opcional</em></span></div>
     <label class="filebox" id="fbox"><b>Suba su arte final</b>Lo revisamos antes de imprimir y le avisamos si algo no cuadra.<span class="pick">Elegir archivo</span><input type="file" id="finput"></label>`;
   box.appendChild(gf);
+  }
   gf.querySelector('#finput').onchange = e=>{
     const f=e.target.files[0]; if(!f) return;
     archivo=f.name;
@@ -3279,8 +3330,14 @@ $('#m-add').onclick=()=>{
   const r=calcular();
   if(actual.colores && !colorSel){ toast('Este producto no tiene stock ahora mismo'); return; }
   let especs = grupos(actual.cat).map(o=>o.ch[sel[o.id]].n).join(' · ');
-  if(colorSel) especs = `Color ${COLOR_PROV[colorSel]?.[0]||colorSel} (${actual.ref}-${colorSel})` + (especs ? ' · ' + especs : '');
-  const extra = resumenPers();
+  if(colorSel) especs = `Color ${COLOR_PROV[colorSel]?.[0]||colorSel} (${refColor(actual,colorSel)})` + (especs ? ' · ' + especs : '');
+  let extra = resumenPers();
+  if(libre(actual)){
+    const pz = !quierePers ? 'Sin personalizar'
+      : 'Personalizado' + (textoPers ? ` · Texto: "${textoPers}"` : '') + (archivo ? '' : (textoPers ? '' : ' · nos manda el logo después'));
+    extra = extra ? extra + ' · ' + pz : pz;
+    if(!quierePers) archivo = '';
+  }
   cesta.push({pid:actual.id, nom:actual.nom, art:actual.art, img:colorSel ? fotoColor(actual,colorSel) : (actual.img||''),
               dto:r.dto||0,
               cant:r.label, especs: extra ? especs + ' · ' + extra : especs,
@@ -4805,46 +4862,73 @@ function secConsultas(){
 }
 
 /* ---- Productos ---- */
+/* Productos: con el catálogo del proveedor son miles, así que se busca
+   (por nombre o referencia), se filtra por familia y se ven de 30 en 30. */
+let admPag = 30;
+const cambiado = p => !!(p.prov && PROV_ORIG[p.id] && JSON.stringify(p) !== PROV_ORIG[p.id]);
 function secProductos(){
   const lista=DB.products.filter(p=>
     (admCat==='todo'||p.cat===admCat) &&
-    (!admBusca || (p.nom+p.tech+p.desc).toLowerCase().includes(admBusca)));
-  B.innerHTML = head('Productos y precios','Lo que guardes aquí sale en la tienda al momento.',
-    `<button class="btn ghost sm" id="csv-exp">Exportar tarifa</button>
+    (admEst==='todo' || (admEst==='ocultos' ? p.on===false : admEst==='cambiados' ? cambiado(p) : p.on!==false)) &&
+    (!admBusca || (p.nom+' '+p.tech+' '+p.desc+' '+(p.ref||'')+' '+Object.values(p.refs||{}).join(' ')).toLowerCase().includes(admBusca)));
+  const clave = admCat+'|'+admEst+'|'+admBusca;
+  if(clave !== secProductos.clave){ admPag = 30; secProductos.clave = clave; }
+  const vista = lista.slice(0, admPag);
+  const nCamb = DB.products.filter(cambiado).length;
+  B.innerHTML = head('Productos y precios','Lo que guarde aquí sale en la tienda al momento.',
+    `<button class="btn ghost sm" id="precios">Subir o bajar precios</button>
+     <button class="btn ghost sm" id="csv-exp">Exportar tarifa</button>
      <button class="btn ghost sm" id="csv-imp">Importar tarifa</button>
      <input type="file" id="csv-file" accept=".csv,text/csv" style="display:none">
      <button class="btn ghost sm" id="fotos-lote">Fotos en lote</button>
-     <button class="btn ghost sm" id="precios">Ajustar precios</button>
      <button class="btn pink sm" id="nuevo">Nuevo producto</button>`) + `
-    <div class="toolbar">
-      <input id="qb" placeholder="Buscar producto" value="${esc(admBusca)}" style="min-width:240px">
-      <select id="cb"><option value="todo">Todas las categorías</option>${DB.cats.map(c=>`<option value="${c.id}" ${admCat===c.id?'selected':''}>${esc(c.nom)}</option>`).join('')}</select>
-      <span class="mono" style="font-size:12px;color:var(--muted);margin-left:auto">${lista.length} de ${DB.products.length}</span>
+    <div class="toolbar adm-busca">
+      <input id="qb" type="search" placeholder="Buscar: nombre o referencia (ej. llavero, 10015)" value="${esc(admBusca)}">
+      <select id="cb"><option value="todo">Todas las familias</option>${DB.cats.map(c=>`<option value="${c.id}" ${admCat===c.id?'selected':''}>${esc(c.nom)} (${cuantosAdm(c.id)})</option>`).join('')}</select>
+      <select id="eb">
+        <option value="todo" ${admEst==='todo'?'selected':''}>Todos</option>
+        <option value="visibles" ${admEst==='visibles'?'selected':''}>Solo los visibles</option>
+        <option value="ocultos" ${admEst==='ocultos'?'selected':''}>Solo los ocultos</option>
+        <option value="cambiados" ${admEst==='cambiados'?'selected':''}>Los que he cambiado (${nCamb})</option>
+      </select>
+      <span class="adm-cuenta">${num(lista.length)} producto${lista.length===1?'':'s'}</span>
     </div>
-    <div class="panel"><table class="adm">
-      <thead><tr><th></th><th>Producto</th><th>Categoría</th><th>Tramos</th><th>Desde</th><th>Estado</th><th></th></tr></thead>
-      <tbody>${lista.map(p=>`
+    <div class="panel"><table class="adm adm-prod">
+      <thead><tr><th></th><th>Producto</th><th>Precio</th><th>Estado</th><th></th></tr></thead>
+      <tbody>${vista.map(p=>{
+        const t0 = p.tiers[0], tN = p.tiers[p.tiers.length-1];
+        const nCol = p.colores ? Object.keys(p.colores).length : 0;
+        return `
         <tr><td><div class="tmini">${foto(p)}</div></td>
-        <td><b>${esc(p.nom)}</b>${p.img?' <span class="mono" style="font-size:10px;color:var(--ok)">FOTO</span>':''}<br><span class="mono" style="font-size:11px;color:var(--muted)">${esc(p.tech)}</span></td>
-        <td style="font-size:13.5px">${esc(catNom(p.cat))}</td>
-        <td class="mono" style="font-size:12px;color:var(--muted)">${p.tiers.map(t=>tierLabel(t)).join(' · ')}</td>
-        <td class="imp" style="font-weight:600">${eur(Math.min(...p.tiers.map(t=>+t[1])))}</td>
-        <td><span class="pill ${p.on===false?'off':'on'}">${p.on===false?'Oculto':'Visible'}</span></td>
+        <td><b class="pnom">${esc(p.nom)}</b>
+          <span class="pmeta">${p.ref?`Ref. ${esc(p.ref)} · `:''}${esc(catNom(p.cat))}${p.sub?' · '+esc(p.sub):''}${nCol?` · ${nCol} color${nCol>1?'es':''}`:''}</span>
+          ${cambiado(p)?'<span class="pill pen" style="margin-top:4px">Cambiado por usted</span>':''}</td>
+        <td class="pprecio"><b>${eur(t0[1]/t0[0])}</b> / ud.
+          ${p.tiers.length>1?`<span class="pmeta">Baja hasta ${eur(tN[1]/tN[0])} / ud. a partir de ${num(tN[0])} ud.</span>`:''}</td>
+        <td><span class="pill ${p.on===false?'off':'on'}">${p.on===false?'Oculto':'En la tienda'}</span></td>
         <td><div class="rowacts">
-          <button class="ibtn" data-ed="${p.id}">Editar</button>
+          <button class="ibtn grande" data-ed="${p.id}">Editar</button>
           <button class="ibtn" data-tog="${p.id}">${p.on===false?'Mostrar':'Ocultar'}</button>
-          <button class="ibtn" data-dup="${p.id}">Duplicar</button>
-          <button class="ibtn del" data-del="${p.id}">Borrar</button></div></td></tr>`).join('')
-        || '<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--muted)">Ningún producto con ese filtro.</td></tr>'}
+          ${p.prov ? '' : `<button class="ibtn" data-dup="${p.id}">Duplicar</button>
+          <button class="ibtn del" data-del="${p.id}">Borrar</button>`}</div></td></tr>`;}).join('')
+        || '<tr><td colspan="5" style="padding:30px;text-align:center;color:var(--muted);font-size:16px">No hay ningún producto con esa búsqueda.</td></tr>'}
       </tbody></table></div>
-    ${ayuda('¿Cómo cambio un precio?', [
-      'Pulsa <b>Editar</b> en la fila del producto. Abajo verás los <b>tramos</b>: cuántas unidades y cuánto cuestan en total (sin IVA). Cambia el número y dale a Guardar.',
-      '<b>Ocultar</b> quita el producto de la tienda pero no lo borra, por si lo quieres recuperar. Es más seguro que borrarlo.',
-      'Si te pasan la lista de precios en un Excel, usa <b>Importar tarifa</b>: antes de cambiar nada te enseña qué va a modificar.',
-      'Para subir todos los precios de golpe, por ejemplo porque ha subido el papel, usa <b>Ajustar precios</b>.'
+    ${lista.length > admPag ? `<div style="text-align:center;margin:18px 0">
+      <button class="btn vermas" id="adm-mas">Ver ${Math.min(30, lista.length-admPag)} más</button>
+      <span class="cat-count-mas">Viendo ${num(admPag)} de ${num(lista.length)}</span></div>` : ''}
+    ${ayuda('¿Cómo cambio un precio o un producto?', [
+      'Busque el producto arriba por su nombre o su referencia, y pulse <b>Editar</b>. Puede cambiar el nombre, la descripción, la foto y los precios.',
+      'Los precios van por <b>tramos</b>: "desde 500 unidades, tanto por unidad". El cliente ve siempre el precio sin IVA.',
+      '<b>Ocultar</b> quita el producto de la tienda sin borrarlo. Para volver a enseñarlo, elija "Solo los ocultos" en el desplegable y pulse <b>Mostrar</b>.',
+      'Los productos del catálogo del proveedor no se pueden borrar, solo ocultar. Si se equivoca al editar uno, dentro de <b>Editar</b> tiene el botón <b>Dejarlo como venía</b>.',
+      'Para subir o bajar los precios de una familia entera, use <b>Subir o bajar precios</b>.'
     ])}`;
-  $('#qb').oninput=e=>{ admBusca=e.target.value.toLowerCase(); secProductos(); };
+  const qb = $('#qb');
+  qb.oninput=e=>{ admBusca=e.target.value.toLowerCase(); const pos=e.target.selectionStart; secProductos();
+    const n=$('#qb'); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(_){} };
   $('#cb').onchange=e=>{ admCat=e.target.value; secProductos(); };
+  $('#eb').onchange=e=>{ admEst=e.target.value; secProductos(); };
+  const mas=$('#adm-mas'); if(mas) mas.onclick=()=>{ admPag+=30; secProductos(); };
   $('#nuevo').onclick=()=>editarProducto(null);
   $('#csv-exp').onclick=exportarTarifa;
   $('#csv-imp').onclick=()=>$('#csv-file').click();
@@ -4853,46 +4937,59 @@ function secProductos(){
   $('#fotos-lote').onclick=dialogoFotosLote;
   B.querySelectorAll('[data-ed]').forEach(b=> b.onclick=()=>editarProducto(b.dataset.ed));
   B.querySelectorAll('[data-tog]').forEach(b=> b.onclick=()=>{
-    const p=DB.products.find(x=>x.id===b.dataset.tog); p.on = p.on===false; save(false); admRender();
+    const p=DB.products.find(x=>x.id===b.dataset.tog); p.on = p.on===false; save(false); secProductos();
+    toast(p.on===false ? 'Oculto: ya no sale en la tienda' : 'Visible otra vez en la tienda');
   });
   B.querySelectorAll('[data-dup]').forEach(b=> b.onclick=()=>{
     const p=clone(DB.products.find(x=>x.id===b.dataset.dup));
-    p.id=uid(); p.nom=p.nom+' (copia)';
+    p.id=uid(); p.nom=p.nom+' (copia)'; delete p.prov;
     DB.products.push(p); save(false); admRender(); toast('Producto duplicado');
   });
   B.querySelectorAll('[data-del]').forEach(b=> b.onclick=()=>{
     const p=DB.products.find(x=>x.id===b.dataset.del);
     confirmar('Borrar producto',
-      `Se va a quitar <b>${esc(p.nom)}</b> del catálogo. Si solo quieres que deje de verse en la tienda, cancela y usa <b>Ocultar</b>.`,
+      `Se va a quitar <b>${esc(p.nom)}</b> del catálogo. Si solo quiere que deje de verse en la tienda, cancele y use <b>Ocultar</b>.`,
       'Borrar producto', ()=>{
         DB.products=DB.products.filter(x=>x.id!==p.id); save(false); admRender(); toast('Producto borrado');
       });
   });
 }
+const cuantosAdm = id => DB.products.filter(p=>p.cat===id).length;
 function editarProducto(id){
   const nuevo = !id;
   const p = nuevo
     ? {id:uid(), cat:DB.cats[0].id, nom:'', art:'flyer', tech:'', desc:'', ref:'', tiers:[[100,0,'']], badge:'', on:true}
     : clone(DB.products.find(x=>x.id===id));
+  const prov = !!p.prov;
+  const porUd = prov;            // en los del proveedor se edita el precio por unidad
+  const infoProv = !prov ? '' : `<div class="prov-info">
+      <b>Producto del catálogo del proveedor</b> · Ref. ${esc(p.ref)}<br>
+      Los colores y el stock se actualizan solos con el catálogo. Usted puede cambiar el nombre, la descripción, la foto, los precios y si se ve o no en la tienda.
+      ${p.colores ? `<div class="prov-cols">${Object.keys(p.colores).map(k=>{ const [c,t]=stockTxt(p.colores[k]);
+        return `<span><i style="background:${COLOR_PROV[k]?.[1]||'#ccc'}"></i>${esc(COLOR_PROV[k]?.[0]||k)}: ${esc(t)}</span>`; }).join('')}</div>` : ''}
+    </div>`;
   dlg(nuevo?'Nuevo producto':'Editar producto', `
+    ${infoProv}
+    <label class="interruptor"><input type="checkbox" id="e-on" ${p.on!==false?'checked':''}>
+      <span><b>Se ve en la tienda</b><em>Quite la marca para ocultarlo sin borrarlo</em></span></label>
     <div class="field"><label>Nombre</label><input id="e-nom" value="${esc(p.nom)}" placeholder="Tarjetas de visita"></div>
     <div class="grid2">
-      <div class="field"><label>Categoría</label><select id="e-cat">${DB.cats.map(c=>`<option value="${c.id}" ${p.cat===c.id?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></div>
-      <div class="field"><label>Dibujo</label><select id="e-art">${artOpciones(p.art)}</select></div>
+      <div class="field"><label>Familia</label><select id="e-cat">${DB.cats.map(c=>`<option value="${c.id}" ${p.cat===c.id?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></div>
+      <div class="field" ${prov?'hidden':''}><label>Dibujo</label><select id="e-art">${artOpciones(p.art)}</select></div>
     </div>
-    <div class="field"><label>¿Para quién es?</label>
+    <div class="field" ${prov?'hidden':''}><label>¿Para quién es?</label>
       <div class="chips" id="e-pub">${PUBLICOS.map(x=>`
         <button type="button" class="chip" data-p="${x.id}" aria-pressed="${pubDe(p).includes(x.id)}">${x.nom}</button>`).join('')}</div>
       <div class="hint">Solo para ropa. Si marca varios, el producto sale en todos. Si no marca ninguno, no aparece en ese filtro.</div>
     </div>
-    <div class="field"><label>Personalización en la web</label>
+    <div class="field" ${prov?'hidden':''}><label>Personalización en la web</label>
       <select id="e-pers">
         <option value="" ${!persDe(p)?'selected':''}>Sin personalizador</option>
         ${Object.keys(PRENDAS).map(k=>`<option value="${k}" ${persDe(p)===k?'selected':''}>${PRENDAS[k].nom}</option>`).join('')}
       </select>
       <div class="hint">El cliente elige color, sube el arte de cada zona y reparte las tallas. Las zonas extra suman recargo por unidad.</div>
     </div>
-    <div id="e-prev" style="border:1px solid var(--line);border-radius:8px;padding:10px;width:90px;margin-bottom:14px">${escena(ART[p.art])}</div>
+    <div id="e-prev" ${prov?'hidden':''} style="border:1px solid var(--line);border-radius:8px;padding:10px;width:90px;margin-bottom:14px">${escena(ART[p.art])}</div>
     <div class="field"><label>Foto del producto</label>
       <div class="fotobox" id="e-fotobox"></div>
       <input type="file" id="e-fotofile" accept="image/*" style="display:none">
@@ -4914,21 +5011,21 @@ function editarProducto(id){
       <div></div>
     </div>
     <div class="field"><label>Descripción</label><textarea id="e-desc" style="min-height:70px">${esc(p.desc)}</textarea></div>
-    <div class="field"><label>Referencia del proveedor</label>
+    <div class="field" ${prov?'hidden':''}><label>Referencia del proveedor</label>
       <input id="e-ref" value="${esc(p.ref||'')}" placeholder="Roly 6508 · JHK CM5508" style="font-family:var(--f-mono);font-size:14.5px">
       <div class="hint">La referencia con la que lo pide al proveedor. Sale en la ficha, debajo de la descripción: los clientes de ropa laboral la piden por el número.</div>
     </div>
-    <div class="field"><label>Tramos de tirada</label>
+    <div class="field"><label>${porUd ? 'Precios por cantidad' : 'Tramos de tirada'}</label>
       <div class="tierrow mono" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">
-        <span>Cantidad</span><span>Precio sin IVA</span><span>Etiqueta (opcional)</span><span></span></div>
+        <span>${porUd?'Desde (unidades)':'Cantidad'}</span><span>${porUd?'Precio por unidad':'Precio total sin IVA'}</span><span>${porUd?'Total de ese tramo':'Etiqueta (opcional)'}</span><span></span></div>
       <div id="e-tiers"></div>
       <button class="ibtn" id="e-addtier" style="margin-top:6px">+ Añadir tramo</button>
-      <div class="hint">La etiqueta sustituye a "100 ud." cuando el tramo no se mide en unidades (por ejemplo "3 m²" o "Integral").</div>
-    </div>
-    <label style="display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600;margin-top:6px">
-      <input type="checkbox" id="e-on" ${p.on!==false?'checked':''} style="width:17px;height:17px"> Visible en la tienda</label>`,
-    `<span class="mono" style="font-size:11.5px;color:var(--muted)">REF ${p.id.toUpperCase()}</span>
-     <button class="btn pink" id="e-save">Guardar producto</button>`);
+      <div class="hint">${porUd
+        ? 'Ejemplo: "desde 500 unidades, 1,20 € cada una". Precios sin IVA. Escriba los decimales con coma o con punto. El primer tramo marca el pedido mínimo (5 unidades).'
+        : 'La etiqueta sustituye a "100 ud." cuando el tramo no se mide en unidades (por ejemplo "3 m²" o "Integral").'}</div>
+    </div>`,
+    `${prov && cambiado(DB.products.find(x=>x.id===p.id)) ? '<button class="btn ghost sm" id="e-orig">Dejarlo como venía</button>' : '<span></span>'}
+     <button class="btn pink" id="e-save">Guardar cambios</button>`);
   $('#dlg-foot').style.justifyContent='space-between';
 
   const cont=$('#e-tiers');
@@ -4936,15 +5033,30 @@ function editarProducto(id){
     cont.innerHTML='';
     p.tiers.forEach((t,i)=>{
       const d=document.createElement('div'); d.className='tierrow';
-      d.innerHTML=`<input type="number" min="1" value="${t[0]}" data-i="${i}" data-f="0">
+      const ud = (+t[0]) ? Math.round((+t[1])/(+t[0])*10000)/10000 : 0;
+      d.innerHTML= porUd
+        ? `<input type="number" min="1" value="${t[0]}" data-i="${i}" data-f="0" inputmode="numeric">
+           <input type="text" value="${String(ud).replace('.',',')}" data-i="${i}" data-f="u" inputmode="decimal">
+           <span class="ud-hint" data-tot="${i}">${eur(t[1])}</span>
+           <button class="xbtn" data-x="${i}" aria-label="Quitar tramo">✕</button>`
+        : `<input type="number" min="1" value="${t[0]}" data-i="${i}" data-f="0">
         <input type="number" min="0" step="0.01" value="${t[1]}" data-i="${i}" data-f="1">
         <input value="${esc(t[2]||'')}" placeholder="—" data-i="${i}" data-f="2">
         <button class="xbtn" data-x="${i}">✕</button>`;
       cont.appendChild(d);
     });
+    const leerNum = v => +String(v).replace(/\s/g,'').replace(',', '.') || 0;
     cont.querySelectorAll('input').forEach(inp=> inp.oninput=e=>{
-      const i=+e.target.dataset.i, f=+e.target.dataset.f;
-      p.tiers[i][f] = f===2 ? e.target.value : (+e.target.value||0);
+      const i=+e.target.dataset.i, f=e.target.dataset.f;
+      if(porUd){
+        const fila = e.target.closest('.tierrow');
+        const q = leerNum(fila.querySelector('[data-f="0"]').value);
+        const u = leerNum(fila.querySelector('[data-f="u"]').value);
+        p.tiers[i] = [q, Math.round(q*u*100)/100, ''];
+        const tt = fila.querySelector('[data-tot]'); if(tt) tt.textContent = eur(p.tiers[i][1]);
+        return;
+      }
+      p.tiers[i][+f] = +f===2 ? e.target.value : (+e.target.value||0);
     });
     cont.querySelectorAll('[data-x]').forEach(b=> b.onclick=()=>{
       if(p.tiers.length<2){ toast('Deja al menos un tramo'); return; }
@@ -4952,7 +5064,16 @@ function editarProducto(id){
     });
   };
   pintarTiers();
-  $('#e-addtier').onclick=()=>{ const u=p.tiers[p.tiers.length-1]; p.tiers.push([(+u[0])*2, Math.round((+u[1])*1.8), '']); pintarTiers(); };
+  $('#e-addtier').onclick=()=>{ const u=p.tiers[p.tiers.length-1];
+    p.tiers.push(porUd ? [(+u[0])*2, Math.round((+u[1])*2*100)/100, ''] : [(+u[0])*2, Math.round((+u[1])*1.8), '']); pintarTiers(); };
+  const orig = $('#e-orig');
+  if(orig) orig.onclick=()=> confirmar('Dejarlo como venía',
+    `<b>${esc(p.nom)}</b> vuelve a tener el nombre, la descripción, la foto y los precios del catálogo. Se pierden los cambios que le haya hecho.`,
+    'Sí, dejarlo como venía', ()=>{
+      const i=DB.products.findIndex(x=>x.id===p.id);
+      DB.products[i] = JSON.parse(PROV_ORIG[p.id]);
+      save(false); cerrarTodo(); admRender(); toast('Producto como venía del catálogo');
+    });
   $('#e-art').onchange=e=>{ $('#e-prev').innerHTML = escena(ART[e.target.value]); };
   p.pub = pubDe(p).slice();
   $('#e-pub').querySelectorAll('[data-p]').forEach(b=> b.onclick=()=>{
@@ -4986,12 +5107,18 @@ function editarProducto(id){
     p.nom=$('#e-nom').value.trim(); p.cat=$('#e-cat').value; p.art=$('#e-art').value;
     p.tech=$('#e-tech').value.trim(); p.badge=$('#e-badge').value.trim();
     p.desc=$('#e-desc').value.trim(); p.on=$('#e-on').checked;
-    p.pers=$('#e-pers').value; p.ref=$('#e-ref').value.trim(); p.dto=+$('#e-dto').value||0;
+    if(!prov){ p.pers=$('#e-pers').value; p.ref=$('#e-ref').value.trim(); }
+    p.dto=+$('#e-dto').value||0;
+    if(prov && !p.dto && PROV_ORIG[p.id] && JSON.parse(PROV_ORIG[p.id]).dto===undefined) delete p.dto;
     const u=$('#e-fotourl').value.trim();
     if(u) p.img=u;
     if(!p.nom){ toast('Ponle un nombre al producto'); return; }
-    if(!p.tiers.length || p.tiers.some(t=>!t[0])){ toast('Revisa los tramos de tirada'); return; }
+    if(!p.tiers.length || p.tiers.some(t=>!t[0] || !(+t[1] > 0))){ toast('Revise los precios: cada tramo necesita cantidad y precio'); return; }
     p.tiers.sort((a,b)=>a[0]-b[0]);
+    if(prov && PROV_ORIG[p.id]){   // no marcar como cambiado por campos vacíos que no tenía
+      const o = JSON.parse(PROV_ORIG[p.id]);
+      Object.keys(p).forEach(k=>{ if(!(k in o) && (!p[k] || (Array.isArray(p[k]) && !p[k].length))) delete p[k]; });
+    }
     const i=DB.products.findIndex(x=>x.id===p.id);
     if(i>=0) DB.products[i]=p; else DB.products.push(p);
     save(false); cerrarTodo(); admRender(); toast('Producto guardado');
@@ -5239,21 +5366,22 @@ function dialogoFotosLote(){
 /* ---- Subir o bajar precios en bloque ---- */
 function dialogoPrecios(){
   dlg('Ajustar precios', `
-    <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Aplica un porcentaje a todos los tramos de los productos que elijas. Útil cuando sube el papel o el textil y hay que repasar la tarifa entera.</p>
+    <p style="font-size:15px;color:var(--muted);margin-bottom:16px">Sube o baja un porcentaje todos los precios de una familia (o de todo). Ejemplo: escriba <b>10</b> para subir un 10 %, o <b>-10</b> para bajar un 10 %.</p>
     <div class="grid2">
       <div class="field"><label>Aplicar a</label><select id="ap-cat">
         <option value="todo">Todo el catálogo (${DB.products.length})</option>
         ${DB.cats.map(c=>`<option value="${c.id}">${esc(c.nom)} (${DB.products.filter(p=>p.cat===c.id).length})</option>`).join('')}
       </select></div>
-      <div class="field"><label>Porcentaje</label><input type="number" id="ap-pct" value="5" step="0.5">
+      <div class="field"><label>Porcentaje</label><input type="number" id="ap-pct" value="5" step="1" style="font-size:20px;min-height:50px">
         <div class="hint">En negativo para bajar precios.</div></div>
     </div>
     <div class="field"><label>Redondeo</label><select id="ap-red">
-      <option value="0.01">Al céntimo</option>
-      <option value="1" selected>Al euro</option>
+      <option value="0.01" selected>Al céntimo</option>
+      <option value="1">Al euro</option>
       <option value="5">A múltiplos de 5 €</option>
     </select></div>
-    <div class="note" id="ap-prev" style="margin-bottom:0"></div>`,
+    <div class="note" id="ap-prev" style="margin-bottom:0"></div>
+    <div style="margin-top:16px;font-size:14px;color:var(--muted)">¿Se ha equivocado? <button type="button" class="ibtn" id="ap-orig">Volver a los precios del catálogo</button> en la familia elegida.</div>`,
     `<button class="btn ghost sm" data-close>Cancelar</button><button class="btn pink" id="ap-ok">Aplicar</button>`);
   $('#dlg-foot').style.justifyContent='space-between';
   enlazarCierres();
@@ -5269,12 +5397,22 @@ function dialogoPrecios(){
     const l = afectados();
     const p = l[0];
     $('#ap-prev').innerHTML = !p ? 'No hay productos en esa selección.'
-      : `<b>Vista previa</b>${esc(p.nom)}: ${eur(p.tiers[0][1])} → ${eur(nuevoPrecio(p.tiers[0][1]))} · afecta a ${l.length} producto${l.length>1?'s':''}`;
+      : `<b>Así quedaría, por ejemplo:</b> ${esc(p.nom)} (${esc(tierLabel(p.tiers[0]))}): ${eur(p.tiers[0][1])} → ${eur(nuevoPrecio(p.tiers[0][1]))}<br>Cambia <b>${num(l.length)}</b> producto${l.length>1?'s':''}.`;
   };
   ['#ap-cat','#ap-pct','#ap-red'].forEach(s => $(s).oninput = preview);
   $('#ap-cat').onchange = preview;
   preview();
 
+  $('#ap-orig').onclick=()=>{
+    const l = afectados().filter(p=>p.prov && PROV_ORIG[p.id]);
+    if(!l.length){ toast('En esa selección no hay productos del catálogo'); return; }
+    confirmar('Volver a los precios del catálogo',
+      `Los <b>${num(l.length)}</b> productos del catálogo de esta selección vuelven a sus precios de origen. El resto de cambios (nombres, fotos...) se mantienen.`,
+      'Sí, volver a los precios', ()=>{
+        l.forEach(p=> p.tiers = JSON.parse(PROV_ORIG[p.id]).tiers);
+        save(false); admRender(); toast('Precios del catálogo recuperados');
+      });
+  };
   $('#ap-ok').onclick=()=>{
     const l = afectados();
     if(!l.length){ toast('No hay productos que ajustar'); return; }
@@ -5557,7 +5695,7 @@ ${MODO_NUBE ? '' : `    <div class="field" style="max-width:220px"><label>PIN de
 
   // cuánto ocupan los datos: importa cuando se suben fotos
   (()=>{
-    const bytes = new Blob([JSON.stringify(DB)]).size;
+    const bytes = new Blob([JSON.stringify(paraGuardar())]).size;
     const fotos = DB.products.filter(p=>String(p.img||'').startsWith('data:'));
     const pesoFotos = fotos.reduce((s,p)=>s+p.img.length,0);
     const tope = 5*1024*1024;
@@ -5574,7 +5712,7 @@ ${MODO_NUBE ? '' : `    <div class="field" style="max-width:220px"><label>PIN de
   })();
 
   $('#exp').onclick=()=>descargar(`nuevoimpacto-${hoy()}.json`,
-                                  JSON.stringify(DB,null,2), 'application/json');
+                                  JSON.stringify(paraGuardar(),null,2), 'application/json');
   $('#imp').onclick=()=>$('#impf').click();
   $('#impf').onchange=e=>{
     const f=e.target.files[0]; if(!f) return;
@@ -5583,7 +5721,7 @@ ${MODO_NUBE ? '' : `    <div class="field" style="max-width:220px"><label>PIN de
       try{
         const d=JSON.parse(r.result);
         if(!d.products || !d.cats) throw 0;
-        DB=d; save(); admRender(); toast('Copia importada');
+        DB=d; mezclarProv(); save(); admRender(); toast('Copia importada');
       }catch(err){ toast('El archivo no tiene el formato esperado'); }
     };
     r.readAsText(f);
@@ -5596,6 +5734,7 @@ ${MODO_NUBE ? '' : `    <div class="field" style="max-width:220px"><label>PIN de
         const ped = DB.orders, con = DB.consultas;
         DB=clone(DEMO);
         if(MODO_NUBE){ DB.orders = ped; DB.consultas = con; }
+        mezclarProv();
         save(); admRender(); toast('Datos de ejemplo restaurados');
       });
   };
