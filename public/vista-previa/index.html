@@ -304,6 +304,18 @@ section{padding:64px 0}
 #persdatos{margin-top:12px}
 #persdatos textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
 @media(max-width:420px){.persopc{grid-template-columns:1fr}}
+.wa{position:fixed;right:18px;bottom:18px;z-index:150;display:inline-flex;align-items:center;gap:8px;background:#1FAF55;color:#fff;
+  border-radius:99px;padding:12px 18px 12px 14px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.wa[hidden]{display:none}
+.wa:hover{background:#18984A}
+@media(max-width:600px){.wa span{display:none}.wa{padding:13px;right:14px;bottom:14px}}
+.acepto{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;margin:14px 0 4px;cursor:pointer}
+.acepto input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.acepto a{color:var(--ink);font-weight:600}
+.guia p{font-size:19px;line-height:1.6;margin:0}
+.guia-pasos{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.guia-pasos i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.guia-pasos i.on{background:var(--acc);width:26px;border-radius:5px}
 .interruptor{display:flex;gap:14px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px;cursor:pointer}
 .interruptor input{width:26px;height:26px;flex:none;accent-color:var(--acc)}
 .interruptor b{display:block;font-size:16.5px}
@@ -1600,6 +1612,10 @@ footer{padding-bottom:max(28px, env(safe-area-inset-bottom))}
         <li><a href="#proceso">Cómo enviar el arte</a></li>
         <li><a href="#sectores">Para su sector</a></li>
         <li><a href="#contacto">Presupuesto a medida</a></li>
+        <li><a href="legal/condiciones.html">Condiciones de venta</a></li>
+        <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
+        <li><a href="legal/privacidad.html">Privacidad</a></li>
+        <li><a href="legal/cookies.html">Cookies</a></li>
       </ul></div>
       <div><h4>Contacto</h4><ul id="f-contacto"></ul></div>
     </div>
@@ -1609,6 +1625,10 @@ footer{padding-bottom:max(28px, env(safe-area-inset-bottom))}
     </div>
   </div>
 </footer>
+<a id="wa" class="wa" href="#" target="_blank" rel="noopener" hidden aria-label="Escríbanos por WhatsApp">
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-2.1c1.8 1 3.9 1.6 6 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.1 16 26.1zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span>WhatsApp</span>
+</a>
 </div><!-- /tienda -->
 
 <!-- ===================== CAPAS ===================== -->
@@ -1708,6 +1728,7 @@ footer{padding-bottom:max(28px, env(safe-area-inset-bottom))}
     </div>
     <div class="r">
       <span class="sync" id="sync"><i></i><span id="sync-txt">Solo este dispositivo</span></span>
+      <button id="adm-guia">Ayuda</button>
       <button id="adm-ver">Ver la tienda</button>
       <button id="adm-out">Salir</button>
     </div>
@@ -2291,13 +2312,17 @@ const DEMO = {
     horario:'L–V 9:00–14:00 · 17:00–20:00',
     razon:'Nuevo Impacto Soluciones Gráficas S.L.',
     iva:21, acento:'#D4181F', pin:'1234', reparto:'Tomelloso',
+    whatsapp:'',                    // móvil para el botón de WhatsApp (vacío = no sale)
+    avisoClave:'',                  // clave de Web3Forms para recibir cada pedido por correo
+    escTitulo:'Ideas para regalar esta Navidad',
+    escSub:'Detalles para clientes y empleados, con su logo y en pocos días.',
     fb:null,
     pago:{
       senal:50,                       // % que se pide por adelantado (0 = el total)
       transferencia:{on:true,  iban:'ES00 0000 0000 0000 0000 0000', titular:'Nuevo Impacto Soluciones Gráficas S.L.', banco:''},
       bizum:{on:true,  movil:''},
       paypal:{on:false, usuario:''},   // usuario de paypal.me
-      redsys:{on:false, modo:'enlace', comercio:'', terminal:'001', endpoint:''}
+      redsys:{on:false, modo:'integrado', comercio:'', terminal:'001', endpoint:'/api/redsys/firmar'}
     }
   },
   /* Familias y productos: vienen del catálogo del proveedor (catalogo.js).
@@ -2399,6 +2424,7 @@ function mezclarProv(){
 }
 mezclarProv();
 if(!DB.settings.pago) DB.settings.pago = clone(DEMO.settings.pago);
+['whatsapp','avisoClave','escTitulo','escSub'].forEach(k=>{ if(DB.settings[k]===undefined) DB.settings[k] = DEMO.settings[k]; });
 if(!DB.oferta) DB.oferta = clone(DEMO.oferta);
 // la oferta de ejemplo caduca el domingo de esta semana
 if(!DB.oferta.hasta){
@@ -2778,6 +2804,11 @@ function renderTienda(){
   $('#t-lead').textContent = s.lead;
   $('#f-desc').textContent = s.desc;
   $('#f-legal').textContent = `© ${new Date().getFullYear()} ${s.razon} · ${s.ciudad}`;
+  const wa = $('#wa'), mov = String(s.whatsapp||'').replace(/\D/g,'');
+  if(wa){
+    wa.hidden = mov.length < 9;
+    if(mov.length >= 9) wa.href = `https://wa.me/${mov.length===9 ? '34'+mov : mov}?text=${encodeURIComponent('Hola, les escribo desde la web de '+s.marca+'.')}`;
+  }
 
   const t = `${esc(s.h1a)}<br>${esc(s.h1b)}`;
   $('#t-h1').innerHTML =
@@ -2832,6 +2863,7 @@ function renderTienda(){
 }
 
 /* Las ofertas de la semana, con los días que quedan */
+const stockTotal = p => Object.values(p.colores||{}).reduce((a,v)=> a + (String(v).startsWith('+') ? +String(v).slice(1) : +v||0), 0);
 function pintarOfertas(){
   const sec = $('#ofertas'), g = $('#t-ofertas');
   if(!sec) return;
@@ -2872,7 +2904,19 @@ function pintarVendidos(){
 
 /* Lo más pedido: los productos visibles que llevan distintivo puesto en el panel */
 function pintarDestacados(){
-  const l = activos().filter(p=>p.badge).slice(0,4);
+  /* Escaparate: los que se marcan en el panel ("Destacar en la portada").
+     Si no hay ninguno marcado, salen solos productos de la familia de Navidad. */
+  let l = activos().filter(p=>p.badge);
+  if(!l.length){
+    const nav = DB.cats.find(c=>/navidad/i.test(c.nom));
+    if(nav) l = activos().filter(p=>p.cat===nav.id)
+      .sort((a,b)=> stockTotal(b) - stockTotal(a)).slice(0,8);
+  }
+  l = l.slice(0,8);
+  const h = $('#destacados h2'), sp = $('#destacados .sec-head p'), ey = $('#destacados .eyebrow');
+  if(h) h.textContent = DB.settings.escTitulo || 'Lo más pedido';
+  if(sp) sp.textContent = DB.settings.escSub || '';
+  if(ey) ey.lastChild.textContent = ' Escaparate';
   const g = $('#t-dest');
   if(!l.length){ $('#destacados').style.display='none'; return; }
   $('#destacados').style.display='';
@@ -3846,12 +3890,53 @@ function pintarCesta(){
     <div class="sumrow"><span>Reparto en ${esc(DB.settings.reparto)}</span><span style="color:var(--ok);font-weight:600">Incluido</span></div>
     <div class="sumrow total"><span>Total</span><span>${eur(base+iva)}</span></div>
     <button class="btn pink block" id="tramitar" style="margin-top:14px">Tramitar pedido</button>
+    <button class="btn ghost block" id="pdf" style="margin-top:10px">Descargar presupuesto (PDF)</button>
     <button class="linkbtn" id="copiar" style="width:100%;margin-top:12px;text-align:center">Copiar el detalle</button>`;
   $('#tramitar').onclick = abrirCheckout;
+  $('#pdf').onclick = presupuestoPDF;
   $('#copiar').onclick = async ()=>{
     try{ await navigator.clipboard.writeText(textoPresupuesto()); toast('Detalle copiado'); }
     catch(e){ toast('No se ha podido copiar'); }
   };
+}
+/* Presupuesto imprimible: se abre una hoja limpia y el navegador la guarda como PDF */
+function presupuestoPDF(){
+  const s = DB.settings, base = cesta.reduce((a,i)=>a+i.precio,0), iva = base*(s.iva/100);
+  const ref = 'P-' + new Date().toISOString().slice(2,10).replace(/-/g,'') + '-' + Math.floor(Math.random()*900+100);
+  const valido = new Date(Date.now()+15*864e5).toLocaleDateString('es-ES');
+  const logo = (document.querySelector('#f-logo') || {}).innerHTML || '';
+  const filas = cesta.map((i,n)=>`<tr><td>${n+1}</td><td><b>${esc(i.nom)}</b><br><small>${esc(i.especs)}</small></td>
+      <td class="n">${esc(i.cant)}</td><td class="n">${eur(i.precio)}</td></tr>`).join('');
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Presupuesto ${ref} · ${esc(s.marca)}</title>
+  <style>
+    @page{size:A4;margin:16mm}
+    body{font:13px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1E2832;margin:0}
+    .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px solid ${s.acento||'#D4181F'};padding-bottom:14px}
+    .logo{height:60px}.logo svg,.logo img{height:60px;width:auto}
+    .emp{text-align:right;font-size:12px;color:#4F5A66}
+    h1{font-size:24px;margin:22px 0 2px}.meta{color:#4F5A66;margin-bottom:18px}
+    table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid #D7DDE4;text-align:left;vertical-align:top}
+    th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#79838F}.n{text-align:right;white-space:nowrap}
+    small{color:#4F5A66}.tot{width:300px;margin:16px 0 0 auto}.tot td{border:0;padding:4px 8px}.tot .g td{font-size:17px;font-weight:700;border-top:2px solid #1E2832;padding-top:8px}
+    .nota{margin-top:26px;font-size:11.5px;color:#4F5A66;border-top:1px solid #D7DDE4;padding-top:12px}
+    .imp{position:fixed;top:12px;right:12px;padding:12px 20px;font-size:16px;font-weight:700;background:#D4181F;color:#fff;border:0;border-radius:10px;cursor:pointer}
+    @media print{.imp{display:none}}
+    @media screen{body{max-width:820px;margin:76px auto 40px;padding:0 20px}}
+  </style></head><body>
+  <button class="imp" onclick="print()">Guardar como PDF</button>
+  <div class="top"><div class="logo">${logo}</div>
+    <div class="emp"><b>${esc(s.razon)}</b><br>${esc(s.dir)} · ${esc(s.ciudad)}<br>Tel. ${esc(s.tel)} · ${esc(s.email)}</div></div>
+  <h1>Presupuesto</h1>
+  <div class="meta">Nº ${ref} · Fecha ${new Date().toLocaleDateString('es-ES')} · Válido hasta el ${valido}</div>
+  <table><thead><tr><th>#</th><th>Producto</th><th class="n">Cantidad</th><th class="n">Importe</th></tr></thead><tbody>${filas}</tbody></table>
+  <table class="tot"><tr><td>Base imponible</td><td class="n">${eur(base)}</td></tr>
+    <tr><td>IVA ${s.iva} %</td><td class="n">${eur(iva)}</td></tr>
+    <tr class="g"><td>Total</td><td class="n">${eur(base+iva)}</td></tr></table>
+  <div class="nota">Precios en euros. Existencias y plazo sujetos a confirmación al hacer el pedido. En los productos personalizados se envía una prueba para su aprobación antes de fabricar. Condiciones de venta en ${esc(location.host||'nuestra web')}.</div>
+  <script>setTimeout(()=>print(),400)<\/script></body></html>`;
+  const w = window.open('', '_blank');
+  if(!w){ toast('Su navegador ha bloqueado la ventana. Permita las ventanas emergentes.'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
 }
 function textoPresupuesto(){
   const base=cesta.reduce((s,i)=>s+i.precio,0);
@@ -3882,6 +3967,36 @@ function importeAhora(total){
   return (s > 0 && s < 100) ? Math.round(total * s / 100 * 100) / 100 : total;
 }
 /* Instrucciones que ve el cliente al terminar el pedido */
+/* Pago con tarjeta o Bizum por Redsys: el servidor (worker/index.js) firma
+   el pago con la clave del banco y aquí solo se envía el formulario firmado. */
+async function pagarRedsys(ref, importe, bizum, btn){
+  const url = DB.settings.pago.redsys.endpoint || '/api/redsys/firmar';
+  if(btn){ btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = 'Conectando con el banco…'; }
+  try{
+    const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({referencia:ref, importe, bizum, descripcion:'Pedido '+ref+' · '+DB.settings.marca})});
+    const d = await r.json();
+    if(!r.ok || !d.Ds_Signature) throw new Error(d.error || 'No disponible');
+    const f = document.createElement('form'); f.method='POST'; f.action=d.url;
+    [['Ds_SignatureVersion',d.Ds_SignatureVersion],['Ds_MerchantParameters',d.Ds_MerchantParameters],['Ds_Signature',d.Ds_Signature]]
+      .forEach(([n,v])=>{ const i=document.createElement('input'); i.type='hidden'; i.name=n; i.value=v; f.appendChild(i); });
+    document.body.appendChild(f); f.submit();
+  }catch(e){
+    if(btn){ btn.disabled=false; btn.textContent=btn.dataset.t; }
+    toast('El pago con tarjeta no está disponible ahora. Llámenos al '+DB.settings.tel+' y lo resolvemos.');
+  }
+}
+/* Vuelta desde el banco */
+(()=>{
+  const q = new URLSearchParams(location.search), pg = q.get('pago');
+  if(!pg) return;
+  history.replaceState(null, '', location.pathname);
+  setTimeout(()=> dlg(pg==='ok' ? 'Pago recibido' : 'El pago no se ha completado',
+    `<p style="font-size:16px">${pg==='ok'
+      ? `Gracias. Hemos recibido el pago del pedido <b>${esc(q.get('ref')||'')}</b>. Le avisaremos cuando esté listo.`
+      : `No se ha cobrado nada. Puede intentarlo otra vez o llamarnos al <b>${esc(DB.settings.tel)}</b>.`}</p>`,
+    `<button class="btn pink" data-close>Entendido</button>`), 600);
+})();
 function instruccionesPago(metodo, ref, total){
   const p = DB.settings.pago, ahora = importeAhora(total);
   const senal = ahora < total
@@ -3915,6 +4030,15 @@ function instruccionesPago(metodo, ref, total){
     ${url ? `<a class="btn pink block" style="margin-top:14px" href="${url}" target="_blank" rel="noopener">Pagar ${eur(ahora)} con PayPal</a>`
           : '<p style="font-size:13.5px;color:var(--muted);margin-top:10px">Le enviamos el enlace de pago en cuanto revisemos el pedido.</p>'}${senal}`;
   }
+  if(metodo === 'redsys' && p.redsys.modo === 'integrado'){
+    return `<div class="pagobox">
+      <div class="dat"><span class="k">Importe</span><span class="v">${eur(ahora)}</span></div>
+      <div class="dat"><span class="k">Referencia</span><span class="v mono">${ref}</span></div>
+    </div>
+    <button class="btn pink block" style="margin-top:14px" onclick="pagarRedsys('${ref}', ${ahora}, false, this)">Pagar ${eur(ahora)} con tarjeta</button>
+    <button class="btn ghost block" style="margin-top:8px" onclick="pagarRedsys('${ref}', ${ahora}, true, this)">Pagar con Bizum</button>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">Pasará a la página segura del banco. Nosotros no vemos los datos de su tarjeta.</p>${senal}`;
+  }
   if(metodo === 'redsys'){
     return `<div class="pagobox">
       <div class="dat"><span class="k">Importe</span><span class="v">${eur(ahora)}</span></div>
@@ -3935,6 +4059,22 @@ function nuevoRef(){
   const n=DB.orders.filter(o=>o.id.includes(String(y))).length + 9;
   return `NI-${y}-${String(n).padStart(4,'0')}`;
 }
+/* Aviso de pedido nuevo por correo (Web3Forms). La clave de acceso de Web3Forms
+   está pensada para ir en la propia página: solo sirve para enviar al correo
+   con el que se creó, no para leer nada. Sin clave, no se envía. */
+function avisarPedidoCorreo(o, total){
+  const k = (DB.settings.avisoClave||'').trim();
+  if(!k) return;
+  const det = o.lineas.map((l,n)=>`${n+1}. ${l.nom} — ${l.cant} — ${eur(l.precio)}\n   ${l.especs}${l.archivo?`\n   Archivo: ${l.archivo}`:''}`).join('\n');
+  const cuerpo = {
+    access_key:k, subject:`Pedido nuevo ${o.id} · ${o.cliente}`, from_name:DB.settings.marca+' (web)',
+    Cliente:o.cliente, Telefono:o.tel, Correo:o.email||'—', Entrega:o.entrega, Pago:nombrePago(o.pago.metodo)||'—',
+    Notas:o.notas||'—', Productos:det, 'Base imponible':eur(o.base), 'Total con IVA':eur(total)
+  };
+  if(o.email) cuerpo.replyto = o.email;
+  fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(cuerpo)})
+    .catch(()=>{});
+}
 function abrirCheckout(){
   const base=cesta.reduce((s,i)=>s+i.precio,0);
   const u = usuario || {};
@@ -3954,6 +4094,8 @@ function abrirCheckout(){
     <div class="field"><label for="c-ent">Entrega</label><select id="c-ent"><option>Recogida en taller</option><option>Reparto</option><option>Envío por agencia</option></select></div>
     <div class="field"><label>Cómo quiere pagar</label><div class="chips" id="c-pago"></div></div>
     <div class="field"><label for="c-not">Notas</label><textarea id="c-not" placeholder="Fecha límite, colores, tallas…"></textarea></div>
+    <label class="acepto"><input type="checkbox" id="c-acepto">
+      <span>He leído y acepto las <a href="legal/condiciones.html" target="_blank">condiciones de venta</a> y la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>.</span></label>
     <div class="sumrow total" style="margin-top:4px"><span>Total con IVA</span><span>${eur(base*(1+DB.settings.iva/100))}</span></div>
     ${importeAhora(base*(1+DB.settings.iva/100)) < base*(1+DB.settings.iva/100)
       ? `<div class="sumrow" style="margin-top:6px"><span>A abonar ahora (señal ${DB.settings.pago.senal} %)</span><span style="font-weight:600;color:var(--ink)">${eur(importeAhora(base*(1+DB.settings.iva/100)))}</span></div>` : ''}`,
@@ -3978,6 +4120,7 @@ function abrirCheckout(){
   $('#c-ok').onclick = async ()=>{
     const nom=$('#c-nom').value.trim(), tel=$('#c-tel').value.trim();
     if(!nom || !tel){ toast('Necesitamos nombre y teléfono'); return; }
+    if(!$('#c-acepto').checked){ toast('Marque la casilla de las condiciones para enviar el pedido'); $('#c-acepto').focus(); return; }
     const ref=nuevoRef();
     const total=Math.round(base*(1+DB.settings.iva/100)*100)/100;
     const pedido = {
@@ -3997,6 +4140,7 @@ function abrirCheckout(){
       }
     }
     DB.orders.unshift(pedido);
+    avisarPedidoCorreo(pedido, total);
     if(usuario){
       usuario = Object.assign({}, usuario, {tel:$('#c-tel').value.trim() || usuario.tel});
       guardarUsuario();
@@ -4295,9 +4439,32 @@ function abrirAdmin(){
   document.body.style.overflow='hidden';
   admRender();
   fbInit();
+  let vista = false; try{ vista = localStorage.getItem('ni_guia_panel') === '1'; }catch(e){}
+  if(!vista) setTimeout(()=>guiaPanel(0), 300);
+}
+/* Guía de bienvenida del panel: cinco pasos, letra grande, se puede volver a ver */
+const GUIA = [
+  ['Bienvenido al panel', 'Desde aquí se cambia todo lo de la tienda: productos, precios, pedidos y textos. Lo que guarde, sale en la web al momento. <br><br>Tranquilo: nada se rompe. Casi todo se puede deshacer.'],
+  ['1. Buscar un producto', 'Pulse <b>Productos y precios</b> a la izquierda. Arriba hay un buscador grande: escriba el nombre (por ejemplo <b>taza</b>) o la referencia, y le salen al momento.'],
+  ['2. Cambiar precio, nombre o foto', 'Junto a cada producto está el botón <b>Editar</b>. Ahí cambia lo que quiera y pulsa <b>Guardar cambios</b>, abajo. <br><br>Si se equivoca, el botón <b>Dejarlo como venía</b> lo deja como al principio.'],
+  ['3. Quitar un producto de la tienda', 'Pulse <b>Ocultar</b> y el cliente deja de verlo, pero no se borra. Para volver a ponerlo: en el desplegable elija <b>Solo los ocultos</b> y pulse <b>Mostrar</b>.'],
+  ['4. Subir o bajar precios de golpe', 'Con <b>Subir o bajar precios</b> elige una familia (o todas) y escribe el porcentaje: <b>10</b> sube un 10 %, <b>-10</b> baja un 10 %. Le enseña un ejemplo antes de aplicarlo.'],
+  ['5. Los pedidos', 'Los pedidos nuevos aparecen en <b>Pedidos</b> con un número rojo. Ábralo para ver qué ha pedido el cliente y su teléfono. <br><br>Esta guía la puede volver a ver cuando quiera con el botón <b>Ayuda</b> de arriba.']
+];
+function guiaPanel(i){
+  const [t, x] = GUIA[i];
+  dlg(t, `<div class="guia"><p>${x}</p>
+      <div class="guia-pasos">${GUIA.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div></div>`,
+    `${i>0 ? '<button class="btn ghost" id="g-ant">Anterior</button>' : '<button class="btn ghost" data-close id="g-salir">Ahora no</button>'}
+     <button class="btn pink" id="g-sig">${i < GUIA.length-1 ? 'Siguiente' : 'Entendido'}</button>`);
+  const fin = ()=>{ try{ localStorage.setItem('ni_guia_panel','1'); }catch(e){} };
+  const sal = $('#g-salir'); if(sal) sal.addEventListener('click', fin);
+  const ant = $('#g-ant'); if(ant) ant.onclick = ()=> guiaPanel(i-1);
+  $('#g-sig').onclick = ()=>{ if(i < GUIA.length-1) guiaPanel(i+1); else { fin(); cerrarTodo(); } };
 }
 function salirDelPanel(){ $('#admin').classList.add('hidden'); $('#tienda').style.display=''; document.body.style.overflow=''; renderTienda(); }
 $('#adm-ver').onclick=salirDelPanel;
+$('#adm-guia').onclick=()=>guiaPanel(0);
 $('#adm-out').onclick=()=>{
   ses.del('ni_admin'); salirDelPanel();
   if(MODO_NUBE && fb.auth) fb.a.signOut(fb.auth);
@@ -4814,7 +4981,7 @@ function secCobros(){
       </div>
       <div class="grid2">
         <div class="field"><label>Terminal</label><input data-p="redsys.terminal" value="${esc(p.redsys.terminal)}" style="font-family:var(--f-mono)"></div>
-        <div class="field"><label>Dirección de la función de firma</label><input data-p="redsys.endpoint" value="${esc(p.redsys.endpoint)}" placeholder="https://tuweb.netlify.app/.netlify/functions/redsys" style="font-family:var(--f-mono);font-size:12.5px"></div>
+        <div class="field"><label>Dirección de la función de firma</label><input data-p="redsys.endpoint" value="${esc(p.redsys.endpoint)}" placeholder="/api/redsys/firmar" style="font-family:var(--f-mono);font-size:12.5px"></div>
       </div>
       <div class="note" style="margin-bottom:0"><b>La clave secreta no va aquí</b>Redsys firma cada pago con una clave del banco. Si la pusieras en esta web, cualquiera podría leerla en el código fuente y cobrar en tu nombre. Esa clave vive solo en el servidor de la función.</div>
     </div></div>`;
@@ -5007,7 +5174,8 @@ function editarProducto(id){
       </div>
     </div>
     <div class="grid2">
-      <div class="field"><label>Distintivo</label><input id="e-badge" value="${esc(p.badge)}" placeholder="Más pedido (opcional)"></div>
+      <div class="field"><label>Destacar en la portada</label><input id="e-badge" value="${esc(p.badge||'')}" placeholder="Escriba una etiqueta, p. ej. Novedad (vacío = no se destaca)">
+        <div class="hint">Si escribe algo aquí, el producto sale en el escaparate de la portada con esa etiqueta.</div></div>
       <div></div>
     </div>
     <div class="field"><label>Descripción</label><textarea id="e-desc" style="min-height:70px">${esc(p.desc)}</textarea></div>
@@ -5659,6 +5827,23 @@ function secAjustes(){
         <div class="field"><label>Horario</label><input data-s="horario" value="${esc(s.horario)}"></div>
         <div class="field"><label>Razón social</label><input data-s="razon" value="${esc(s.razon)}"></div>
       </div>
+    </div></div>
+
+    <div class="panel"><h3>WhatsApp y avisos de pedido</h3><div class="pad">
+      <div class="grid2">
+        <div class="field"><label>Móvil de WhatsApp</label><input data-s="whatsapp" value="${esc(s.whatsapp||'')}" placeholder="600 000 000" inputmode="tel">
+          <div class="hint">Sale un botón verde en la tienda para que los clientes escriban. Déjelo vacío para quitarlo.</div></div>
+        <div class="field"><label>Clave para recibir los pedidos por correo</label><input data-s="avisoClave" value="${esc(s.avisoClave||'')}" placeholder="Clave de Web3Forms">
+          <div class="hint">Con esta clave, cada pedido nuevo llega al correo del taller. Se consigue gratis en web3forms.com con el correo donde quiera recibirlos.</div></div>
+      </div>
+    </div></div>
+
+    <div class="panel"><h3>Escaparate de la portada</h3><div class="pad">
+      <div class="grid2">
+        <div class="field"><label>Título</label><input data-s="escTitulo" value="${esc(s.escTitulo||'')}"></div>
+        <div class="field"><label>Frase debajo</label><input data-s="escSub" value="${esc(s.escSub||'')}"></div>
+      </div>
+      <div class="hint">Para elegir qué productos salen: en <b>Productos y precios</b>, pulse <b>Editar</b> y escriba una etiqueta en "Destacar en la portada". Si no hay ninguno marcado, salen solos los de la familia de Navidad.</div>
     </div></div>
 
     <div class="panel"><h3>Tienda</h3><div class="pad"><div class="grid3">

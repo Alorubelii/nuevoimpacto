@@ -1,10 +1,23 @@
 {
   // Web de Nuevo Impacto en Cloudflare (Workers con archivos estáticos).
   // Solo se publica lo que hay en la carpeta "public".
+  // El servidor de worker/index.js solo atiende /api/* (pagos con Redsys).
   "name": "nuevoimpacto",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Pagos apagados y en modo pruebas hasta tener el TPV del banco.
+  // La clave secreta NO va aquí: npx wrangler secret put REDSYS_CLAVE
+  "vars": {
+    "REDSYS_ACTIVO": "no",
+    "REDSYS_ENTORNO": "pruebas",
+    "REDSYS_COMERCIO": "",
+    "REDSYS_TERMINAL": "1",
+    "WEB_RUTA": "/vista-previa/"
   }
 }
